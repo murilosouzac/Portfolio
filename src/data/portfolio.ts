@@ -242,8 +242,13 @@ export const timeline = [
   },
   {
     version: "v1.3",
-    title: "Maximus Tecidos — estágio",
-    text: "Atuação administrativo-tecnológica no dia a dia de um e-commerce: gerenciamento de produtos, preços e vendas em ERPs e marketplaces. Com auxílio do Claude Code, desenvolvi soluções internas em Node.js, React e Python — incluindo integrações com a API do Mercado Livre e um sistema centralizado para gestão de múltiplos canais de venda. O trabalho real onde o código precisa funcionar, não só compilar.",
+    title: "Maximus Tecidos — estágio · 28 set – 15 dez 2026",
+    text: "Experiência administrativo-tecnológica no dia a dia de um e-commerce: gerenciamento de produtos, preços e vendas em ERPs e marketplaces. Com auxílio do Claude Code, desenvolvi soluções internas em Node.js, React e Python — incluindo integrações com a API do Mercado Livre e um sistema centralizado para gestão de múltiplos canais de venda. O trabalho real onde o código precisa funcionar, não só compilar.",
+  },
+  {
+    version: "v1.4",
+    title: "Aprofundamento — Angular, TypeScript e Python",
+    text: "Foco atual dos estudos: Angular como segundo framework front-end, TypeScript em profundidade e Python para backend e automação. Aprendizado por projetos práticos — cada conceito vira código que roda. Aberto a oportunidades para aplicar e crescer em time.",
   },
   {
     version: "next",
