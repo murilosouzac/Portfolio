@@ -21,7 +21,7 @@ const GITHUB_USER = "murilotecoteco";
  * de atividades acadêmicas (padrão "SN-<ano>-GRUPO-<n>") não são contribuições
  * open source e não devem aparecer nesta seção.
  */
-const ACADEMIC_REPO_PATTERN = /^SN-\d{4}-GRUPO-\d+\//i;
+const ACADEMIC_REPO_PATTERN = /^SN-\d{4}-GRUPO-\d+/i;
 
 function isOpenSourceRepo(repo: string) {
   return !ACADEMIC_REPO_PATTERN.test(repo);
