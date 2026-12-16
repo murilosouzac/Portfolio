@@ -204,7 +204,15 @@ export const contributions: Contribution[] = [
   },
 ];
 
-export const timeline = [
+export interface TimelineEntry {
+  version: string;
+  title: string;
+  text: string;
+  /** Marca a versão atual (badge "HEAD — você está aqui"). */
+  current?: boolean;
+}
+
+export const timeline: TimelineEntry[] = [
   {
     version: "v0.1",
     title: "Origem",
@@ -249,6 +257,7 @@ export const timeline = [
     version: "v1.4",
     title: "Aprofundamento — Angular, TypeScript e Python",
     text: "Foco atual dos estudos: Angular como segundo framework front-end, TypeScript em profundidade e Python para backend e automação. Aprendizado por projetos práticos — cada conceito vira código que roda. Aberto a oportunidades para aplicar e crescer em time.",
+    current: true,
   },
   {
     version: "next",

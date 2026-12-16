@@ -109,14 +109,15 @@ function About() {
 
             <ol className="relative border-l border-line pl-7 sm:pl-9">
               {timeline.map((t) => {
-                const isNext = t.version === "next";
+                const isCurrent = t.current === true;
+                const isPlanned = t.version === "next";
                 return (
                   <li key={t.version} className="relative pb-11 last:pb-0">
                     {/* nó do grafo */}
                     <span
                       aria-hidden="true"
                       className={`absolute top-3 -left-[35px] flex size-[13px] items-center justify-center rounded-full border border-line bg-shell text-[8px] sm:-left-[43px] ${
-                        isNext ? "text-signal" : "text-faint"
+                        isCurrent ? "text-signal" : "text-faint"
                       }`}
                     >
                       *
@@ -125,16 +126,20 @@ function About() {
                     <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                       <span
                         className={`font-mono text-3xl font-semibold tracking-tight sm:text-4xl ${
-                          isNext
+                          isCurrent
                             ? "text-signal"
                             : "text-ink"
                         }`}
                       >
                         {t.version}
                       </span>
-                      {isNext ? (
+                      {isCurrent ? (
                         <span className="rounded-full border border-signal/40 px-2 py-0.5 font-mono text-[0.62rem] tracking-[0.14em] text-signal uppercase">
                           HEAD — você está aqui
+                        </span>
+                      ) : isPlanned ? (
+                        <span className="rounded-full border border-line px-2 py-0.5 font-mono text-[0.62rem] tracking-[0.14em] text-faint uppercase">
+                          planejado
                         </span>
                       ) : (
                         <span className="font-mono text-[0.7rem] text-faint">
