@@ -259,11 +259,6 @@ export const timeline: TimelineEntry[] = [
     text: "Foco atual dos estudos: Angular como segundo framework front-end, TypeScript em profundidade e Python para backend e automação. Aprendizado por projetos práticos — cada conceito vira código que roda. Aberto a oportunidades para aplicar e crescer em time.",
     current: true,
   },
-  {
-    version: "next",
-    title: "Em construção",
-    text: "Aprofundar em backend e infraestrutura, contribuir mais e continuar construindo. Esta versão nunca fica pronta — e é esse o plano.",
-  },
 ];
 
 export const toolchain = [

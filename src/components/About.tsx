@@ -110,7 +110,6 @@ function About() {
             <ol className="relative border-l border-line pl-7 sm:pl-9">
               {timeline.map((t) => {
                 const isCurrent = t.current === true;
-                const isPlanned = t.version === "next";
                 return (
                   <li key={t.version} className="relative pb-11 last:pb-0">
                     {/* nó do grafo */}
@@ -136,10 +135,6 @@ function About() {
                       {isCurrent ? (
                         <span className="rounded-full border border-signal/40 px-2 py-0.5 font-mono text-[0.62rem] tracking-[0.14em] text-signal uppercase">
                           HEAD — você está aqui
-                        </span>
-                      ) : isPlanned ? (
-                        <span className="rounded-full border border-line px-2 py-0.5 font-mono text-[0.62rem] tracking-[0.14em] text-faint uppercase">
-                          planejado
                         </span>
                       ) : (
                         <span className="font-mono text-[0.7rem] text-faint">
