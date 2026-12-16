@@ -3,28 +3,20 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { Corners, GithubIcon } from "./system";
 import { profile } from "../data/portfolio";
 
-const LAST_DEPLOY = "6 nov. 2026";
-
 function pad(n: number) {
   return String(n).padStart(2, "0");
 }
 
 function Contact() {
   const [clock, setClock] = useState("--:--:--");
-  const [uptime, setUptime] = useState("00:00:00");
   const [year, setYear] = useState("2026");
 
   useEffect(() => {
-    const startedAt = Date.now();
     const tick = () => {
       const n = new Date();
       setYear(String(n.getFullYear()));
       setClock(
         `${pad(n.getHours())}:${pad(n.getMinutes())}:${pad(n.getSeconds())}`,
-      );
-      const el = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
-      setUptime(
-        `${pad(Math.floor(el / 3600))}:${pad(Math.floor((el % 3600) / 60))}:${pad(el % 60)}`,
       );
     };
     tick();
@@ -100,7 +92,7 @@ function Contact() {
         </div>
       </div>
 
-      {/* rodapé — metadados reais de sistema */}
+      {/* rodapé */}
       <footer className="mt-20 border-t border-line">
         <div className="mx-auto max-w-6xl px-6 py-7 font-mono text-[0.68rem] text-faint">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -109,21 +101,6 @@ function Contact() {
               versão <span className="text-signal">v2.0</span>
             </span>
             <span>Feito com React, Tailwind CSS e Linux</span>
-          </div>
-          <div className="mt-3 flex flex-col gap-2 border-t border-line/60 pt-3 sm:flex-row sm:items-center sm:justify-between">
-            <span>
-              tempo nesta página <span className="text-dim">{uptime}</span>
-            </span>
-            <span>
-              publicado em <span className="text-dim">{LAST_DEPLOY}</span>
-            </span>
-            <span className="flex items-center gap-2">
-              <span
-                aria-hidden="true"
-                className="inline-block size-1.5 rounded-full bg-ok"
-              />
-              site no ar
-            </span>
           </div>
         </div>
       </footer>

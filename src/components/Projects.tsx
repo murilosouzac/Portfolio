@@ -85,6 +85,12 @@ function Projects() {
                       </span>
                       {p.learning}
                     </p>
+                    <p className="text-xs leading-5 text-dim">
+                      <span className="mr-2 font-mono text-[0.62rem] tracking-[0.14em] text-signal uppercase">
+                        escopo da demo
+                      </span>
+                      {p.scope}
+                    </p>
                   </div>
 
                   <div className="mt-5 space-y-2.5 border-l-2 border-signal/40 bg-shell/70 py-2.5 pr-3 pl-3.5">

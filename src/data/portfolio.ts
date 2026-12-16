@@ -23,6 +23,7 @@ export type Project = {
   description: string;
   outcome: string;
   learning: string;
+  scope: string;
   tech: string[];
   type: string;
   status: { label: string; state: "ok" | "building" | "idle" };
@@ -37,37 +38,15 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "mod-01",
-    title: "MGMOTORS",
-    description:
-      "Marketplace de veículos com cadastro de anúncios, busca, favoritos, mensagens e área administrativa. Usa Supabase para autenticação, banco de dados e armazenamento de imagens.",
-    outcome:
-      "Permite publicar e moderar anúncios, conversar com vendedores e salvar favoritos.",
-    learning:
-      "Pratiquei a integração entre a interface e os serviços de autenticação, banco de dados, arquivos e mensagens em tempo real.",
-    tech: ["HTML5", "CSS3", "JavaScript", "Supabase", "PostgreSQL", "RLS", "Storage", "Realtime", "Vercel"],
-    type: "full stack",
-    status: { label: "finalizado", state: "ok" },
-    image: mgmotorsPreview,
-    link: "https://github.com/murilotecoteco/MGMOTORS",
-    demo: "https://mgmotorss.vercel.app/MG-INICIO/inicio.html",
-    featured: true,
-    decisions: [
-      "Políticas RLS para limitar o acesso aos dados de cada usuário",
-      "Fotos do chat em armazenamento privado, acessadas por links temporários",
-      "Mensagens atualizadas em tempo real para comprador e vendedor",
-      "Função no servidor para cuidar da exclusão de contas",
-      "Publicado no Vercel com cabeçalhos de segurança",
-    ],
-  },
-  {
-    id: "mod-02",
     title: "Academia com Pagamentos",
     description:
-      "Aplicação web para administrar planos de academia e assinaturas recorrentes. Inclui autenticação, checkout e atualização de pagamentos por webhook.",
+      "Desenvolvi uma aplicação web de assinaturas com Node.js e Express. O servidor valida o plano, cria o checkout Stripe e atualiza a assinatura após validar o webhook.",
     outcome:
       "Permite contratar uma assinatura, gerenciar a cobrança e atualizar o status do pagamento.",
     learning:
       "Pratiquei o processamento de pagamentos assíncronos, a prevenção de operações duplicadas e a divisão de responsabilidades entre cliente e servidor.",
+    scope:
+      "Demo educacional com dados fictícios e Stripe em modo de teste; não realiza cobranças reais. O serviço pode demorar a responder após períodos sem uso.",
     tech: ["HTML5", "CSS3", "JavaScript", "Node.js", "Express", "Zod", "Supabase", "Stripe", "Jest", "Render"],
     type: "full stack",
     status: { label: "finalizado", state: "ok" },
@@ -84,14 +63,42 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "mod-02",
+    title: "MGMOTORS",
+    description:
+      "Desenvolvi um marketplace de veículos com anúncios, busca, favoritos, perfis, mensagens e moderação. Integrei o frontend ao Supabase para autenticação, dados e arquivos.",
+    outcome:
+      "Permite publicar e moderar anúncios, conversar com vendedores e salvar favoritos.",
+    learning:
+      "Pratiquei a integração entre a interface e os serviços de autenticação, banco de dados, arquivos e mensagens em tempo real.",
+    scope:
+      "Projeto educacional com dados demonstrativos; não é uma operação comercial. O acesso ao banco depende da disponibilidade do Supabase.",
+    tech: ["HTML5", "CSS3", "JavaScript", "Supabase", "PostgreSQL", "RLS", "Storage", "Realtime", "Vercel"],
+    type: "full stack",
+    status: { label: "finalizado", state: "ok" },
+    image: mgmotorsPreview,
+    link: "https://github.com/murilotecoteco/MGMOTORS",
+    demo: "https://mgmotorss.vercel.app/MG-INICIO/inicio.html",
+    featured: true,
+    decisions: [
+      "Políticas RLS para limitar o acesso aos dados de cada usuário",
+      "Fotos do chat em armazenamento privado, acessadas por links temporários",
+      "Mensagens atualizadas em tempo real para comprador e vendedor",
+      "Função no servidor para cuidar da exclusão de contas",
+      "Publicado no Vercel com cabeçalhos de segurança",
+    ],
+  },
+  {
     id: "mod-03",
     title: "Solar CME Monitor",
     description:
-      "Painel para consultar e acompanhar ejeções de massa coronal (CMEs), com histórico e gráficos dos eventos solares.",
+      "Desenvolvi uma versão pessoal de estudo para consultar ejeções de massa coronal (CMEs), salvar o histórico no PostgreSQL e visualizar os eventos em gráficos. É separada do projeto acadêmico colaborativo CME Watch.",
     outcome:
       "Exibe os eventos consultados, guarda o histórico no banco e mostra gráficos por evento.",
     learning:
       "Pratiquei o consumo de APIs, o uso de funções no servidor e testes sem depender de serviços externos.",
+    scope:
+      "Projeto educacional; os dados dependem da API NASA DONKI e a persistência depende do Supabase. Não é uma ferramenta de previsão espacial.",
     tech: ["React", "Vite", "JavaScript", "TypeScript", "Supabase", "PostgreSQL", "Deno", "Vercel", "Vitest"],
     type: "dados",
     status: { label: "finalizado", state: "ok" },
@@ -109,11 +116,13 @@ export const projects: Project[] = [
     id: "mod-04",
     title: "Task Manager",
     description:
-      "Gerenciador de tarefas com criação e edição de atividades, filtros e painel de estatísticas. Os dados ficam salvos no navegador.",
+      "Desenvolvi um gerenciador de tarefas com Next.js e TypeScript, incluindo criação, edição, filtros, estatísticas e temas claro e escuro.",
     outcome:
       "Inclui criação e edição de tarefas, filtros, estatísticas e temas claro e escuro.",
     learning:
       "Pratiquei componentes e gerenciamento de estado com Next.js e TypeScript.",
+    scope:
+      "Os dados ficam no LocalStorage deste navegador; não há contas, sincronização entre dispositivos ou banco de dados remoto.",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel", "GitHub"],
     type: "aplicação web",
     status: { label: "finalizado", state: "ok" },
