@@ -15,7 +15,7 @@ function Terminal() {
   const [open, setOpen] = useState(false);
   const [lines, setLines] = useState<ReactNode[]>([
     <div key="boot" className="text-faint">
-      bash — sessão iniciada.
+      Terminal aberto. Digite help para ver os comandos.
     </div>,
   ]);
   const [value, setValue] = useState("");
@@ -70,22 +70,21 @@ function Terminal() {
           <span className="text-signal">estudante de desenvolvimento web</span>.
           <br />
           <span className="text-faint">
-            desmonta sistemas, constrói os seus, contribui com os dos outros.
+            Aprendo desenvolvendo meus projetos e colaborando com projetos de código aberto.
           </span>
         </>,
       );
     } else if (name === "stack") {
       print(
         <>
-          estudando: React <span className="text-faint">·</span> TypeScript{" "}
-          <span className="text-faint">·</span> Angular{" "}
-          <span className="text-faint">— e sempre um terminal aberto</span>
+          Estou estudando React <span className="text-faint">·</span> TypeScript{" "}
+          <span className="text-faint">·</span> Angular e também uso Node.js nos meus projetos.
         </>,
       );
     } else if (name === "status") {
       print(
         <>
-          <span className="text-ok">online</span> — {profile.status}
+          {profile.status}
         </>,
       );
     } else if (name === "formacao" || name === "formação") {
@@ -101,7 +100,7 @@ function Terminal() {
     } else if (name === "projetos") {
       print(
         <>
-          <span className="text-faint">módulos no ar:</span>
+          <span className="text-faint">Projetos publicados:</span>
           {projects.map((p) => (
             <div key={p.id}>
               · {p.title.toLowerCase()} —{" "}
@@ -111,7 +110,7 @@ function Terminal() {
                 rel="noreferrer"
                 className="border-b border-signal text-ink"
               >
-                demo ↗
+                abrir demonstração ↗
               </a>
             </div>
           ))}
@@ -120,21 +119,21 @@ function Terminal() {
     } else if (name === "github") {
       print(
         <span className="text-signal">
-          abrindo github.com/murilotecoteco …
+          Abrindo github.com/murilotecoteco…
         </span>,
       );
       window.open(profile.github, "_blank", "noopener");
     } else if (name === "sudo") {
       print(
         <span className="text-faint">
-          bom tentativo. esse terminal é só uma vitrine — mas a intenção conta.
+          Este terminal é interativo, mas não executa comandos do sistema.
         </span>,
       );
     } else {
       print(
         <>
-          comando não encontrado: {cmd}{" "}
-          <span className="text-faint">— tente “help”</span>
+          Não reconheço o comando: {cmd}.{" "}
+          <span className="text-faint">Tente “help”.</span>
         </>,
       );
     }

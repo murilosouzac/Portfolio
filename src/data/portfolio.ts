@@ -8,13 +8,13 @@ export const profile = {
   first: "Murilo",
   role: "Estudante de Desenvolvimento Web",
   headline:
-    "Estudo desenvolvimento web construindo projetos práticos, entendendo cada camada e evoluindo uma versão de cada vez.",
+    "Estudo desenvolvimento web e pratico o que aprendo em projetos próprios.",
   intro:
-    "Estudante de Informática para Web no IFPR e aluno especial em Sistemas para Internet na UTFPR. Desenvolvo projetos práticos para aprender front-end, back-end e integração com dados.",
+    "Sou estudante do curso Técnico em Informática para Web no IFPR e aluno especial em disciplinas de Sistemas para Internet na UTFPR. Aprendo na prática, criando projetos de front-end e back-end.",
   location: "Paraná, BR · UTC−3",
   github: "https://github.com/murilotecoteco",
   email: "candidomurilo809@gmail.com",
-  status: "estudante em evolução",
+  status: "Estudando desenvolvimento web",
 };
 
 export type Project = {
@@ -39,11 +39,11 @@ export const projects: Project[] = [
     id: "mod-01",
     title: "MGMOTORS",
     description:
-      "Marketplace web de veículos com autenticação, PostgreSQL, RLS, Storage privado, chat em tempo real e painel administrativo.",
+      "Marketplace de veículos com cadastro de anúncios, busca, favoritos, mensagens e área administrativa. Usa Supabase para autenticação, banco de dados e armazenamento de imagens.",
     outcome:
-      "Marketplace com anúncios, busca, favoritos, mensagens e moderação.",
+      "Permite publicar e moderar anúncios, conversar com vendedores e salvar favoritos.",
     learning:
-      "Praticar a integração entre frontend estático, Auth, RLS, Storage e Realtime.",
+      "Pratiquei a integração entre a interface e os serviços de autenticação, banco de dados, arquivos e mensagens em tempo real.",
     tech: ["HTML5", "CSS3", "JavaScript", "Supabase", "PostgreSQL", "RLS", "Storage", "Realtime", "Vercel"],
     type: "full stack",
     status: { label: "finalizado", state: "ok" },
@@ -52,22 +52,22 @@ export const projects: Project[] = [
     demo: "https://mgmotorss.vercel.app/MG-INICIO/inicio.html",
     featured: true,
     decisions: [
-      "RLS no PostgreSQL — acesso aos dados limitado por auth.uid()",
-      "Storage privado para fotos do chat com URLs assinadas",
-      "Realtime para mensagens entre comprador e vendedor",
-      "Edge Function para a operação privilegiada de exclusão de conta",
-      "headers de segurança e deploy estático/serverless no Vercel",
+      "Políticas RLS para limitar o acesso aos dados de cada usuário",
+      "Fotos do chat em armazenamento privado, acessadas por links temporários",
+      "Mensagens atualizadas em tempo real para comprador e vendedor",
+      "Função no servidor para cuidar da exclusão de contas",
+      "Publicado no Vercel com cabeçalhos de segurança",
     ],
   },
   {
     id: "mod-02",
     title: "Academia com Pagamentos",
     description:
-      "Aplicação web full stack para gerenciamento de planos de academia e assinaturas recorrentes, com autenticação, checkout e webhooks.",
+      "Aplicação web para administrar planos de academia e assinaturas recorrentes. Inclui autenticação, checkout e atualização de pagamentos por webhook.",
     outcome:
-      "Fluxo demonstrável de assinatura com Checkout, Billing Portal e sincronização via webhook.",
+      "Permite contratar uma assinatura, gerenciar a cobrança e atualizar o status do pagamento.",
     learning:
-      "Entender pagamentos assíncronos, idempotência e separação entre cliente e servidor.",
+      "Pratiquei o processamento de pagamentos assíncronos, a prevenção de operações duplicadas e a divisão de responsabilidades entre cliente e servidor.",
     tech: ["HTML5", "CSS3", "JavaScript", "Node.js", "Express", "Zod", "Supabase", "Stripe", "Jest", "Render"],
     type: "full stack",
     status: { label: "finalizado", state: "ok" },
@@ -76,54 +76,54 @@ export const projects: Project[] = [
     demo: "https://academia-com-pagamentos.onrender.com/",
     featured: true,
     decisions: [
-      "JWT em todas as rotas — user_id vem do token, nunca do body",
-      "webhook com assinatura verificada e processamento idempotente",
-      "plan_id em allowlist server-side — price_id não é aceito do cliente",
-      "rate limiting no checkout e no billing portal",
-      "suite offline com Jest, Supertest e mocks de Stripe/Supabase",
+      "Rotas autenticadas com JWT; o user_id vem do token",
+      "Assinatura dos webhooks verificada e eventos repetidos tratados sem duplicar operações",
+      "O servidor associa cada plano ao preço; o cliente não informa o price_id",
+      "Limite de requisições no checkout e no portal de cobrança",
+      "Testes com Jest e Supertest usando versões simuladas da Stripe e do Supabase",
     ],
   },
   {
     id: "mod-03",
     title: "Solar CME Monitor",
     description:
-      "Aplicação web para monitoramento de eventos solares (CMEs) e visualização de dados solares.",
+      "Painel para consultar e acompanhar ejeções de massa coronal (CMEs), com histórico e gráficos dos eventos solares.",
     outcome:
-      "Monitor com consulta de eventos solares, histórico persistido e visualizações por evento.",
+      "Exibe os eventos consultados, guarda o histórico no banco e mostra gráficos por evento.",
     learning:
-      "Praticar consumo protegido de API, Edge Functions e testes offline.",
+      "Pratiquei o consumo de APIs, o uso de funções no servidor e testes sem depender de serviços externos.",
     tech: ["React", "Vite", "JavaScript", "TypeScript", "Supabase", "PostgreSQL", "Deno", "Vercel", "Vitest"],
-    type: "data app",
+    type: "dados",
     status: { label: "finalizado", state: "ok" },
     image: SolarCME,
     link: "https://github.com/murilotecoteco/cme-dashboard",
     demo: "https://solar-cme-monitor.vercel.app/",
     decisions: [
-      "Edge Function como proxy — a API key da NASA não chega ao cliente",
-      "eventos persistidos em PostgreSQL com histórico de buscas",
-      "gráficos e estatísticas calculados por evento",
-      "testes offline com Vitest e Testing Library",
+      "Uma Edge Function consulta a API da NASA; a chave fica no servidor",
+      "Eventos e histórico de buscas salvos no PostgreSQL",
+      "Gráficos e estatísticas gerados para cada evento",
+      "Testes com Vitest e Testing Library, sem chamadas à API",
     ],
   },
   {
     id: "mod-04",
     title: "Task Manager",
     description:
-      "Aplicação de gerenciamento de tarefas com Next.js, TypeScript, persistência local, filtros e dashboard de estatísticas.",
+      "Gerenciador de tarefas com criação e edição de atividades, filtros e painel de estatísticas. Os dados ficam salvos no navegador.",
     outcome:
-      "App com criação, edição, filtros, estatísticas, tema e persistência no navegador.",
+      "Inclui criação e edição de tarefas, filtros, estatísticas e temas claro e escuro.",
     learning:
-      "Consolidar componentes React/Next.js, tipagem e estado no client-side.",
+      "Pratiquei componentes e gerenciamento de estado com Next.js e TypeScript.",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel", "GitHub"],
-    type: "web app",
+    type: "aplicação web",
     status: { label: "finalizado", state: "ok" },
     image: taskManager,
     link: "https://github.com/murilotecoteco/task-manager-nextjs-react",
     demo: "https://gerenciador-de-tarefas-one-pearl.vercel.app/",
     decisions: [
-      "persistência client-side via LocalStorage",
-      "filtros por status e dashboard de estatísticas",
-      "tema claro/escuro e notificações toast",
+      "Tarefas salvas no navegador com LocalStorage",
+      "Filtros por status e painel de estatísticas",
+      "Tema claro e escuro, com notificações na tela",
     ],
   },
 ];
@@ -208,55 +208,55 @@ export interface TimelineEntry {
   version: string;
   title: string;
   text: string;
-  /** Marca a versão atual (badge "HEAD — você está aqui"). */
+  /** Marca a etapa atual da trajetória. */
   current?: boolean;
 }
 
 export const timeline: TimelineEntry[] = [
   {
     version: "v0.1",
-    title: "Origem",
-    text: "Tudo começou com vontade de entender: o que acontece dentro de uma máquina quando ela liga, abre algo, quebra. Os primeiros scripts foram mais pergunta do que resposta.",
+    title: "Primeiros estudos",
+    text: "Comecei a estudar programação para entender melhor como computadores e programas funcionam. Aprendi os primeiros conceitos escrevendo scripts simples.",
   },
   {
     version: "v0.3",
     title: "IFPR — Técnico em Informática para Web",
-    text: "Lógica, redes, bancos de dados — e a descoberta do Linux, que mudou minha relação com tecnologia: deixei de ser só usuário e comecei a mexer nos parafusos.",
+    text: "No curso, estudei lógica, redes e bancos de dados e comecei a usar Linux. Foi também quando passei a me interessar por software livre.",
   },
   {
     version: "v0.4",
     title: "Caixa Econômica Federal — estágio",
-    text: "Primeiro contato com um ambiente institucional de verdade: processos formais, sistemas internos, documentos com responsabilidade real. Suporte de informática e apoio administrativo em uma das maiores instituições financeiras públicas do Brasil — onde aprendi que software existe para servir processos, e processos existem para servir pessoas.",
+    text: "Atuei com suporte de informática e apoio administrativo, seguindo processos internos e lidando com documentos e sistemas. Essa experiência me mostrou como a tecnologia apoia o trabalho de diferentes equipes.",
   },
   {
     version: "v0.5",
     title: "Desenvolvimento web",
-    text: "Primeiros projetos web de verdade. Comecei a praticar React e TypeScript e entendi que a parte difícil raramente é escrever código — é fazer tudo funcionar junto.",
+    text: "Comecei a desenvolver aplicações web e pratiquei React e TypeScript em projetos próprios. Aprendi bastante conectando a interface, os dados e as funcionalidades.",
   },
   {
     version: "v1.0",
-    title: "Sistemas completos",
-    text: "Do banco de dados ao deploy: uma academia com assinaturas e pagamentos, um monitor de eventos solares. Software com problema real por trás.",
+    title: "Projetos com banco de dados",
+    text: "Desenvolvi projetos que conectam interface, servidor e banco de dados, incluindo um sistema de assinaturas para academia e um monitor de eventos solares.",
   },
   {
     version: "v1.x",
-    title: "Open Source",
-    text: "Comecei a contribuir com um projeto da comunidade — ler código de outras pessoas, seguir convenções, escrever PRs que alguém vai revisar. É onde mais aprendo.",
+    title: "Código aberto",
+    text: "Passei a contribuir com um projeto brasileiro de código aberto, trabalhando com código já existente e aprendendo com as sugestões e revisões da comunidade.",
   },
   {
     version: "v1.2",
     title: "UTFPR — aluno especial em Sistemas para Internet",
-    text: "Três disciplinas, três camadas: Interface e Linha de Comandos (Linux, Bash e C — o sistema por dentro), Organização de Computadores (o hardware por baixo de tudo) e Computação e Sociedade (segurança e o impacto do que construímos).",
+    text: "Na UTFPR, curso Interface e Linha de Comandos, Organização de Computadores e Computação e Sociedade. Tenho estudado Linux, Bash, C, hardware, segurança e os impactos da tecnologia.",
   },
   {
     version: "v1.3",
-    title: "Maximus Tecidos — estágio · 28 set – 15 dez 2026",
-    text: "Experiência administrativo-tecnológica no dia a dia de um e-commerce: gerenciamento de produtos, preços e vendas em ERPs e marketplaces. Com auxílio do Claude Code, desenvolvi soluções internas em Node.js, React e Python — incluindo integrações com a API do Mercado Livre e um sistema centralizado para gestão de múltiplos canais de venda. O trabalho real onde o código precisa funcionar, não só compilar.",
+    title: "Estágio na Maximus Tecidos (setembro a dezembro de 2026)",
+    text: "No estágio, trabalhei com produtos, preços e vendas em ERPs e marketplaces. Com apoio do Claude Code, desenvolvi ferramentas internas em Node.js, React e Python, incluindo integrações com a API do Mercado Livre e um sistema para acompanhar vendas em vários canais.",
   },
   {
     version: "v1.4",
-    title: "Aprofundamento — Angular, TypeScript e Python",
-    text: "Foco atual dos estudos: Angular como segundo framework front-end, TypeScript em profundidade e Python para backend e automação. Aprendizado por projetos práticos — cada conceito vira código que roda. Aberto a oportunidades para aplicar e crescer em time.",
+    title: "Estudos atuais — Angular, TypeScript e Python",
+    text: "Atualmente, estou estudando Angular, TypeScript e Python e praticando os conceitos em projetos próprios. Também busco uma oportunidade para aprender e contribuir em equipe.",
     current: true,
   },
 ];
@@ -267,15 +267,15 @@ export const toolchain = [
     items: ["TypeScript", "JavaScript", "Python", "SQL"],
   },
   {
-    group: "praticando no front-end",
+    group: "front-end",
     items: ["React", "Angular", "Tailwind CSS", "Vite"],
   },
   {
-    group: "explorando no back-end",
+    group: "back-end",
     items: ["Node.js", "PostgreSQL", "Supabase", "REST APIs"],
   },
   {
-    group: "base & ferramentas",
+    group: "ferramentas",
     items: ["Linux", "Git", "GitHub"],
   },
 ];

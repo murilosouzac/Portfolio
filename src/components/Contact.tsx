@@ -3,7 +3,7 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { Corners, GithubIcon } from "./system";
 import { profile } from "../data/portfolio";
 
-const LAST_DEPLOY = "2026-11-06";
+const LAST_DEPLOY = "6 nov. 2026";
 
 function pad(n: number) {
   return String(n).padStart(2, "0");
@@ -38,7 +38,7 @@ function Contact() {
         aria-hidden="true"
         className="absolute top-1/2 -left-9 hidden -translate-y-1/2 rotate-180 font-mono text-[0.62rem] tracking-[0.32em] text-faint uppercase [writing-mode:vertical-rl] xl:block"
       >
-        open ~/portfolio/contato — última linha
+        contato
       </p>
 
       <div className="mx-auto max-w-6xl px-6">
@@ -51,55 +51,52 @@ function Contact() {
               <span className="text-signal">~</span>/portfolio/contato
             </p>
             <p className="hidden sm:block">
-              local time <span className="text-dim">{clock}</span> UTC−3
+              horário local <span className="text-dim">{clock}</span> UTC−3
             </p>
             <p className="hidden md:block">
-              local <span className="text-dim">Paraná, BR</span>
+              localização <span className="text-dim">Paraná, Brasil</span>
             </p>
           </div>
 
-          {/* headline agressiva — ecoa o tratamento do nome no hero */}
+          {/* convite para contato */}
           <h2 className="mt-12 leading-[0.95] tracking-tight select-none">
             <span className="block text-[clamp(2.2rem,6vw,4.5rem)] font-black text-ink">
-              Vamos construir
-            </span>
-            <span className="block text-[clamp(2.6rem,7vw,5.2rem)] font-black text-transparent italic [-webkit-text-stroke:2px_var(--color-signal)]">
-              algo.
+              Vamos conversar?
             </span>
           </h2>
 
-            <p className="mt-6 max-w-xl text-sm leading-7 font-light text-dim sm:text-base sm:leading-8">
-              Para acompanhar meu trabalho prático ou falar comigo, veja os projetos publicados e entre em contato por e-mail ou GitHub.
-            </p>
+          <p className="mt-6 max-w-xl text-sm leading-7 font-light text-dim sm:text-base sm:leading-8">
+            Quer saber mais sobre meus projetos ou conversar sobre uma oportunidade? Escreva para mim por e-mail ou me encontre no GitHub.
+          </p>
 
-            <div className="mt-9 flex flex-wrap gap-4 font-mono text-sm">
-              <a
-                href={`mailto:${profile.email}`}
-                className="group inline-flex items-center gap-2 border border-line px-4 py-3 text-xs font-medium text-dim transition-colors hover:border-ink hover:text-ink sm:px-6 sm:text-sm"
-              >
-                <Mail className="size-4 shrink-0" />
-                enviar e-mail
-                <ArrowUpRight className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noreferrer"
-                className="group inline-flex items-center gap-2 bg-signal px-4 py-3 text-xs font-medium text-contrast transition-colors hover:bg-signal-hi sm:px-6 sm:text-sm"
-              >
-                <GithubIcon className="size-4 shrink-0" />
-                ver GitHub
-                <ArrowUpRight className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-              <a
-                href={`${profile.github}?tab=repositories`}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 border border-line px-6 py-3 text-dim transition-colors hover:border-ink hover:text-ink"
-              >
-                <span className="text-faint">$</span> ver repositórios
-              </a>
-            </div>
+          <div className="mt-9 flex flex-wrap gap-4 font-mono text-sm">
+            <a
+              href={`mailto:${profile.email}`}
+              className="group inline-flex items-center gap-2 border border-line px-4 py-3 text-xs font-medium text-dim transition-colors hover:border-ink hover:text-ink sm:px-6 sm:text-sm"
+            >
+              <Mail className="size-4 shrink-0" />
+              enviar um e-mail
+              <ArrowUpRight className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noreferrer"
+              className="group inline-flex items-center gap-2 bg-signal px-4 py-3 text-xs font-medium text-contrast transition-colors hover:bg-signal-hi sm:px-6 sm:text-sm"
+            >
+              <GithubIcon className="size-4 shrink-0" />
+              meu GitHub
+              <ArrowUpRight className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+            <a
+              href={`${profile.github}?tab=repositories`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 border border-line px-6 py-3 text-dim transition-colors hover:border-ink hover:text-ink"
+            >
+              Ver todos os repositórios
+            </a>
+          </div>
         </div>
       </div>
 
@@ -107,25 +104,25 @@ function Contact() {
       <footer className="mt-20 border-t border-line">
         <div className="mx-auto max-w-6xl px-6 py-7 font-mono text-[0.68rem] text-faint">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <span>© {year} murilo de souza cândido</span>
+            <span>© {year} Murilo de Souza Cândido</span>
             <span>
-              build <span className="text-signal">v2.0</span>
+              versão <span className="text-signal">v2.0</span>
             </span>
-            <span>react · tailwind · linux</span>
+            <span>Feito com React, Tailwind CSS e Linux</span>
           </div>
           <div className="mt-3 flex flex-col gap-2 border-t border-line/60 pt-3 sm:flex-row sm:items-center sm:justify-between">
             <span>
-              session uptime <span className="text-dim">{uptime}</span>
+              tempo nesta página <span className="text-dim">{uptime}</span>
             </span>
             <span>
-              last deploy <span className="text-dim">{LAST_DEPLOY}</span>
+              publicado em <span className="text-dim">{LAST_DEPLOY}</span>
             </span>
             <span className="flex items-center gap-2">
               <span
                 aria-hidden="true"
                 className="inline-block size-1.5 rounded-full bg-ok"
               />
-              all systems operational
+              site no ar
             </span>
           </div>
         </div>

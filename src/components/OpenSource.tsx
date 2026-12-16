@@ -98,7 +98,7 @@ function OpenSource() {
         aria-hidden="true"
         className="absolute top-1/2 -left-9 hidden -translate-y-1/2 rotate-180 font-mono text-[0.62rem] tracking-[0.32em] text-faint uppercase [writing-mode:vertical-rl] xl:block"
       >
-        git log --author=murilotecoteco
+        contribuições no GitHub
       </p>
 
       {/* Ícones flutuantes */}
@@ -141,8 +141,8 @@ function OpenSource() {
         <SectionHead
           index="02"
           path="open-source"
-          title="Open Source"
-          blurb="Contribuições reais em projetos da comunidade — ler código de outras pessoas, seguir convenções e escrever PRs que passam por revisão."
+          title="Código aberto"
+          blurb="Tenho contribuído com um projeto de código aberto da comunidade brasileira."
         />
 
         <div className="mt-12 grid gap-10 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-16">
@@ -150,18 +150,18 @@ function OpenSource() {
           <div>
             <div className="font-mono text-[0.7rem] tracking-wide text-faint">
               <p>
-                <span className="text-signal">#</span> diário de contribuição
+                <span className="text-signal">#</span> contribuições
               </p>
               <p className="mt-1">
-                registro: <span className="text-dim">2026-08-16 → hoje</span>
+                desde <span className="text-dim">agosto de 2026</span>
               </p>
             </div>
 
             <p className="mt-5 text-sm leading-7 font-light text-dim sm:text-base sm:leading-8">
-              Minha porta de entrada para o software livre foi contribuir com
-              um projeto real da comunidade brasileira. Cada PR é um exercício
-              de comunicação técnica: entender a base, propor uma mudança
-              clara e sustentá-la em revisão.
+              Tenho contribuído com o Calendar, da organização Tecnologia da
+              Informação Brasil. Fiz mudanças na interface e em funcionalidades
+              de cadastro, login e navegação. As propostas passam por revisão,
+              e aprendo com as sugestões que recebo.
             </p>
 
             {/* displays de terminal */}
@@ -169,15 +169,15 @@ function OpenSource() {
               {[
                 {
                   v: isLoading ? "--" : String(contributions.length).padStart(2, "0"),
-                  k: "prs",
+                  k: "PRs",
                   extra: null,
                 },
                 {
                   v: isLoading ? "--" : String(merged).padStart(2, "0"),
-                  k: "merged",
+                  k: "integrados",
                   extra: null,
                 },
-                { v: isLoading ? "--" : String(open).padStart(2, "0"), k: "open", extra: "caret" },
+                { v: isLoading ? "--" : String(open).padStart(2, "0"), k: "abertos", extra: "caret" },
               ].map((s) => (
                 <div key={s.k} className="bg-panel px-4 py-5 text-center">
                   <p className="text-3xl font-semibold tracking-tight text-ink">
@@ -229,14 +229,14 @@ function OpenSource() {
             >
               $ git log --oneline --author=murilotecoteco
               {isLoading ? (
-                <span className="font-mono text-[0.65rem] text-faint animate-pulse">fetching…</span>
+              <span className="font-mono text-[0.65rem] text-faint animate-pulse">carregando…</span>
               ) : (
                 <span className="inline-flex items-center gap-1.5 text-[0.62rem] text-ok">
                   <span className="relative flex size-1.5">
                     <span className="animate-ping absolute inline-flex size-full rounded-full bg-ok opacity-75" />
                     <span className="relative inline-flex size-1.5 rounded-full bg-ok" />
                   </span>
-                  live
+                  atualizado
                 </span>
               )}
             </p>
@@ -278,7 +278,7 @@ function OpenSource() {
                         ) : (
                           <GitPullRequest className="size-3" />
                         )}
-                        {c.state}
+                        {c.state === "merged" ? "integrado" : "aberto"}
                       </span>
                       <span className="text-[0.7rem] text-faint">
                         {c.date}
@@ -288,21 +288,11 @@ function OpenSource() {
                       {c.title}
                     </p>
                     <p className="mt-1 text-[0.7rem] break-words text-faint">
-                      refs {c.repo}
-                      {c.pr}
+                      repositório {c.repo} · PR {c.pr}
                     </p>
                   </a>
                 </li>
               ))}
-              {/* HEAD */}
-              <li aria-hidden="true" className="relative col-span-full border-l border-line pl-6 pt-1">
-                <span className="absolute top-3.5 -left-[31px] flex size-[13px] items-center justify-center rounded-full border border-line bg-panel text-[8px] text-faint">
-                  *
-                </span>
-                <p className="py-1 text-[0.7rem] text-faint">
-                  HEAD → <span className="text-signal">next-contribution</span>
-                </p>
-              </li>
             </ol>
           </div>
         </div>

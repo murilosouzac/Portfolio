@@ -4,11 +4,11 @@ import { GithubIcon } from "./system";
 import { profile } from "../data/portfolio";
 
 const links = [
-  { href: "#projetos", label: "projetos" },
-  { href: "#open-source", label: "open source" },
-  { href: "#sobre", label: "sobre" },
-  { href: "#aprendizado", label: "em aprendizado" },
-  { href: "#contato", label: "contato" },
+  { href: "#projetos", label: "Projetos" },
+  { href: "#open-source", label: "Código aberto" },
+  { href: "#sobre", label: "Sobre mim" },
+  { href: "#aprendizado", label: "Estudando" },
+  { href: "#contato", label: "Contato" },
 ];
 
 /* easing: abertura bouncy (back.out), fechamento suave e rápido (easeReverse) */
@@ -196,7 +196,7 @@ function Navbar() {
                 <span className="text-signal">┌─[</span> menu{" "}
                 <span className="text-signal">]</span>
               </span>
-              <span>esc para fechar</span>
+              <span>Esc para fechar</span>
             </div>
 
             <motion.ul
@@ -256,7 +256,7 @@ function Navbar() {
                   className="flex items-center gap-2.5 px-3 py-2 text-dim transition-colors hover:text-ink"
                 >
                   <GithubIcon className="size-4" />
-                  github
+                  GitHub
                   <span className="ml-auto text-faint">↗</span>
                 </a>
               </motion.li>

@@ -122,7 +122,7 @@ export function SectionHead({
           ))}
         </div>
         <p className="mt-2 text-right font-mono text-[0.68rem] text-faint">
-          mod <span className="text-ink">{index}</span>
+          seção <span className="text-ink">{index}</span>
           <span className="text-line-strong"> / 04</span>
         </p>
       </div>

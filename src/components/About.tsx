@@ -8,7 +8,7 @@ function About() {
         aria-hidden="true"
         className="absolute top-1/2 -left-9 hidden -translate-y-1/2 rotate-180 font-mono text-[0.62rem] tracking-[0.32em] text-faint uppercase [writing-mode:vertical-rl] xl:block"
       >
-        cat ~/sobre/CHANGELOG.md
+        meu caminho até aqui
       </p>
 
       <div className="mx-auto max-w-6xl px-6">
@@ -16,7 +16,7 @@ function About() {
           index="03"
           path="sobre"
           title="Sobre mim"
-          blurb="Estudante em formação, com projetos práticos, contribuições open source e muito espaço para continuar evoluindo."
+          blurb="Um pouco sobre o que estudo, os projetos que faço e as experiências que tive até aqui."
         />
 
         <div className="mt-12 grid gap-14 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-20">
@@ -25,46 +25,40 @@ function About() {
             <div className="border border-line">
               {/* aba do arquivo */}
               <p className="border-b border-line bg-panel px-4 py-2 font-mono text-[0.7rem] text-faint">
-                <span className="text-signal">~/sobre</span>/README.md
+                <span className="text-signal">~/sobre</span>/perfil
               </p>
 
               {/* bloco de metadados */}
               <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 border-b border-line px-4 py-3.5 font-mono text-[0.7rem]">
-                <dt className="text-faint">author:</dt>
-                <dd className="text-dim">murilo de souza cândido</dd>
-                <dt className="text-faint">local:</dt>
+                <dt className="text-faint">nome:</dt>
+                <dd className="text-dim">Murilo de Souza Cândido</dd>
+                <dt className="text-faint">localização:</dt>
                 <dd className="text-dim">Paraná, Brasil — UTC−3</dd>
-                <dt className="text-faint">status:</dt>
+                <dt className="text-faint">atualmente:</dt>
                 <dd className="text-ok">{profile.status}</dd>
                 <dt className="text-faint">idioma:</dt>
-                <dd className="text-dim">Inglês Avançado</dd>
-                <dt className="text-faint">kernel:</dt>
+                <dd className="text-dim">Inglês avançado</dd>
+                <dt className="text-faint">interesses:</dt>
                 <dd className="text-dim">Linux · software livre</dd>
               </dl>
 
               {/* corpo do README */}
               <div className="px-4 py-5">
                 <p className="text-sm leading-7 font-light text-dim sm:text-base sm:leading-8">
-                  Sou o tipo de pessoa que abre o capô. Antes de escrever
-                  software, eu queria entender o que já estava escrito — como
-                  um sistema liga, por que quebra, o que acontece por baixo da
-                  interface.
+                  Sou estudante de desenvolvimento web e gosto de aprender
+                  fazendo. Nos meus projetos, procuro entender como cada parte
+                  se conecta, da interface ao banco de dados.
                 </p>
                 <p className="mt-4 text-sm leading-7 font-light text-dim sm:text-base sm:leading-8">
-                  O Linux entrou na minha vida como resposta a essas perguntas:
-                  um sistema que se deixa estudar, cuja comunidade acredita que
-                  conhecimento deve ser aberto. É essa lógica que levo para o
-                  código — e para o Open Source.
+                  Tenho interesse em Linux e software livre. Também acompanho
+                  projetos abertos e contribuo com a comunidade.
                 </p>
                 <p className="mt-4 text-sm leading-7 font-light text-dim sm:text-base sm:leading-8">
-                  Hoje estudo Técnico em Informática para Web no IFPR,
-                  curso disciplinas de Sistemas para Internet na UTFPR como
-                  aluno especial — do Bash e do C até organização de
-                  computadores e segurança — e construo projetos próprios para
-                  transformar curiosidade em habilidade.{" "}
-                  <span className="font-medium text-ink not-italic">
-                    Uma versão de cada vez.
-                  </span>
+                  Estudo Técnico em Informática para Web no IFPR e curso
+                  disciplinas de Sistemas para Internet na UTFPR como aluno
+                  especial. Nas aulas, tenho contato com Bash e C, organização
+                  de computadores e segurança. Também desenvolvo projetos
+                  próprios para praticar.
                 </p>
               </div>
             </div>
@@ -72,7 +66,7 @@ function About() {
             {/* âncora da stack */}
             <div id="stack" className="mt-10 scroll-mt-24">
               <p className="font-mono text-[0.7rem] text-faint">
-                <span className="text-signal">$</span> ./toolchain --list
+                Tecnologias e ferramentas
               </p>
               <div className="mt-4 grid gap-6 sm:grid-cols-2">
                 {toolchain.map((g) => (
@@ -103,8 +97,7 @@ function About() {
               aria-hidden="true"
               className="mb-4 font-mono text-[0.7rem] text-faint"
             >
-              <span className="text-signal">~/sobre</span>/CHANGELOG.md — todas
-              as mudanças notáveis
+              Formação e experiências
             </p>
 
             <ol className="relative border-l border-line pl-7 sm:pl-9">
@@ -132,13 +125,9 @@ function About() {
                       >
                         {t.version}
                       </span>
-                      {isCurrent ? (
+                      {isCurrent && (
                         <span className="rounded-full border border-signal/40 px-2 py-0.5 font-mono text-[0.62rem] tracking-[0.14em] text-signal uppercase">
-                          HEAD — você está aqui
-                        </span>
-                      ) : (
-                        <span className="font-mono text-[0.7rem] text-faint">
-                          released
+                          atualmente
                         </span>
                       )}
                     </p>

@@ -136,7 +136,7 @@ function Hero() {
         className="hero-glow pointer-events-none absolute inset-0"
       />
 
-      {/* anotação de status — não é um pill */}
+      {/* apresentação breve */}
       <motion.div
         {...enter(0.1)}
         className="px-6 max-lg:mb-7 sm:px-10 lg:absolute lg:top-24 lg:right-12 lg:z-10 lg:px-0 lg:text-right"
@@ -147,7 +147,7 @@ function Hero() {
         >
           <p className="flex items-center gap-2 text-dim max-lg:justify-start lg:justify-end">
             <Dot state="ok" />
-            system.status — online
+            atualmente
           </p>
           <p className="mt-1.5">
             <span className="text-ok">{profile.status}</span>
@@ -210,7 +210,7 @@ function Hero() {
         >
           <span>estudante</span>
           <span aria-hidden="true" className="px-2 text-signal">·</span>
-          <span>front-end em formação</span>
+          <span>desenvolvimento web</span>
           <span aria-hidden="true" className="px-2 text-signal">·</span>
           <span>React</span>
           <span aria-hidden="true" className="px-2 text-signal">·</span>
@@ -226,11 +226,11 @@ function Hero() {
           {...enter(0.25)}
           className="mt-6 max-w-[36rem] text-[clamp(1.02rem,1.7vw,1.3rem)] leading-[1.65] font-light text-dim lg:ml-[22vw]"
         >
-          Estudo desenvolvimento web construindo{" "}
+          Estudo desenvolvimento web e pratico o que aprendo em{" "}
           <span className="shadow-[inset_0_-0.34em_rgb(235_94_40_/_0.28)]">
-            projetos práticos
+            projetos próprios
           </span>
-          . Exploro cada camada, registro o que aprendo e evoluo uma versão de cada vez.
+          .
         </motion.p>
 
         <motion.div
@@ -241,7 +241,7 @@ function Hero() {
             href="#projetos"
             className="group inline-flex items-center gap-2 bg-signal px-5 py-3 font-medium text-contrast transition-colors hover:bg-signal-hi"
           >
-            ver projetos
+            Ver projetos
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </a>
           <a
@@ -251,7 +251,7 @@ function Hero() {
             className="group inline-flex items-center gap-2 border border-line px-5 py-3 text-dim transition-colors hover:border-ink hover:text-ink"
           >
             <GithubIcon className="size-4" />
-            github
+            GitHub
             <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </motion.div>
@@ -276,8 +276,7 @@ function Hero() {
             className="font-mono text-[0.72rem] tracking-wide text-faint will-change-transform"
           >
             <span className="mb-2.5 block h-px w-10 bg-signal" />
-            <span className="text-dim">ifpr</span> — estudante de informática p/
-            web
+            <span className="text-dim">IFPR</span> — Técnico em Informática para Web
           </div>
         </motion.div>
       </div>
@@ -288,7 +287,7 @@ function Hero() {
         className="absolute bottom-6 left-0 right-0 mx-auto hidden w-fit flex-col items-center gap-2 font-mono text-[0.62rem] tracking-[0.3em] text-faint uppercase sm:flex"
       >
         <div className="scroll-track" />
-        <span>scroll</span>
+        <span>role para ver mais</span>
       </div>
     </section>
   );

@@ -4,22 +4,22 @@ const topics = [
   {
     name: "React",
     stage: "praticando",
-    text: "Componentes, estado, composição e interfaces com foco em organização e experiência de uso.",
+    text: "Pratico componentes, estado e composição enquanto crio interfaces.",
   },
   {
     name: "TypeScript",
     stage: "estudando",
-    text: "Tipagem gradual, contratos de dados e formas de tornar o código mais previsível.",
+    text: "Uso tipos para descrever dados e deixar o código mais fácil de entender e manter.",
   },
   {
     name: "Node.js",
     stage: "explorando",
-    text: "APIs, integração com serviços, validação, autenticação e responsabilidades no servidor.",
+    text: "Estudo como criar APIs, validar dados e conectar serviços no servidor.",
   },
   {
     name: "Angular",
     stage: "estudando",
-    text: "Estrutura de aplicações, componentes, serviços e padrões do ecossistema.",
+    text: "Estou conhecendo a estrutura do framework e praticando com componentes e serviços.",
   },
 ];
 
@@ -30,8 +30,8 @@ function Learning() {
         <SectionHead
           index="04"
           path="aprendizado"
-          title="Em aprendizado"
-          blurb="Tecnologias que estudo colocando a mão no código — com prática, dúvidas e evolução contínua."
+          title="O que estou estudando"
+          blurb="Tecnologias que estudo e pratico em projetos próprios."
         />
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2">
@@ -56,9 +56,8 @@ function Learning() {
         </div>
 
         <p className="mt-8 border-l-2 border-signal/50 pl-4 font-mono text-xs leading-6 text-dim">
-          Não apresento essas tecnologias como domínio completo. Elas fazem
-          parte do meu percurso atual de estudo e aparecem nos projetos em que
-          pratico conceitos de forma concreta.
+          Ainda estou aprendendo essas tecnologias. Aqui compartilho o que
+          estudo e pratico nos meus projetos.
         </p>
       </div>
     </section>
