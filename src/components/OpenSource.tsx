@@ -16,6 +16,17 @@ const CLONE_CMD =
 
 const GITHUB_USER = "murilotecoteco";
 
+/*
+ * A busca do GitHub retorna PRs de todos os repositórios do autor. Repositórios
+ * de atividades acadêmicas (padrão "SN-<ano>-GRUPO-<n>") não são contribuições
+ * open source e não devem aparecer nesta seção.
+ */
+const ACADEMIC_REPO_PATTERN = /^SN-\d{4}-GRUPO-\d+\//i;
+
+function isOpenSourceRepo(repo: string) {
+  return !ACADEMIC_REPO_PATTERN.test(repo);
+}
+
 interface GithubPR {
   number: number;
   title: string;
@@ -40,7 +51,9 @@ function mapPR(pr: GithubPR): Contribution {
 }
 
 function OpenSource() {
-  const [contributions, setContributions] = useState<Contribution[]>(fallbackContributions);
+  const [contributions, setContributions] = useState<Contribution[]>(() =>
+    fallbackContributions.filter((c) => isOpenSourceRepo(c.repo))
+  );
   const [isLoading, setIsLoading] = useState(true);
   const merged = contributions.filter((c) => c.state === "merged").length;
   const open = contributions.length - merged;
@@ -56,7 +69,11 @@ function OpenSource() {
       .then((data: { items?: GithubPR[] }) => {
         if (Array.isArray(data.items) && data.items.length > 0) {
           const filtered = data.items.filter(
-            (pr) => pr.state === "open" || pr.pull_request.merged_at !== null
+            (pr) =>
+              (pr.state === "open" || pr.pull_request.merged_at !== null) &&
+              isOpenSourceRepo(
+                pr.repository_url.replace("https://api.github.com/repos/", "")
+              )
           );
           setContributions(filtered.map(mapPR));
         }
