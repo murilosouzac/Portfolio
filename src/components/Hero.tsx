@@ -98,7 +98,7 @@ function Hero() {
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "editorial" } });
-      tl.from("[data-hero-top]", { autoAlpha: 0, y: -12, duration: 0.7 }, 0.05)
+      tl.from("[data-hero-top]", { y: -12, duration: 0.7 }, 0.05)
         .from(
           "[data-hero-line] > span",
           { yPercent: 115, rotate: 1.5, duration: 1.05, stagger: 0.09 },
@@ -106,15 +106,15 @@ function Hero() {
         )
         .from(
           "[data-hero-copy] > *",
-          { autoAlpha: 0, y: 22, duration: 0.85, stagger: 0.07 },
+          { y: 22, duration: 0.85, stagger: 0.07 },
           0.42,
         )
         .from(
           "[data-hero-art]",
-          { autoAlpha: 0, y: 30, scale: 0.97, duration: 0.95 },
+          { y: 30, scale: 0.97, duration: 0.95 },
           0.5,
         )
-        .from("[data-hero-bottom]", { autoAlpha: 0, y: 12, duration: 0.6 }, 0.82);
+        .from("[data-hero-bottom]", { y: 12, duration: 0.6 }, 0.82);
 
       gsap.to("[data-spin]", {
         rotate: 110,

@@ -66,7 +66,6 @@ function ProjectArtwork({ project }: { project: Project }) {
       data-cursor="view"
       data-project-art
       data-reveal="clip"
-      aria-label={`Abrir demonstração de ${project.title} em nova aba`}
       className="group/art block rounded-2xl select-none"
     >
       <figure className="flex h-full flex-col overflow-hidden rounded-2xl border border-paper/10 bg-[#0a0b0f] shadow-[0_22px_55px_rgb(17_18_20_/_0.22)]">
