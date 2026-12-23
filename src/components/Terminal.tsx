@@ -224,7 +224,7 @@ function Terminal() {
     <section
       ref={rootRef}
       aria-label="Terminal interativo"
-      className="overflow-hidden rounded-2xl border border-paper/15 bg-[#0b0d12] font-mono text-[0.72rem] text-paper shadow-[0_18px_45px_rgb(17_18_20_/_0.2)]"
+      className="theme-dark overflow-hidden rounded-2xl border border-paper/15 bg-[#0b0d12] font-mono text-[0.72rem] text-paper shadow-[0_18px_45px_rgb(17_18_20_/_0.2)]"
     >
       <button
         type="button"

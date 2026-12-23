@@ -15,7 +15,7 @@ function Headline({ text }: { text: string }) {
   return (
     <>
       {text.slice(0, index)}
-      <mark className="box-decoration-clone bg-lime px-1.5 font-medium text-ink">
+      <mark className="box-decoration-clone bg-lime px-1.5 font-medium text-contrast">
         {marker}
       </mark>
       {text.slice(index + marker.length)}
@@ -200,8 +200,8 @@ function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_16%,rgb(30_64_255_/_0.13),transparent_56%),radial-gradient(ellipse_at_10%_88%,rgb(200_255_0_/_0.26),transparent_50%)]" />
-        <div className="absolute inset-0 opacity-40 [background-image:linear-gradient(to_right,rgb(17_18_20_/_0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgb(17_18_20_/_0.06)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:linear-gradient(to_bottom,black,transparent_88%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_22%,rgb(30_64_255_/_0.1),rgb(115_160_128_/_0.08)_15%,rgb(200_255_0_/_0.08)_31%,transparent_63%)]" />
+        <div className="absolute inset-0 opacity-25 [background-image:linear-gradient(to_right,rgb(17_18_20_/_0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgb(17_18_20_/_0.06)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:linear-gradient(to_bottom,black,transparent_88%)]" />
         <div
           data-spin
           className="absolute top-[10%] -right-40 size-[24rem] rounded-full border border-dashed border-blue/30 sm:right-[-8rem] sm:size-[36rem] xl:right-[2%]"
@@ -210,9 +210,6 @@ function Hero() {
           data-depth="0.35"
           className="absolute top-[23%] right-[9%] hidden size-24 rounded-full border border-ink/15 lg:block"
         />
-        <div data-depth="0.6" className="absolute top-[38%] left-[4%] hidden lg:block">
-          <span className="block size-12 rotate-45 bg-lime/80" />
-        </div>
         <div
           data-depth="0.5"
           className="absolute top-[14%] left-[46%] hidden h-20 w-px bg-ink/15 xl:block"
@@ -324,13 +321,13 @@ function Hero() {
 
           {/* cartão editorial com composição geométrica e prova social */}
           <div data-hero-art className="relative lg:col-span-5">
-            <div className="relative overflow-hidden rounded-2xl border border-ink/12 bg-white/55 p-6 backdrop-blur-sm sm:p-7">
-              <div className="flex items-center justify-between gap-4 border-b border-ink/10 pb-4">
-                <span className="eyebrow inline-flex items-center gap-2 text-ink">
+            <div className="relative overflow-hidden rounded-2xl border border-paper/15 bg-ink p-6 text-paper shadow-[0_24px_70px_rgb(17_18_20_/_0.16)] sm:p-7">
+              <div className="flex items-center justify-between gap-4 border-b border-paper/15 pb-4">
+                <span className="eyebrow inline-flex items-center gap-2 text-paper">
                   <Dot />
                   em atividade
                 </span>
-                <span className="eyebrow text-[0.625rem] text-muted">
+                <span className="eyebrow text-[0.625rem] text-mist">
                   edição 2026
                 </span>
               </div>
@@ -339,15 +336,15 @@ function Hero() {
                 <div className="relative shrink-0" data-depth="0.45">
                   <div
                     aria-hidden="true"
-                    className="relative grid size-36 place-items-center rounded-full bg-blue sm:size-44"
+                    className="relative grid size-36 place-items-center rounded-full border border-paper/60 bg-transparent sm:size-44"
                   >
-                    <span className="absolute inset-2.5 rounded-full border border-paper/30" />
-                    <span className="absolute inset-6 rounded-full border border-dashed border-paper/30" />
+                    <span className="absolute inset-2.5 rounded-full border border-paper/35" />
+                    <span className="absolute inset-6 rounded-full border border-dashed border-paper/35" />
                     <span className="font-serif text-6xl leading-none text-paper italic sm:text-7xl">
                       M
                     </span>
-                    <span className="absolute -top-1 right-3 size-5 rounded-full bg-lime ring-4 ring-paper" />
-                    <span className="absolute -bottom-1 -left-1 size-3 rotate-45 bg-ink" />
+                    <span className="absolute -top-1 right-3 size-5 rounded-full bg-paper ring-4 ring-ink" />
+                    <span className="absolute -bottom-1 -left-1 size-3 rotate-45 bg-paper" />
                   </div>
                 </div>
 
@@ -355,28 +352,28 @@ function Hero() {
                   <p className="flex items-baseline gap-1.5">
                     <span
                       data-count="8"
-                      className="text-[clamp(3.4rem,5.2vw,4.8rem)] leading-[0.8] font-black tracking-[-0.06em] text-ink"
+                      className="text-[clamp(3.4rem,5.2vw,4.8rem)] leading-[0.8] font-black tracking-[-0.06em] text-paper"
                     >
                       08
                     </span>
-                    <span className="font-serif text-3xl leading-none text-blue italic">
+                    <span className="font-serif text-3xl leading-none text-paper italic">
                       PRs
                     </span>
                   </p>
-                  <p className="mt-3 max-w-[14rem] text-sm leading-6 font-light text-muted">
+                  <p className="mt-3 max-w-[14rem] text-sm leading-6 font-light text-mist">
                     pull requests mesclados em código aberto no projeto
                     Calendar.
                   </p>
                   <a
                     href="#open-source"
-                    className="link-line mt-4 inline-flex items-center gap-1.5 font-mono text-[0.68rem] tracking-[0.08em] text-ink uppercase"
+                    className="link-line mt-4 inline-flex items-center gap-1.5 font-mono text-[0.68rem] tracking-[0.08em] text-paper uppercase"
                   >
                     ver contribuições <span aria-hidden="true">→</span>
                   </a>
                 </div>
               </div>
 
-              <dl className="mt-7 grid border-t border-ink/10 font-mono text-[0.68rem]">
+              <dl className="mt-7 grid border-t border-paper/15 font-mono text-[0.68rem]">
                 {[
                   ["foco", "APIs REST · integrações · PostgreSQL"],
                   ["formação", "IFPR concluído · ADS em 2027"],
@@ -384,12 +381,12 @@ function Hero() {
                 ].map(([label, value]) => (
                   <div
                     key={label}
-                    className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-ink/10 py-2.5 last:border-b-0 last:pb-0"
+                    className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-paper/15 py-2.5 last:border-b-0 last:pb-0"
                   >
-                    <dt className="tracking-[0.12em] text-muted uppercase">
+                    <dt className="tracking-[0.12em] text-mist uppercase">
                       {label}
                     </dt>
-                    <dd className="text-ink">{value}</dd>
+                    <dd className="text-paper">{value}</dd>
                   </div>
                 ))}
               </dl>
@@ -401,7 +398,7 @@ function Hero() {
               data-depth="0.85"
               className="absolute -top-5 -right-2 hidden sm:block"
             >
-              <span className="block size-14 rotate-12 rounded-xl border border-ink/20 bg-lime/80" />
+              <span className="block size-14 rotate-12 rounded-xl border border-ink/20 bg-transparent" />
             </span>
             <span
               aria-hidden="true"

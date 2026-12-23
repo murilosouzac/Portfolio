@@ -73,7 +73,7 @@ function Contact() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_82%_12%,rgb(30_64_255_/_0.32),transparent_52%),radial-gradient(ellipse_at_10%_88%,rgb(200_255_0_/_0.1),transparent_44%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_82%_12%,rgb(30_64_255_/_0.2),transparent_52%),radial-gradient(ellipse_at_10%_88%,rgb(200_255_0_/_0.06),transparent_44%)]" />
         <div className="absolute inset-0 opacity-25 [background-image:linear-gradient(to_right,rgb(244_242_237_/_0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgb(244_242_237_/_0.08)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
         <div className="absolute -top-32 -right-24 size-[26rem] rounded-full border border-paper/10" />
         <div className="absolute top-10 right-16 size-[15rem] rounded-full border border-dashed border-paper/15" />
@@ -90,7 +90,7 @@ function Contact() {
           title={
             <>
               Vamos construir{" "}
-              <em className="font-serif font-normal tracking-normal text-lime italic">
+                <em className="font-serif font-normal tracking-normal text-paper italic">
                 algo juntos?
               </em>
             </>

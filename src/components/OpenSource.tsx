@@ -41,14 +41,14 @@ function OpenSource() {
       id="open-source"
       ref={rootRef}
       aria-labelledby="open-source-heading"
-      className="theme-blue relative isolate overflow-hidden border-b border-blue-deep bg-blue py-16 text-paper lg:py-28"
+      className="theme-dark relative isolate overflow-hidden border-b border-paper/15 bg-ink py-16 text-paper lg:py-28"
     >
       {/* geometria decorativa monocromática */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_12%_10%,rgb(200_255_0_/_0.16),transparent_46%),radial-gradient(ellipse_at_88%_86%,rgb(22_49_204_/_0.9),transparent_58%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_12%_10%,rgb(200_255_0_/_0.04),transparent_46%),radial-gradient(ellipse_at_88%_86%,rgb(30_64_255_/_0.12),transparent_58%)]" />
         <div className="absolute -top-44 right-[-8rem] size-[30rem] rounded-full border border-paper/15" />
         <div className="absolute -top-20 right-[2rem] size-[18rem] rounded-full border border-dashed border-paper/20" />
         <span className="absolute right-6 -bottom-20 hidden font-black text-[18rem] leading-none tracking-[-0.08em] text-paper/[0.07] select-none lg:block">
@@ -61,7 +61,7 @@ function OpenSource() {
           id="open-source-heading"
           index="02"
           path="open-source"
-          tone="blue"
+          tone="dark"
           meta="8 PRs mesclados"
           title={
             <>
@@ -92,9 +92,9 @@ function OpenSource() {
 
               <div
                 data-stagger
-                className="mt-8 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-paper/25 bg-paper/25"
+                className="mt-8 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-paper/15 bg-paper/15"
               >
-                <div className="bg-blue px-4 py-5">
+                <div className="bg-paper/[0.045] px-4 py-5">
                   <p className="text-4xl leading-none font-black tracking-[-0.04em] text-paper">
                     <span data-count="8">08</span>
                   </p>
@@ -102,7 +102,7 @@ function OpenSource() {
                     PRs mesclados
                   </p>
                 </div>
-                <div className="bg-blue px-4 py-5">
+                <div className="bg-paper/[0.045] px-4 py-5">
                   <p className="text-4xl leading-none font-black tracking-[-0.04em] text-paper">
                     <span data-count="1">01</span>
                   </p>
@@ -110,7 +110,7 @@ function OpenSource() {
                     projeto
                   </p>
                 </div>
-                <div className="bg-blue px-4 py-5">
+                <div className="bg-paper/[0.045] px-4 py-5">
                   <p className="text-4xl leading-none font-black tracking-[-0.04em] text-paper">
                     2026
                   </p>
@@ -120,7 +120,7 @@ function OpenSource() {
                 </div>
               </div>
 
-              <div className="mt-6 rounded-2xl border border-paper/25 bg-blue-deep/70 p-4 backdrop-blur-sm">
+              <div className="mt-6 rounded-2xl border border-paper/15 bg-blue-deep/35 p-4 backdrop-blur-sm">
                 <p className="eyebrow text-[0.6rem] text-lime">
                   $ clonar o repositório
                 </p>
@@ -187,7 +187,7 @@ function OpenSource() {
           {/* git log das contribuições reais */}
           <div className="lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-paper/25 pb-3">
-              <p className="eyebrow flex items-center gap-2 text-[0.64rem] text-paper">
+              <p className="eyebrow flex items-center gap-2 text-[0.64rem] text-mist">
                 <GitMerge className="size-3.5 text-lime" aria-hidden="true" />
                 pull requests mesclados
               </p>
@@ -208,7 +208,7 @@ function OpenSource() {
                     href={contribution.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex flex-col gap-1.5 px-3 py-4 transition-colors hover:bg-ink focus-visible:bg-ink sm:grid sm:grid-cols-[6.2rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-4 sm:px-4"
+                className="group flex flex-col gap-1.5 px-3 py-4 transition-colors hover:bg-paper/[0.07] focus-visible:bg-paper/[0.07] sm:grid sm:grid-cols-[6.2rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-4 sm:px-4"
                   >
                     <span className="flex items-baseline gap-2.5 font-mono text-[0.72rem] font-medium tracking-[0.04em] text-lime">
                       PR {contribution.pr}

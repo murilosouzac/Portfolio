@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { toolchain } from "../data/portfolio";
 import { useSectionMotion } from "../lib/motion";
+import InfiniteTechCarousel from "./InfiniteTechCarousel";
 
 function TechStack() {
   const rootRef = useRef<HTMLElement>(null);
@@ -73,13 +74,7 @@ function TechStack() {
           ))}
         </div>
 
-        <p
-          data-reveal="up"
-          className="eyebrow mt-6 text-[0.625rem] text-muted"
-        >
-          também no fluxo: GitHub Actions · Conventional Commits · Vercel ·
-          Render · Figma
-        </p>
+        <InfiniteTechCarousel />
       </div>
     </section>
   );

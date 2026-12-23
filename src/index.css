@@ -72,29 +72,33 @@
   src: url("/fonts/jetbrains-mono-latin-600-normal.woff2") format("woff2");
 }
 
-/*
-  Design system — "sistema em construção" v2
-  Base azul-cinza profunda + laranja queimado como único acento.
-  Archivo para display e conteúdo, JetBrains Mono só em microlabels técnicos.
-*/
+/* Paleta do layout de referência: papel claro, tinta escura e acentos azul/lime. */
 @theme {
   --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: Georgia, "Times New Roman", serif;
 
-  --color-shell: #0b0e13;
-  --color-contrast: #160b06;
-  --color-panel: #10141b;
-  --color-raise: #151a23;
-  --color-line: #1d232e;
-  --color-line-strong: #7b8798;
+  --color-shell: #f4f2ed;
+  --color-contrast: #111214;
+  --color-panel: #ffffff;
+  --color-raise: #f4f2ed;
+  --color-line: #dcd9d0;
+  --color-line-strong: #777a84;
 
-  --color-ink: #e9e7e0;
-  --color-dim: #b2bbc7;
-  --color-faint: #98a4b5;
+  --color-ink: #111214;
+  --color-dim: #333640;
+  --color-faint: #5a5d66;
+  --color-muted: #5a5d66;
+  --color-mist: #c3c1bc;
+  --color-paper: #f4f2ed;
+  --color-paper-soft: #eeece6;
+  --color-blue: #1e40ff;
+  --color-blue-deep: #172bb2;
+  --color-lime: #c8ff00;
 
-  --color-signal: #eb5e28;
-  --color-signal-hi: #ff8a55;
+  --color-signal: #c8ff00;
+  --color-signal-hi: #d9ff4d;
   --color-ok: #3ecf8e;
 
   --animate-dot-pulse: dot-pulse 2.4s ease-in-out infinite;
@@ -189,6 +193,108 @@
   }
 }
 
+/* Espaçamento editorial compartilhado pelas seções, conforme a referência. */
+.gutter {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .gutter {
+    padding-inline: 2.25rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .gutter {
+    padding-inline: 4rem;
+  }
+}
+
+/* Labels pequenos usam a mesma voz monoespaçada da navegação. */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Ações arredondadas e variantes de contraste dos temas claro e escuro. */
+.btn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  padding: 0.5rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-ink {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.btn-ink:hover {
+  background: var(--color-blue);
+}
+
+.btn-lime {
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+
+.btn-lime:hover {
+  background: var(--color-paper);
+}
+
+.btn-outline {
+  border-color: rgb(17 18 20 / 0.2);
+  color: var(--color-ink);
+}
+
+.btn-outline:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.btn-outline-light {
+  border-color: rgb(244 242 237 / 0.25);
+  color: var(--color-paper);
+}
+
+.btn-outline-light:hover {
+  border-color: var(--color-lime);
+  color: var(--color-lime);
+}
+
+.link-line {
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  text-decoration-skip-ink: auto;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+
 /* grão fino sobre a página inteira — textura de material técnico */
 body::after {
   content: "";
@@ -200,17 +306,17 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.028 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* brilhos quentes discretos do hero — nada de grid */
+/* Gradientes do hero com azul e lime em baixa opacidade. */
 .hero-glow {
   background:
     radial-gradient(
       52rem 30rem at 82% -6%,
-      rgb(235 94 40 / 0.07),
+      rgb(30 64 255 / 0.1),
       transparent 62%
     ),
     radial-gradient(
       40rem 26rem at -8% 108%,
-      rgb(62 207 142 / 0.04),
+      rgb(200 255 0 / 0.1),
       transparent 60%
     );
 }
@@ -256,6 +362,27 @@ body::after {
   text-transform: uppercase;
 }
 
+/* Faixa de tecnologias: dois grupos idênticos permitem um loop sem salto. */
+.marquee {
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 48s linear infinite;
+  will-change: transform;
+}
+
+.marquee.is-dragging .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -267,7 +394,67 @@ body::after {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
 }
 
-/* Fallback para acentos: usa Noto Sans quando Archivo nao suporte */
-.text-ink, .text-blue, .font-serif { font-family: "Archivo", "Noto Sans", system-ui, sans-serif !important; }
+/* Infinite Tech Carousel Styles */
+.tech-carousel-wrapper {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-top: 1.5rem;
+}
+
+.tech-carousel-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: tech-scroll-left 48s linear infinite;
+  will-change: transform;
+}
+
+.tech-carousel-track-reverse {
+  animation-name: tech-scroll-right;
+  animation-duration: 56s;
+}
+
+.tech-carousel-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+.tech-key {
+  flex: none;
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.tech-key:hover {
+  border-color: var(--color-lime);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+@keyframes tech-scroll-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes tech-scroll-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-carousel-track {
+    animation: none !important;
+  }
+}

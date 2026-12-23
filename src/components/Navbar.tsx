@@ -125,17 +125,17 @@ function Navbar() {
     <header className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3 sm:top-5">
       <nav
         aria-label="Navegação principal"
-        className="pointer-events-auto relative z-50 flex max-w-full items-center gap-0.5 rounded-full border border-ink/10 bg-paper/85 p-1.5 shadow-[0_12px_44px_rgb(17_18_20_/_0.14)] backdrop-blur-xl sm:gap-1"
+        className="pointer-events-auto relative z-50 flex max-w-full items-center gap-0.5 rounded-full border border-paper/15 bg-ink p-1.5 text-paper shadow-[0_12px_44px_rgb(17_18_20_/_0.2)] backdrop-blur-xl sm:gap-1"
       >
         <a
           href="#inicio"
           aria-label="MC. — voltar ao início"
-          className="grid min-h-10 place-items-center rounded-full px-2.5 text-[0.82rem] font-black tracking-tight text-ink transition-colors hover:bg-ink/5 sm:px-3.5"
+          className="grid min-h-10 place-items-center rounded-full px-2.5 text-[0.82rem] font-black tracking-tight text-paper transition-colors hover:bg-paper/10 sm:px-3.5"
         >
           MC<span className="text-blue">.</span>
         </a>
 
-        <span aria-hidden="true" className="mx-0.5 h-4 w-px bg-ink/15" />
+        <span aria-hidden="true" className="mx-0.5 h-4 w-px bg-paper/20" />
 
         <div className="hidden items-center gap-0.5 lg:flex">
           {links.map((link) => {
@@ -147,8 +147,8 @@ function Navbar() {
                 aria-current={isActive ? "location" : undefined}
                 className={`inline-flex min-h-10 items-center rounded-full px-3.5 font-mono text-[0.68rem] leading-4 tracking-[0.08em] uppercase transition-colors ${
                   isActive
-                    ? "bg-ink text-paper"
-                    : "text-muted hover:bg-ink/5 hover:text-ink"
+                    ? "bg-paper text-ink"
+                    : "text-mist hover:bg-paper/10 hover:text-paper"
                 }`}
               >
                 {link.label}
@@ -159,7 +159,7 @@ function Navbar() {
 
         <span
           aria-hidden="true"
-          className="mx-0.5 hidden h-4 w-px bg-ink/15 lg:block"
+          className="mx-0.5 hidden h-4 w-px bg-paper/20 lg:block"
         />
 
         <div className="flex items-center gap-0.5">
@@ -168,7 +168,7 @@ function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub de Murilo (abre em nova aba)"
-            className="hidden size-10 place-items-center rounded-full text-ink transition-colors hover:bg-ink/5 hover:text-blue sm:grid"
+            className="hidden size-10 place-items-center rounded-full text-paper transition-colors hover:bg-paper/10 hover:text-lime sm:grid"
           >
             <GithubIcon className="size-[15px]" />
           </a>
@@ -177,14 +177,14 @@ function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn de Murilo (abre em nova aba)"
-            className="hidden size-10 place-items-center rounded-full text-ink transition-colors hover:bg-ink/5 hover:text-blue sm:grid"
+            className="hidden size-10 place-items-center rounded-full text-paper transition-colors hover:bg-paper/10 hover:text-lime sm:grid"
           >
             <LinkedinIcon className="size-[14px]" />
           </a>
           <a
             href={profile.cv}
             download
-            className="ml-0.5 hidden min-h-10 items-center gap-1.5 rounded-full bg-lime px-3.5 font-mono text-[0.68rem] font-medium tracking-[0.08em] text-ink uppercase transition-colors hover:bg-ink hover:text-paper sm:inline-flex"
+            className="ml-0.5 hidden min-h-10 items-center gap-1.5 rounded-full px-3.5 font-mono text-[0.68rem] font-medium tracking-[0.08em] text-paper uppercase transition-colors hover:bg-paper/10 sm:inline-flex"
           >
             <Download className="size-3.5" aria-hidden="true" />
             CV
@@ -193,7 +193,7 @@ function Navbar() {
             href={profile.cv}
             download
             aria-label="Baixar currículo em PDF"
-            className="grid size-10 place-items-center rounded-full bg-lime text-ink transition-colors hover:bg-ink hover:text-paper sm:hidden"
+            className="grid size-10 place-items-center rounded-full text-paper transition-colors hover:bg-paper/10 sm:hidden"
           >
             <Download className="size-4" aria-hidden="true" />
           </a>
@@ -204,7 +204,7 @@ function Navbar() {
             aria-expanded={open}
             aria-controls="menu-mobile"
             aria-label={open ? "Fechar menu de navegação" : "Abrir menu de navegação"}
-            className="relative grid size-10 place-items-center rounded-full text-ink transition-colors hover:bg-ink/5 lg:hidden"
+            className="relative grid size-10 place-items-center rounded-full text-paper transition-colors hover:bg-paper/10 lg:hidden"
           >
             <span aria-hidden="true" className="relative block h-3 w-4">
               <span

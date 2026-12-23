@@ -255,7 +255,7 @@ function About() {
                             {entry.version}
                           </span>
                           {isCurrent && (
-                            <span className="eyebrow rounded-full bg-lime px-2.5 py-1 text-[0.58rem] leading-none text-ink">
+                            <span className="eyebrow rounded-full bg-lime px-2.5 py-1 text-[0.58rem] leading-none text-contrast">
                               atualmente
                             </span>
                           )}
