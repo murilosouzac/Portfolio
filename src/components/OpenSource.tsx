@@ -208,10 +208,12 @@ function OpenSource() {
                     href={contribution.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                className="group flex flex-col gap-1.5 px-3 py-4 transition-colors hover:bg-paper/[0.07] focus-visible:bg-paper/[0.07] sm:grid sm:grid-cols-[6.2rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-4 sm:px-4"
+                    className="group flex flex-col gap-1.5 px-3 py-4 transition-colors hover:bg-paper/[0.07] focus-visible:bg-paper/[0.07] sm:grid sm:grid-cols-[8rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-4 sm:px-4"
                   >
                     <span className="flex items-baseline gap-2.5 font-mono text-[0.72rem] font-medium tracking-[0.04em] text-lime">
-                      PR {contribution.pr}
+                      <span className="whitespace-nowrap">
+                        PR {contribution.pr}
+                      </span>
                       <span className="hidden text-[0.62rem] font-normal tracking-[0.08em] text-paper uppercase sm:inline">
                         integrado
                       </span>
