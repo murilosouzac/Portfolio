@@ -17,7 +17,6 @@ export const profile = {
   email: "candidomurilo809@gmail.com",
   github: "https://github.com/murilosouzac",
   linkedin: "https://www.linkedin.com/in/murilosouzac/",
-  cv: "#cv-em-breve",
   bio: [
     "Sou desenvolvedor back-end e full-stack em formação, com experiência prática em sistemas internos para marketplaces, integrações com APIs REST e contribuições em código aberto.",
     "Gosto de entender o problema de ponta a ponta: modelo de dados, regras no servidor, integrações e a interface que torna tudo utilizável. Busco um estágio em desenvolvimento de software para evoluir em time e contribuir com entregas reais.",

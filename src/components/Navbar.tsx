@@ -9,6 +9,7 @@ import { Download } from "lucide-react";
 import { profile } from "../data/portfolio";
 import { gsap } from "../lib/gsap";
 import { useReducedMotion } from "../lib/useReducedMotion";
+import CvNoticeButton from "./CvNoticeButton";
 import { GithubIcon, LinkedinIcon } from "./system";
 
 const links = [
@@ -180,21 +181,20 @@ function Navbar() {
           >
             <LinkedinIcon className="size-[14px]" />
           </a>
-          <button
-            type="button"
-            className="ml-0.5 hidden min-h-10 items-center gap-1.5 rounded-full px-3.5 font-mono text-[0.68rem] font-medium tracking-[0.08em] text-paper uppercase transition-colors hover:bg-paper/10 sm:inline-flex"
-            onClick={() => alert("CV em breve — estarei disponível para download em instantes.")}
+          <CvNoticeButton
+            wrapperClassName="hidden sm:inline-flex"
+            className="ml-0.5 inline-flex min-h-10 items-center gap-1.5 rounded-full px-3.5 font-mono text-[0.68rem] font-medium tracking-[0.08em] text-paper uppercase transition-colors hover:bg-paper/10"
           >
             <Download className="size-3.5" aria-hidden="true" />
             CV
-          </button>
-          <button
-            type="button"
-            className="grid size-10 place-items-center rounded-full text-paper transition-colors hover:bg-paper/10 sm:hidden"
-            onClick={() => alert("CV em breve — estarei disponível para download em instantes.")}
+          </CvNoticeButton>
+          <CvNoticeButton
+            ariaLabel="CV em breve"
+            wrapperClassName="sm:hidden"
+            className="grid size-10 place-items-center rounded-full text-paper transition-colors hover:bg-paper/10"
           >
             <Download className="size-4" aria-hidden="true" />
-          </button>
+          </CvNoticeButton>
           <button
             ref={toggleRef}
             type="button"
@@ -304,14 +304,13 @@ function Navbar() {
                 <GithubIcon className="size-3.5" />
                 GitHub
               </a>
-              <a
-                href={profile.cv}
-                download
-                className="btn btn-ink col-span-2 w-full"
+              <CvNoticeButton
+                wrapperClassName="col-span-2 w-full"
+                className="btn btn-ink w-full"
               >
                 <Download className="size-3.5" aria-hidden="true" />
-                Baixar CV (PDF)
-              </a>
+                Baixar CV
+              </CvNoticeButton>
             </div>
           </div>
         </>

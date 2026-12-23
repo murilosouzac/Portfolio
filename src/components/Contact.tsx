@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { profile } from "../data/portfolio";
 import { useSectionMotion } from "../lib/motion";
+import CvNoticeButton from "./CvNoticeButton";
 import {
   GithubIcon,
   LinkedinIcon,
@@ -157,16 +158,14 @@ function Contact() {
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </a>
 
-              <button
-                type="button"
-                data-magnetic="0.12"
+              <CvNoticeButton
+                magnetic="0.12"
                 className="btn btn-outline-light min-h-12 px-5"
-                onClick={() => alert("CV em breve — estarei disponível para download em instantes.")}
               >
                 <Download className="size-4" aria-hidden="true" />
                 Baixar CV
                 <span className="sr-only"> (em breve)</span>
-              </button>
+              </CvNoticeButton>
 
               <a
                 href={profile.github}

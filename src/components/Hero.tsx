@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 import { profile } from "../data/portfolio";
 import { gsap } from "../lib/gsap";
 import { useReducedMotion } from "../lib/useReducedMotion";
+import CvNoticeButton from "./CvNoticeButton";
 import { Dot, GithubIcon, LinkedinIcon } from "./system";
 
 const GLYPHS = "#$%&@/\\<>[]=+*";
@@ -294,16 +295,14 @@ function Hero() {
                 Ver projetos
                 <ArrowDown className="size-4" aria-hidden="true" />
               </a>
-              <button
-                type="button"
-                data-magnetic="0.16"
+              <CvNoticeButton
+                magnetic="0.16"
                 className="btn btn-outline min-h-12 px-5"
-                onClick={() => alert("CV em breve — estarei disponível para download em instantes.")}
               >
                 <Download className="size-4" aria-hidden="true" />
                 Baixar CV
                 <span className="sr-only"> (em breve)</span>
-              </button>
+              </CvNoticeButton>
               <a
                 href={profile.linkedin}
                 target="_blank"

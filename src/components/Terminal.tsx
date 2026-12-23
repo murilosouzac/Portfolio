@@ -5,6 +5,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
+import { Clock3 } from "lucide-react";
 import { profile, projects } from "../data/portfolio";
 
 /*
@@ -171,13 +172,12 @@ function Terminal() {
             linkedin.com/in/murilosouzac ↗
           </a>
           <br />
-          <button
-            type="button"
-            className="text-lime underline underline-offset-2"
-            onClick={() => alert("CV em breve — estarei disponível para download em instantes.")}
-          >
-            baixar currículo (em breve)
-          </button>
+          <div className="mt-2 inline-flex items-center gap-2 rounded-xl border border-paper/15 bg-paper/[0.055] px-3 py-2 text-paper">
+            <Clock3 className="size-4 shrink-0 text-lime" aria-hidden="true" />
+            <span>
+              CV <span className="text-lime">em breve</span>
+            </span>
+          </div>
         </>,
       );
     } else if (name === "github") {
