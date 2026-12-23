@@ -268,3 +268,6 @@ body::after {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Fallback para acentos: usa Noto Sans quando Archivo nao suporte */
+.text-ink, .text-blue, .font-serif { font-family: "Archivo", "Noto Sans", system-ui, sans-serif !important; }

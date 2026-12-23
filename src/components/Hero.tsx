@@ -1,293 +1,440 @@
-import { useEffect, useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import Terminal from "./Terminal";
-import { Dot, GithubIcon } from "./system";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 import { profile } from "../data/portfolio";
+import { gsap } from "../lib/gsap";
+import { useReducedMotion } from "../lib/useReducedMotion";
+import { Dot, GithubIcon, LinkedinIcon } from "./system";
 
 const GLYPHS = "#$%&@/\\<>[]=+*";
 
-/* embaralha as letras em caracteres técnicos e resolve de volta */
-function Scramble({
+/** Destaca o número de PRs dentro da copy principal sem alterar o texto. */
+function Headline({ text }: { text: string }) {
+  const marker = "8 pull requests";
+  const index = text.indexOf(marker);
+  if (index === -1) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, index)}
+      <mark className="box-decoration-clone bg-lime px-1.5 font-medium text-ink">
+        {marker}
+      </mark>
+      {text.slice(index + marker.length)}
+    </>
+  );
+}
+
+/** Embaralha as letras com GSAP ao passar o mouse; sr-only preserva a leitura. */
+function ScrambleText({
   text,
   className = "",
 }: {
   text: string;
   className?: string;
 }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const busy = useRef(false);
-  const reduce = useReducedMotion();
+  const visualRef = useRef<HTMLSpanElement>(null);
+  const tweenRef = useRef<gsap.core.Tween | null>(null);
+  const reduced = useReducedMotion();
 
-  const run = () => {
-    if (reduce || busy.current) return;
-    const el = ref.current;
-    if (!el) return;
-    busy.current = true;
+  useEffect(
+    () => () => {
+      tweenRef.current?.kill();
+    },
+    [],
+  );
 
-    const spans = [...text].map((ch) => {
-      const s = document.createElement("span");
-      s.textContent = ch;
-      s.className = "inline-block min-w-[0.28em]";
-      return s;
+  const scramble = () => {
+    const el = visualRef.current;
+    if (reduced || !el) return;
+    const chars = Array.from(text);
+    const state = { progress: 0 };
+
+    tweenRef.current?.kill();
+    tweenRef.current = gsap.to(state, {
+      progress: 1,
+      duration: 0.72,
+      ease: "none",
+      onUpdate: () => {
+        const settledUntil = state.progress * 1.45 - 0.2;
+        el.textContent = chars
+          .map((char, index) => {
+            if (char === " ") return " ";
+            const position = (index + 1) / chars.length;
+            if (state.progress >= 1 || position < settledUntil) return char;
+            return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+          })
+          .join("");
+      },
+      onComplete: () => {
+        el.textContent = text;
+      },
     });
-    el.replaceChildren(...spans);
-
-    const settled = spans.map(() => false);
-    let frame = 0;
-    const tick = () => {
-      let done = true;
-      spans.forEach((s, i) => {
-        if (settled[i]) return;
-        if (frame > i * 3 + 6) {
-          settled[i] = true;
-          s.textContent = text[i];
-        } else {
-          done = false;
-          s.textContent = GLYPHS[(Math.random() * GLYPHS.length) | 0];
-        }
-      });
-      if (done) {
-        busy.current = false;
-      } else {
-        frame++;
-        requestAnimationFrame(tick);
-      }
-    };
-    requestAnimationFrame(tick);
   };
 
   return (
     <span
-      ref={ref}
       className={className}
-      onPointerEnter={(e) => {
-        /* em touch, pointerenter dispara no tap — o scramble é efeito de mouse */
-        if (e.pointerType === "mouse") run();
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse" || event.pointerType === "pen") {
+          scramble();
+        }
       }}
     >
-      {text}
+      <span className="sr-only">{text}</span>
+      <span ref={visualRef} aria-hidden="true" className="inline-block">
+        {text}
+      </span>
     </span>
   );
 }
 
 function Hero() {
   const rootRef = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
+  const reduced = useReducedMotion();
 
-  /* parallax sutil das anotações flutuantes (lerp via rAF) */
+  /* entrada editorial em timeline única */
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root || reduced) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "editorial" } });
+      tl.from("[data-hero-top]", { autoAlpha: 0, y: -12, duration: 0.7 }, 0.05)
+        .from(
+          "[data-hero-line] > span",
+          { yPercent: 115, rotate: 1.5, duration: 1.05, stagger: 0.09 },
+          0.12,
+        )
+        .from(
+          "[data-hero-copy] > *",
+          { autoAlpha: 0, y: 22, duration: 0.85, stagger: 0.07 },
+          0.42,
+        )
+        .from(
+          "[data-hero-art]",
+          { autoAlpha: 0, y: 30, scale: 0.97, duration: 0.95 },
+          0.5,
+        )
+        .from("[data-hero-bottom]", { autoAlpha: 0, y: 12, duration: 0.6 }, 0.82);
+
+      gsap.to("[data-spin]", {
+        rotate: 110,
+        ease: "none",
+        scrollTrigger: {
+          trigger: root,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+    }, root);
+
+    return () => ctx.revert();
+  }, [reduced]);
+
+  /* parallax de ponteiro: rAF só roda enquanto há movimento a convergir */
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || reduce || !window.matchMedia("(pointer: fine)").matches)
-      return;
+    if (!root || reduced) return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
 
-    const layers = Array.from(
-      root.querySelectorAll<HTMLElement>("[data-depth]"),
-    );
-    let tx = 0;
-    let ty = 0;
-    let cx = 0;
-    let cy = 0;
+    const layers = gsap.utils.toArray<HTMLElement>("[data-depth]", root);
+    if (!layers.length) return;
+
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
     let raf = 0;
 
-    const onMove = (e: PointerEvent) => {
-      tx = (e.clientX / window.innerWidth - 0.5) * 2;
-      ty = (e.clientY / window.innerHeight - 0.5) * 2;
-    };
-    const loop = () => {
-      cx += (tx - cx) * 0.06;
-      cy += (ty - cy) * 0.06;
+    const apply = () => {
       for (const el of layers) {
-        const d = Number(el.dataset.depth) || 0;
-        el.style.transform = `translate3d(${(-cx * 14 * d).toFixed(2)}px,${(-cy * 10 * d).toFixed(2)}px,0)`;
+        const depth = Number(el.dataset.depth) || 0;
+        gsap.set(el, {
+          x: -currentX * 16 * depth,
+          y: -currentY * 11 * depth,
+        });
       }
-      raf = requestAnimationFrame(loop);
+    };
+
+    const tick = () => {
+      currentX += (targetX - currentX) * 0.075;
+      currentY += (targetY - currentY) * 0.075;
+      apply();
+
+      if (
+        Math.abs(targetX - currentX) < 0.001 &&
+        Math.abs(targetY - currentY) < 0.001
+      ) {
+        currentX = targetX;
+        currentY = targetY;
+        apply();
+        raf = 0;
+        return;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      targetX = (event.clientX / window.innerWidth - 0.5) * 2;
+      targetY = (event.clientY / window.innerHeight - 0.5) * 2;
+      if (!raf) raf = requestAnimationFrame(tick);
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
-    raf = requestAnimationFrame(loop);
     return () => {
       window.removeEventListener("pointermove", onMove);
-      cancelAnimationFrame(raf);
+      if (raf) cancelAnimationFrame(raf);
     };
-  }, [reduce]);
-
-  const enter = (delay: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y: 16 },
-          animate: { opacity: 1, y: 0 },
-          transition: {
-            duration: 0.55,
-            delay,
-            ease: [0.22, 1, 0.36, 1] as const,
-          },
-        };
+  }, [reduced]);
 
   return (
     <section
-      id="home"
+      id="inicio"
       ref={rootRef}
-      className="relative flex min-h-screen flex-col overflow-hidden pt-20"
+      aria-label="Apresentação"
+      className="relative isolate overflow-hidden border-b border-ink/15 bg-paper pt-28 pb-7 sm:pt-32 xl:pb-9"
     >
+      {/* fundo geométrico: grade, brilhos e formas com profundidade */}
       <div
         aria-hidden="true"
-        className="hero-glow pointer-events-none absolute inset-0"
-      />
-
-      {/* apresentação breve */}
-      <motion.div
-        {...enter(0.1)}
-        className="px-6 max-lg:mb-7 sm:px-10 lg:absolute lg:top-24 lg:right-12 lg:z-10 lg:px-0 lg:text-right"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_16%,rgb(30_64_255_/_0.13),transparent_56%),radial-gradient(ellipse_at_10%_88%,rgb(200_255_0_/_0.26),transparent_50%)]" />
+        <div className="absolute inset-0 opacity-40 [background-image:linear-gradient(to_right,rgb(17_18_20_/_0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgb(17_18_20_/_0.06)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:linear-gradient(to_bottom,black,transparent_88%)]" />
+        <div
+          data-spin
+          className="absolute top-[10%] -right-40 size-[24rem] rounded-full border border-dashed border-blue/30 sm:right-[-8rem] sm:size-[36rem] xl:right-[2%]"
+        />
         <div
           data-depth="0.35"
-          className="font-mono text-[0.72rem] tracking-wide text-faint will-change-transform"
-        >
-          <p className="flex items-center gap-2 text-dim max-lg:justify-start lg:justify-end">
-            <Dot state="ok" />
-            atualmente
-          </p>
-          <p className="mt-1.5">
-            <span className="text-ok">{profile.status}</span>
-          </p>
+          className="absolute top-[23%] right-[9%] hidden size-24 rounded-full border border-ink/15 lg:block"
+        />
+        <div data-depth="0.6" className="absolute top-[38%] left-[4%] hidden lg:block">
+          <span className="block size-12 rotate-45 bg-lime/80" />
         </div>
-      </motion.div>
-
-      {/* régua geográfica vertical */}
-      <div
-        aria-hidden="true"
-        className="absolute top-1/2 left-5 hidden -translate-y-1/2 rotate-180 lg:block"
-      >
         <div
-          data-depth="0.18"
-          className="font-mono text-[0.64rem] tracking-[0.32em] text-faint uppercase [writing-mode:vertical-rl] will-change-transform"
-        >
-          <span className="mb-4 block h-12 w-px bg-line" />
-          Paraná, Brasil — UTC−3
-        </div>
+          data-depth="0.5"
+          className="absolute top-[14%] left-[46%] hidden h-20 w-px bg-ink/15 xl:block"
+        />
       </div>
 
-      {/* régua da stack vertical */}
-      <div
-        aria-hidden="true"
-        className="absolute top-1/2 right-5 hidden -translate-y-1/2 lg:block"
-      >
+      <div className="gutter flex flex-col">
         <div
-          data-depth="0.26"
-          className="font-mono text-[0.68rem] tracking-[0.22em] text-dim [writing-mode:vertical-rl] will-change-transform"
+          data-hero-top
+          className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2"
         >
-          estudando<span className="py-1.5 text-signal">·</span>praticando
-          <span className="py-1.5 text-signal">·</span>construindo
-          <span className="mt-4 block h-12 w-px bg-line" />
+          <p>
+            <span className="eyebrow inline-flex items-center gap-2.5 rounded-full border border-ink/15 bg-white/50 px-4 py-2 text-ink backdrop-blur-sm">
+              <Dot />
+              {profile.availability}
+            </span>
+          </p>
+          <p className="eyebrow hidden text-muted sm:block">
+            Toledo, PR · BR <span aria-hidden="true">/</span> Portfólio 2026
+          </p>
         </div>
-      </div>
 
-      <div className="relative flex flex-1 flex-col justify-center px-6 pb-24 sm:px-10 lg:px-12">
-        {/* nome fragmentado — escada assimétrica de pesos extremos */}
-        <motion.h1
-          {...enter(0.15)}
-          aria-label="Murilo de Souza Cândido"
-          className="text-ink leading-[0.88] select-none"
-        >
-          <Scramble
-            text="MURILO"
-            className="block whitespace-nowrap text-[clamp(3rem,11vw,8.2rem)] font-black tracking-[-0.035em] [-webkit-touch-callout:none]"
-          />
-          <span className="mt-1.5 block ml-[clamp(1.5rem,14vw,11rem)] text-[clamp(1.5rem,4.6vw,3.4rem)] font-light text-signal italic">
-            de Souza
+        {/* nome em tipografia display com acento serifado */}
+        <h1 className="mt-8 sm:mt-10 xl:mt-12">
+          <span
+            data-hero-line
+            className="-mb-[0.06em] block overflow-hidden pb-[0.06em]"
+          >
+            <span className="block will-change-transform">
+              <ScrambleText
+                text="MURILO"
+                className="block text-[clamp(3.5rem,11.2vw,10.6rem)] leading-[0.82] font-black tracking-[-0.045em] text-ink uppercase"
+              />
+            </span>
           </span>
-          <Scramble
-            text="CÂNDIDO"
-            className="mt-1 block whitespace-nowrap text-[clamp(2.6rem,12vw,9.6rem)] font-black text-transparent [-webkit-text-stroke:2px_var(--color-ink)] [-webkit-touch-callout:none]"
-          />
-        </motion.h1>
-
-        <motion.p
-          {...enter(0.2)}
-          className="mt-6 flex max-w-[36rem] flex-wrap items-baseline gap-y-1 font-mono text-[0.68rem] tracking-[0.1em] text-faint uppercase sm:text-xs sm:tracking-[0.18em] lg:ml-[22vw]"
-        >
-          <span>estudante</span>
-          <span aria-hidden="true" className="px-2 text-signal">·</span>
-          <span>desenvolvimento web</span>
-          <span aria-hidden="true" className="px-2 text-signal">·</span>
-          <span>React</span>
-          <span aria-hidden="true" className="px-2 text-signal">·</span>
-          <span>TypeScript</span>
-          <span aria-hidden="true" className="px-2 text-signal">·</span>
-          <span>Node.js</span>
-          <span aria-hidden="true" className="px-2 text-signal">·</span>
-          <span>Angular</span>
-
-        </motion.p>
-
-        <motion.p
-          {...enter(0.25)}
-          className="mt-6 max-w-[36rem] text-[clamp(1.02rem,1.7vw,1.3rem)] leading-[1.65] font-light text-dim lg:ml-[22vw]"
-        >
-          Estudo desenvolvimento web e pratico o que aprendo em{" "}
-          <span className="shadow-[inset_0_-0.34em_rgb(235_94_40_/_0.28)]">
-            projetos próprios
+          <span
+            data-hero-line
+            className="-mb-[0.08em] mt-1 block overflow-hidden pb-[0.08em] sm:pl-[7vw]"
+          >
+            <span className="flex flex-wrap items-baseline gap-x-[0.18em] gap-y-0 will-change-transform">
+              <em className="font-serif text-[clamp(2.4rem,8.4vw,8rem)] leading-[0.9] font-normal tracking-[-0.01em] text-blue italic">
+                de Souza
+              </em>
+              <ScrambleText
+                text="CÂNDIDO"
+                className="text-[clamp(2.2rem,8.2vw,7.9rem)] leading-[0.86] font-black tracking-[-0.04em] text-ink uppercase"
+              />
+            </span>
           </span>
-          .
-        </motion.p>
+        </h1>
 
-        <motion.div
-          {...enter(0.35)}
-          className="mt-9 flex flex-wrap gap-3.5 font-mono text-[0.85rem] lg:ml-[22vw]"
+        <div className="mt-9 grid flex-1 gap-10 lg:mt-11 lg:grid-cols-12 lg:items-start lg:gap-12 xl:mt-12">
+          {/* posicionamento, proposta de valor e CTAs */}
+          <div data-hero-copy className="lg:col-span-7 xl:pr-6">
+            <p className="font-mono text-[0.7rem] leading-5 tracking-[0.05em] text-muted sm:text-[0.76rem]">
+              <span aria-hidden="true" className="mr-2 text-blue">
+                //
+              </span>
+              {profile.stackLine}
+            </p>
+
+            <p className="mt-5 max-w-[46rem] text-[clamp(1.18rem,1.75vw,1.55rem)] leading-[1.42] font-normal tracking-[-0.012em] text-ink">
+              <Headline text={profile.headline} />
+            </p>
+
+            <div className="mt-7 flex flex-wrap gap-2.5 sm:mt-8 sm:gap-3">
+              <a
+                href="#projetos"
+                data-magnetic="0.18"
+                className="btn btn-ink min-h-12 px-6"
+              >
+                Ver projetos
+                <ArrowDown className="size-4" aria-hidden="true" />
+              </a>
+              <a
+                href={profile.cv}
+                download
+                data-magnetic="0.16"
+                className="btn btn-outline min-h-12 px-5"
+              >
+                <Download className="size-4" aria-hidden="true" />
+                Baixar CV
+                <span className="sr-only"> (PDF)</span>
+              </a>
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-magnetic="0.14"
+                className="btn btn-outline min-h-12 px-5"
+              >
+                <LinkedinIcon className="size-3.5" />
+                LinkedIn
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-magnetic="0.14"
+                className="btn btn-outline min-h-12 px-5"
+              >
+                <GithubIcon className="size-4" />
+                GitHub
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          {/* cartão editorial com composição geométrica e prova social */}
+          <div data-hero-art className="relative lg:col-span-5">
+            <div className="relative overflow-hidden rounded-2xl border border-ink/12 bg-white/55 p-6 backdrop-blur-sm sm:p-7">
+              <div className="flex items-center justify-between gap-4 border-b border-ink/10 pb-4">
+                <span className="eyebrow inline-flex items-center gap-2 text-ink">
+                  <Dot />
+                  em atividade
+                </span>
+                <span className="eyebrow text-[0.625rem] text-muted">
+                  edição 2026
+                </span>
+              </div>
+
+              <div className="mt-6 flex items-center justify-between gap-5">
+                <div className="relative shrink-0" data-depth="0.45">
+                  <div
+                    aria-hidden="true"
+                    className="relative grid size-36 place-items-center rounded-full bg-blue sm:size-44"
+                  >
+                    <span className="absolute inset-2.5 rounded-full border border-paper/30" />
+                    <span className="absolute inset-6 rounded-full border border-dashed border-paper/30" />
+                    <span className="font-serif text-6xl leading-none text-paper italic sm:text-7xl">
+                      M
+                    </span>
+                    <span className="absolute -top-1 right-3 size-5 rounded-full bg-lime ring-4 ring-paper" />
+                    <span className="absolute -bottom-1 -left-1 size-3 rotate-45 bg-ink" />
+                  </div>
+                </div>
+
+                <div className="min-w-0">
+                  <p className="flex items-baseline gap-1.5">
+                    <span
+                      data-count="8"
+                      className="text-[clamp(3.4rem,5.2vw,4.8rem)] leading-[0.8] font-black tracking-[-0.06em] text-ink"
+                    >
+                      08
+                    </span>
+                    <span className="font-serif text-3xl leading-none text-blue italic">
+                      PRs
+                    </span>
+                  </p>
+                  <p className="mt-3 max-w-[14rem] text-sm leading-6 font-light text-muted">
+                    pull requests mesclados em código aberto no projeto
+                    Calendar.
+                  </p>
+                  <a
+                    href="#open-source"
+                    className="link-line mt-4 inline-flex items-center gap-1.5 font-mono text-[0.68rem] tracking-[0.08em] text-ink uppercase"
+                  >
+                    ver contribuições <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+
+              <dl className="mt-7 grid border-t border-ink/10 font-mono text-[0.68rem]">
+                {[
+                  ["foco", "APIs REST · integrações · PostgreSQL"],
+                  ["formação", "IFPR concluído · ADS em 2027"],
+                  ["idioma", profile.english],
+                ].map(([label, value]) => (
+                  <div
+                    key={label}
+                    className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-ink/10 py-2.5 last:border-b-0 last:pb-0"
+                  >
+                    <dt className="tracking-[0.12em] text-muted uppercase">
+                      {label}
+                    </dt>
+                    <dd className="text-ink">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            {/* formas flutuantes com profundidade no ponteiro */}
+            <span
+              aria-hidden="true"
+              data-depth="0.85"
+              className="absolute -top-5 -right-2 hidden sm:block"
+            >
+              <span className="block size-14 rotate-12 rounded-xl border border-ink/20 bg-lime/80" />
+            </span>
+            <span
+              aria-hidden="true"
+              data-depth="0.65"
+              className="absolute top-1/2 -left-5 hidden h-20 w-px bg-blue sm:block"
+            />
+            <span
+              aria-hidden="true"
+              data-depth="0.5"
+              className="absolute -right-6 bottom-8 hidden font-mono text-[0.6rem] tracking-[0.22em] text-muted [writing-mode:vertical-rl] xl:block"
+            >
+              SISTEMAS · DADOS · INTERFACE
+            </span>
+          </div>
+        </div>
+
+        <div
+          data-hero-bottom
+          className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-ink/15 pt-4 xl:mt-12"
         >
           <a
             href="#projetos"
-            className="group inline-flex items-center gap-2 bg-signal px-5 py-3 font-medium text-contrast transition-colors hover:bg-signal-hi"
+            className="eyebrow inline-flex min-h-9 items-center gap-2.5 text-muted transition-colors hover:text-ink"
           >
-            Ver projetos
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+            <span aria-hidden="true" className="text-blue">
+              ↓
+            </span>
+            role para explorar
           </a>
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noreferrer"
-            className="group inline-flex items-center gap-2 border border-line px-5 py-3 text-dim transition-colors hover:border-ink hover:text-ink"
-          >
-            <GithubIcon className="size-4" />
-            GitHub
-            <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
-        </motion.div>
-
-        {/* terminal interativo */}
-        <motion.div
-          {...enter(0.45)}
-          className="mt-10 w-full lg:absolute lg:right-12 lg:bottom-8 lg:z-10 lg:mt-0 lg:w-[min(21rem,calc(100vw-3rem))]"
-        >
-          <div data-depth="0.3" className="will-change-transform">
-            <Terminal />
-          </div>
-        </motion.div>
-
-        {/* formação */}
-        <motion.div
-          {...enter(0.5)}
-          className="max-lg:mt-8 lg:absolute lg:bottom-8 lg:left-12"
-        >
-          <div
-            data-depth="0.22"
-            className="font-mono text-[0.72rem] tracking-wide text-faint will-change-transform"
-          >
-            <span className="mb-2.5 block h-px w-10 bg-signal" />
-            <span className="text-dim">IFPR</span> — Técnico em Informática para Web
-          </div>
-        </motion.div>
-      </div>
-
-      {/* indicador de scroll */}
-      <div
-        aria-hidden="true"
-        className="absolute bottom-6 left-0 right-0 mx-auto hidden w-fit flex-col items-center gap-2 font-mono text-[0.62rem] tracking-[0.3em] text-faint uppercase sm:flex"
-      >
-        <div className="scroll-track" />
-        <span>role para ver mais</span>
+          <p className="eyebrow hidden text-[0.625rem] text-muted md:block">
+            Node.js · TypeScript · Python · PostgreSQL · React
+          </p>
+        </div>
       </div>
     </section>
   );

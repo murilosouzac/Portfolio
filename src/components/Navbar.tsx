@@ -1,48 +1,55 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { GithubIcon } from "./system";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+} from "react";
+import { Download } from "lucide-react";
 import { profile } from "../data/portfolio";
+import { gsap } from "../lib/gsap";
+import { useReducedMotion } from "../lib/useReducedMotion";
+import { GithubIcon, LinkedinIcon } from "./system";
 
 const links = [
-  { href: "#projetos", label: "Projetos" },
-  { href: "#open-source", label: "Código aberto" },
-  { href: "#sobre", label: "Sobre mim" },
-  { href: "#aprendizado", label: "Estudando" },
-  { href: "#contato", label: "Contato" },
+  { href: "#projetos", id: "projetos", label: "Projetos" },
+  { href: "#open-source", id: "open-source", label: "Open Source" },
+  { href: "#sobre", id: "sobre", label: "Sobre" },
+  { href: "#stack", id: "stack", label: "Stack" },
+  { href: "#contato", id: "contato", label: "Contato" },
 ];
-
-/* easing: abertura bouncy (back.out), fechamento suave e rápido (easeReverse) */
-const OPEN_EASE = [0.34, 1.56, 0.64, 1] as const;
-const EXIT_EASE = [0.4, 0, 1, 1] as const;
 
 function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
 
   /* seção visível → estado ativo no menu */
   useEffect(() => {
     const sections = links
-      .map((l) => document.querySelector<HTMLElement>(l.href))
-      .filter((el): el is HTMLElement => !!el);
+      .map((link) => document.getElementById(link.id))
+      .filter((el): el is HTMLElement => el !== null);
     if (!sections.length) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+          if (entry.isIntersecting) setActive(entry.target.id);
         }
       },
       { rootMargin: "-35% 0px -55% 0px" },
     );
-    sections.forEach((s) => observer.observe(s));
+    sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
 
-  /* fecha com Escape e devolve o foco ao botão (padrão do menu-ilha) */
+  /* Escape fecha o menu e devolve o foco ao gatilho */
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: globalThis.KeyboardEvent) => {
-      if (e.key === "Escape") {
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") {
         setOpen(false);
         toggleRef.current?.focus();
       }
@@ -55,215 +62,262 @@ function Navbar() {
     };
   }, [open]);
 
-  const onToggleKey = (e: KeyboardEvent) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      setOpen((v) => !v);
-    }
+  /* foco entra no diálogo e animação de abertura */
+  useEffect(() => {
+    if (!open) return;
+    const menu = menuRef.current;
+    if (!menu) return;
+
+    menu
+      .querySelector<HTMLElement>("a[href], button:not([disabled])")
+      ?.focus({ preventScroll: true });
+
+    if (reduced) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from(menu, {
+        autoAlpha: 0,
+        y: -10,
+        scale: 0.96,
+        duration: 0.38,
+        ease: "editorial",
+      });
+      gsap.from("[data-mobile-item]", {
+        autoAlpha: 0,
+        y: 10,
+        duration: 0.38,
+        stagger: 0.045,
+        delay: 0.05,
+        ease: "editorial",
+      });
+    }, menu);
+
+    return () => ctx.revert();
+  }, [open, reduced]);
+
+  const close = () => setOpen(false);
+
+  const onBackdropClick = (event: MouseEvent<HTMLDivElement>) => {
+    if (event.target === event.currentTarget) close();
   };
 
-  /* mantém o Tab circulando entre botão e links enquanto aberto */
-  const trapTab = (e: KeyboardEvent) => {
-    if (e.key !== "Tab") return;
-    const focusable = [
-      ...e.currentTarget.querySelectorAll<HTMLElement>("a"),
-    ];
+  const trapTab = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Tab") return;
+    const focusable = Array.from(
+      event.currentTarget.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled])',
+      ),
+    );
     if (!focusable.length) return;
-    const [first, last] = [focusable[0], focusable[focusable.length - 1]];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      toggleRef.current?.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      focusable[0].focus();
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
     }
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-shell/85 backdrop-blur-md">
+    <header className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3 sm:top-5">
       <nav
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6"
         aria-label="Navegação principal"
+        className="pointer-events-auto relative z-50 flex max-w-full items-center gap-0.5 rounded-full border border-ink/10 bg-paper/85 p-1.5 shadow-[0_12px_44px_rgb(17_18_20_/_0.14)] backdrop-blur-xl sm:gap-1"
       >
         <a
-          href="#home"
-          className="flex items-baseline gap-1 font-mono text-sm font-medium tracking-tight text-ink"
+          href="#inicio"
+          aria-label="MC. — voltar ao início"
+          className="grid min-h-10 place-items-center rounded-full px-2.5 text-[0.82rem] font-black tracking-tight text-ink transition-colors hover:bg-ink/5 sm:px-3.5"
         >
-          murilo<span className="text-signal">.dev</span>
-          <span
-            aria-hidden="true"
-            className="ml-0.5 inline-block h-3.5 w-[7px] translate-y-[1px] bg-signal animate-caret"
-          />
-          <span className="sr-only">— voltar ao início</span>
+          MC<span className="text-blue">.</span>
         </a>
 
-        {/* desktop: links inline */}
-        <div className="hidden items-center gap-7 font-mono text-xs text-dim lg:flex">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              aria-current={active === l.href ? "true" : undefined}
-              className={`relative whitespace-nowrap transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:bg-signal after:transition-transform hover:text-ink hover:after:scale-x-100 ${
-                active === l.href
-                  ? "text-ink after:scale-x-100"
-                  : "after:scale-x-0"
-              }`}
-            >
-              {l.label}
-            </a>
-          ))}
+        <span aria-hidden="true" className="mx-0.5 h-4 w-px bg-ink/15" />
+
+        <div className="hidden items-center gap-0.5 lg:flex">
+          {links.map((link) => {
+            const isActive = active === link.id;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? "location" : undefined}
+                className={`inline-flex min-h-10 items-center rounded-full px-3.5 font-mono text-[0.68rem] leading-4 tracking-[0.08em] uppercase transition-colors ${
+                  isActive
+                    ? "bg-ink text-paper"
+                    : "text-muted hover:bg-ink/5 hover:text-ink"
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
+        </div>
+
+        <span
+          aria-hidden="true"
+          className="mx-0.5 hidden h-4 w-px bg-ink/15 lg:block"
+        />
+
+        <div className="flex items-center gap-0.5">
           <a
             href={profile.github}
             target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub de Murilo"
-            className="transition-colors hover:text-signal"
+            rel="noopener noreferrer"
+            aria-label="GitHub de Murilo (abre em nova aba)"
+            className="hidden size-10 place-items-center rounded-full text-ink transition-colors hover:bg-ink/5 hover:text-blue sm:grid"
           >
-            <GithubIcon className="size-4" />
+            <GithubIcon className="size-[15px]" />
           </a>
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn de Murilo (abre em nova aba)"
+            className="hidden size-10 place-items-center rounded-full text-ink transition-colors hover:bg-ink/5 hover:text-blue sm:grid"
+          >
+            <LinkedinIcon className="size-[14px]" />
+          </a>
+          <a
+            href={profile.cv}
+            download
+            className="ml-0.5 hidden min-h-10 items-center gap-1.5 rounded-full bg-lime px-3.5 font-mono text-[0.68rem] font-medium tracking-[0.08em] text-ink uppercase transition-colors hover:bg-ink hover:text-paper sm:inline-flex"
+          >
+            <Download className="size-3.5" aria-hidden="true" />
+            CV
+          </a>
+          <a
+            href={profile.cv}
+            download
+            aria-label="Baixar currículo em PDF"
+            className="grid size-10 place-items-center rounded-full bg-lime text-ink transition-colors hover:bg-ink hover:text-paper sm:hidden"
+          >
+            <Download className="size-4" aria-hidden="true" />
+          </a>
+          <button
+            ref={toggleRef}
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            aria-controls="menu-mobile"
+            aria-label={open ? "Fechar menu de navegação" : "Abrir menu de navegação"}
+            className="relative grid size-10 place-items-center rounded-full text-ink transition-colors hover:bg-ink/5 lg:hidden"
+          >
+            <span aria-hidden="true" className="relative block h-3 w-4">
+              <span
+                className={`absolute left-0 block h-[1.5px] w-4 bg-current transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  open ? "top-1.5 rotate-45" : "top-0"
+                }`}
+              />
+              <span
+                className={`absolute left-0 block h-[1.5px] w-4 bg-current transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  open ? "top-1.5 -rotate-45" : "top-3"
+                }`}
+              />
+            </span>
+          </button>
         </div>
-
-        {/* mobile: gatilho da ilha */}
-        <button
-          ref={toggleRef}
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          onKeyDown={onToggleKey}
-          aria-expanded={open}
-          aria-controls="menu-overlay"
-          aria-label={open ? "Fechar menu de navegação" : "Abrir menu de navegação"}
-          className="relative z-50 flex size-10 flex-col items-center justify-center gap-[5px] border border-line bg-panel text-ink transition-colors hover:border-line-strong lg:hidden"
-        >
-          <span
-            aria-hidden="true"
-            className={`block h-px w-4 bg-current transition-transform duration-200 ${
-              open ? "translate-y-[3px] rotate-45" : ""
-            }`}
-          />
-          <span
-            aria-hidden="true"
-            className={`block h-px w-4 bg-current transition-transform duration-200 ${
-              open ? "-translate-y-[3px] -rotate-45" : ""
-            }`}
-          />
-        </button>
       </nav>
 
-      {/* backdrop */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            key="backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1, transition: { duration: 0.2 } }}
-            exit={{ opacity: 0, transition: { duration: 0.15 } }}
-            onClick={() => setOpen(false)}
+      {open && (
+        <>
+          <div
             aria-hidden="true"
-            className="fixed inset-0 top-16 z-40 bg-shell/80 backdrop-blur-sm lg:hidden"
+            onClick={onBackdropClick}
+            className="pointer-events-auto fixed inset-0 z-40 bg-ink/35 backdrop-blur-sm lg:hidden"
           />
-        )}
-      </AnimatePresence>
-
-      {/* ilha do menu — expande do botão com back.out, retrai suave */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            key="island"
-            id="menu-overlay"
+          <div
+            ref={menuRef}
+            id="menu-mobile"
             role="dialog"
             aria-modal="true"
             aria-label="Menu de navegação"
-            initial={{ opacity: 0, scale: 0.7, y: -10 }}
-            animate={{
-              opacity: 1,
-              scale: 1,
-              y: 0,
-              transition: { duration: 0.35, ease: OPEN_EASE },
-            }}
-            exit={{
-              opacity: 0,
-              scale: 0.85,
-              y: -6,
-              transition: { duration: 0.18, ease: EXIT_EASE },
-            }}
-            style={{ transformOrigin: "top right" }}
             onKeyDown={trapTab}
-            className="fixed top-[4.4rem] right-4 left-4 z-50 origin-top-right border border-line bg-panel font-mono text-sm shadow-2xl shadow-black/60 lg:hidden"
+            className="pointer-events-auto fixed top-[4.6rem] left-1/2 z-[60] w-[min(27rem,calc(100vw-1.5rem))] -translate-x-1/2 rounded-3xl border border-ink/10 bg-paper p-3 shadow-[0_24px_70px_rgb(17_18_20_/_0.28)] lg:hidden"
           >
-            <div className="flex items-center justify-between border-b border-line px-4 py-2.5 text-[0.68rem] text-faint">
-              <span>
-                <span className="text-signal">┌─[</span> menu{" "}
-                <span className="text-signal">]</span>
-              </span>
-              <span>Esc para fechar</span>
+            <div className="flex items-center justify-between gap-4 border-b border-ink/10 px-2 pt-1 pb-3">
+              <p className="eyebrow text-blue">menu // navegação</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  toggleRef.current?.focus();
+                }}
+                className="eyebrow rounded-full border border-ink/15 px-3 py-1.5 text-[0.625rem] text-muted transition-colors hover:border-ink hover:text-ink"
+              >
+                fechar ×
+              </button>
             </div>
 
-            <motion.ul
-              initial="closed"
-              animate="open"
-              exit="closed"
-              variants={{
-                open: { transition: { staggerChildren: 0.05, delayChildren: 0.1 } },
-                closed: { transition: { staggerChildren: 0, when: "afterChildren" } },
-              }}
-              className="p-1.5"
-            >
-              {links.map((l) => (
-                <motion.li
-                  key={l.href}
-                  variants={{
-                    open: {
-                      opacity: 1,
-                      x: 0,
-                      transition: { duration: 0.25, ease: OPEN_EASE },
-                    },
-                    closed: { opacity: 0, x: 14, transition: { duration: 0.1 } },
-                  }}
-                >
+            <ul className="py-1.5">
+              {links.map((link, index) => (
+                <li key={link.href} data-mobile-item>
                   <a
-                    href={l.href}
-                    onClick={() => setOpen(false)}
-                    className={`group flex items-center gap-2.5 border-b border-line/50 px-3 py-3.5 transition-colors last:border-b-0 hover:bg-raise hover:text-signal ${
-                      active === l.href ? "text-signal" : "text-dim"
+                    href={link.href}
+                    onClick={close}
+                    aria-current={active === link.id ? "location" : undefined}
+                    className={`group flex items-center gap-3 rounded-2xl px-3 py-3 text-lg font-semibold tracking-tight transition-colors ${
+                      active === link.id
+                        ? "bg-ink text-paper"
+                        : "text-ink hover:bg-ink/5"
                     }`}
                   >
-                    <span className="text-faint transition-colors group-hover:text-signal">
-                      $
+                    <span
+                      className={`font-mono text-[0.65rem] tracking-[0.12em] ${
+                        active === link.id ? "text-lime" : "text-muted"
+                      }`}
+                    >
+                      0{index + 1}
                     </span>
-                    {l.label}
-                    <span className="ml-auto text-faint opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                      ↗
+                    {link.label}
+                    <span
+                      aria-hidden="true"
+                      className="ml-auto font-mono text-sm opacity-50 transition-transform group-hover:translate-x-0.5"
+                    >
+                      →
                     </span>
                   </a>
-                </motion.li>
+                </li>
               ))}
-              <motion.li
-                variants={{
-                  open: {
-                    opacity: 1,
-                    x: 0,
-                    transition: { duration: 0.25, ease: OPEN_EASE },
-                  },
-                  closed: { opacity: 0, x: 14, transition: { duration: 0.1 } },
-                }}
-                className="border-t border-line p-1.5"
+            </ul>
+
+            <div
+              data-mobile-item
+              className="grid grid-cols-2 gap-2 border-t border-ink/10 pt-3"
+            >
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline w-full"
               >
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2.5 px-3 py-2 text-dim transition-colors hover:text-ink"
-                >
-                  <GithubIcon className="size-4" />
-                  GitHub
-                  <span className="ml-auto text-faint">↗</span>
-                </a>
-              </motion.li>
-            </motion.ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                <LinkedinIcon className="size-3.5" />
+                LinkedIn
+              </a>
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline w-full"
+              >
+                <GithubIcon className="size-3.5" />
+                GitHub
+              </a>
+              <a
+                href={profile.cv}
+                download
+                className="btn btn-ink col-span-2 w-full"
+              >
+                <Download className="size-3.5" aria-hidden="true" />
+                Baixar CV (PDF)
+              </a>
+            </div>
+          </div>
+        </>
+      )}
     </header>
   );
 }

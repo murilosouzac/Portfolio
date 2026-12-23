@@ -1,139 +1,205 @@
-import academiaInicio from "../assets/academiainicio.webp";
-import SolarCME from "../assets/solarcme.webp";
-import taskManager from "../assets/taskmanager.webp";
-import mgmotorsPreview from "../assets/mgmotors-preview.png";
+import gymImage from "../assets/academiainicio.webp";
+import flightImage from "../assets/flight-monitoring.webp";
+import solarImage from "../assets/solarcme.webp";
+import mgmotorsImage from "../assets/mgmotors-preview.webp";
 
 export const profile = {
   name: "Murilo de Souza Cândido",
-  first: "Murilo",
-  role: "Estudante de Desenvolvimento Web",
+  role: "Desenvolvedor Back-end & Full-Stack",
+  availability: "Disponível para estágio · Remoto / Toledo-PR",
+  stackLine:
+    "Desenvolvedor Back-end & Full-Stack · Node.js, TypeScript, Python, PostgreSQL e React",
   headline:
-    "Estudo desenvolvimento web e pratico o que aprendo em projetos próprios.",
-  intro:
-    "Sou estudante do curso Técnico em Informática para Web no IFPR e aluno especial em disciplinas de Sistemas para Internet na UTFPR. Aprendo na prática, criando projetos de front-end e back-end.",
-  location: "Paraná, BR · UTC−3",
-  github: "https://github.com/murilotecoteco",
+    "Desenvolvo APIs, integrações e aplicações web completas. Experiência prática com sistemas internos para marketplaces e 8 pull requests mesclados em código aberto.",
+  objective: "Estágio em Desenvolvimento de Software",
+  location: "Toledo, PR · remoto",
+  english: "Inglês B2+",
   email: "candidomurilo809@gmail.com",
-  status: "Estudando desenvolvimento web",
+  github: "https://github.com/murilosouzac",
+  linkedin: "https://www.linkedin.com/in/murilosouzac/",
+  cv: "/curriculo-murilo-souza-candido.pdf",
+  bio: [
+    "Sou desenvolvedor back-end e full-stack em formação, com experiência prática em sistemas internos para marketplaces, integrações com APIs REST e contribuições em código aberto.",
+    "Gosto de entender o problema de ponta a ponta: modelo de dados, regras no servidor, integrações e a interface que torna tudo utilizável. Busco um estágio em desenvolvimento de software para evoluir em time e contribuir com entregas reais.",
+  ],
+  interests: ["Linux", "software livre", "APIs REST", "automação"],
 };
+
+export type ProjectStage = "ink" | "blue" | "graphite";
 
 export type Project = {
   id: string;
+  number: string;
   title: string;
+  category: string;
+  note: string;
   description: string;
   outcome: string;
-  learning: string;
-  scope: string;
   tech: string[];
-  type: string;
-  status: { label: string; state: "ok" | "building" | "idle" };
-  image?: string;
-  link: string;
-  demo?: string;
-  featured?: boolean;
-  /** decisões técnicas reais — exibidas como bloco de diff */
   decisions: string[];
+  status: string;
+  image: string;
+  imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
+  repo: string;
+  demo: string;
+  demoNote?: string;
+  stage: ProjectStage;
 };
 
 export const projects: Project[] = [
   {
-    id: "mod-01",
-    title: "Academia com Pagamentos",
+    id: "gym-membership-payments",
+    number: "01",
+    title: "Gym Membership Payments",
+    category: "Fintech & Billing",
+    note: "Stripe · Webhooks",
     description:
-      "Desenvolvi uma aplicação web de assinaturas com Node.js e Express. O servidor valida o plano, cria o checkout Stripe e atualiza a assinatura após validar o webhook.",
+      "Aplicação full-stack de assinaturas para academia com checkout Stripe, portal de cobrança e sincronização de pagamentos no PostgreSQL. O servidor valida o plano, cria a sessão de checkout e só atualiza a assinatura após verificar o webhook.",
     outcome:
-      "Permite contratar uma assinatura, gerenciar a cobrança e atualizar o status do pagamento.",
-    learning:
-      "Pratiquei o processamento de pagamentos assíncronos, a prevenção de operações duplicadas e a divisão de responsabilidades entre cliente e servidor.",
-    scope:
-      "Demo educacional com dados fictícios e Stripe em modo de teste; não realiza cobranças reais. O serviço pode demorar a responder após períodos sem uso.",
-    tech: ["HTML5", "CSS3", "JavaScript", "Node.js", "Express", "Zod", "Supabase", "Stripe", "Jest", "Render"],
-    type: "full stack",
-    status: { label: "finalizado", state: "ok" },
-    image: academiaInicio,
-    link: "https://github.com/murilotecoteco/gym-membership-payments",
-    demo: "https://academia-com-pagamentos.onrender.com/",
-    featured: true,
+      "Permite contratar, gerenciar e cancelar uma assinatura, com o status de pagamento refletido no banco.",
+    tech: [
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Supabase",
+      "Stripe",
+      "Zod",
+      "Jest",
+      "Supertest",
+      "Render",
+    ],
     decisions: [
-      "Rotas autenticadas com JWT; o user_id vem do token",
+      "Rotas autenticadas com JWT; o user_id vem do token, nunca do corpo da requisição",
       "Assinatura dos webhooks verificada e eventos repetidos tratados sem duplicar operações",
       "O servidor associa cada plano ao preço; o cliente não informa o price_id",
       "Limite de requisições no checkout e no portal de cobrança",
       "Testes com Jest e Supertest usando versões simuladas da Stripe e do Supabase",
     ],
+    status: "finalizado",
+    image: gymImage,
+    imageAlt:
+      "Página inicial da academia com plano de saúde, tabela de preços e chamada para aula experimental",
+    imageWidth: 1912,
+    imageHeight: 852,
+    repo: "https://github.com/murilosouzac/gym-membership-payments",
+    demo: "https://academia-com-pagamentos.onrender.com/",
+    demoNote:
+      "A demo roda no Render (plano gratuito): a primeira requisição após um período ocioso pode demorar alguns segundos.",
+    stage: "ink",
   },
   {
-    id: "mod-02",
-    title: "MGMOTORS",
+    id: "flight-monitoring-dashboard",
+    number: "02",
+    title: "Flight Monitoring Dashboard",
+    category: "Data Pipeline",
+    note: "ANAC / SIROS",
     description:
-      "Desenvolvi um marketplace de veículos com anúncios, busca, favoritos, perfis, mensagens e moderação. Integrei o frontend ao Supabase para autenticação, dados e arquivos.",
+      "Dashboard de monitoramento de voos com pipeline ETL em Python que coleta dados do SIROS/ANAC quatro vezes ao dia e importa o histórico mensal da ANAC. Os voos são deduplicados e persistidos no PostgreSQL/Supabase.",
+    outcome:
+      "Acompanha rotas, atrasos e mudanças de horário com histórico de voos e estatísticas de pontualidade calculadas no banco.",
+    tech: [
+      "Python",
+      "ETL",
+      "PostgreSQL",
+      "Supabase",
+      "GitHub Actions",
+      "Leaflet",
+      "pytest",
+    ],
+    decisions: [
+      "ETL em Python com retry e backoff nas chamadas à API do SIROS",
+      "Deduplicação em memória e upsert idempotente no PostgreSQL",
+      "Triggers no banco registram mudanças de horário e alimentam o histórico de pontualidade",
+      "GitHub Actions com concorrência controlada: quatro coletas diárias e importação mensal da ANAC",
+      "Leituras paginadas na API e testes com pytest no CI",
+    ],
+    status: "finalizado",
+    image: flightImage,
+    imageAlt:
+      "Mapa interativo de rotas do Brasil com voos selecionados e rota entre origem e destino",
+    imageWidth: 1600,
+    imageHeight: 573,
+    repo: "https://github.com/murilosouzac/flight-monitoring-dashboard",
+    demo: "https://sirosdashboard.vercel.app/",
+    stage: "blue",
+  },
+  {
+    id: "solar-cme-monitor",
+    number: "03",
+    title: "Solar CME Monitor",
+    category: "Space Telemetry",
+    note: "NASA DONKI",
+    description:
+      "Dashboard em React para consultar e visualizar ejeções de massa coronal (CMEs) com dados da NASA DONKI. Uma Edge Function em Deno/TypeScript isola a chave da API e o PostgreSQL guarda o histórico de eventos e buscas.",
+    outcome:
+      "Exibe eventos solares, histórico de consultas e gráficos interativos por evento.",
+    tech: [
+      "React",
+      "Vite",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "Deno",
+      "NASA DONKI",
+      "Recharts",
+      "Vitest",
+      "Vercel",
+    ],
+    decisions: [
+      "Edge Function em Deno/TypeScript consulta a NASA DONKI; a chave fica no servidor",
+      "Eventos e histórico de buscas persistidos no PostgreSQL via Supabase",
+      "Gráficos com Recharts e estatísticas derivadas para cada evento",
+      "Testes com Vitest e Testing Library sem chamadas reais à API",
+    ],
+    status: "finalizado",
+    image: solarImage,
+    imageAlt:
+      "Painel Solar CME Monitor com métricas de eventos, gráfico de velocidade e distribuição por tipo",
+    imageWidth: 1870,
+    imageHeight: 820,
+    repo: "https://github.com/murilosouzac/cme-dashboard",
+    demo: "https://solar-cme-monitor.vercel.app/",
+    stage: "graphite",
+  },
+  {
+    id: "mgmotors",
+    number: "04",
+    title: "MGMOTORS",
+    category: "Marketplace",
+    note: "Tempo real · RLS",
+    description:
+      "Marketplace de veículos com anúncios, busca, favoritos, perfis, mensagens e moderação. O front-end em JavaScript puro (ES modules) se integra ao Supabase para autenticação, PostgreSQL com RLS, arquivos e chat em tempo real.",
     outcome:
       "Permite publicar e moderar anúncios, conversar com vendedores e salvar favoritos.",
-    learning:
-      "Pratiquei a integração entre a interface e os serviços de autenticação, banco de dados, arquivos e mensagens em tempo real.",
-    scope:
-      "Projeto educacional com dados demonstrativos; não é uma operação comercial. O acesso ao banco depende da disponibilidade do Supabase.",
-    tech: ["HTML5", "CSS3", "JavaScript", "Supabase", "PostgreSQL", "RLS", "Storage", "Realtime", "Vercel"],
-    type: "full stack",
-    status: { label: "finalizado", state: "ok" },
-    image: mgmotorsPreview,
-    link: "https://github.com/murilotecoteco/MGMOTORS",
-    demo: "https://mgmotorss.vercel.app/MG-INICIO/inicio.html",
-    featured: true,
+    tech: [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Supabase",
+      "PostgreSQL",
+      "RLS",
+      "Storage",
+      "Realtime",
+      "Vercel",
+    ],
     decisions: [
-      "Políticas RLS para limitar o acesso aos dados de cada usuário",
-      "Fotos do chat em armazenamento privado, acessadas por links temporários",
+      "Políticas RLS limitam o acesso aos dados de cada usuário",
+      "Fotos do chat em bucket privado, acessadas por links temporários",
       "Mensagens atualizadas em tempo real para comprador e vendedor",
-      "Função no servidor para cuidar da exclusão de contas",
-      "Publicado no Vercel com cabeçalhos de segurança",
+      "Painel administrativo restrito por e-mail de desenvolvedor",
+      "Função serverless cuida da exclusão de contas; a interface usa DOM API para escapar HTML e o Vercel aplica cabeçalhos de segurança",
     ],
-  },
-  {
-    id: "mod-03",
-    title: "Solar CME Monitor",
-    description:
-      "Desenvolvi uma versão pessoal de estudo para consultar ejeções de massa coronal (CMEs), salvar o histórico no PostgreSQL e visualizar os eventos em gráficos. É separada do projeto acadêmico colaborativo CME Watch.",
-    outcome:
-      "Exibe os eventos consultados, guarda o histórico no banco e mostra gráficos por evento.",
-    learning:
-      "Pratiquei o consumo de APIs, o uso de funções no servidor e testes sem depender de serviços externos.",
-    scope:
-      "Projeto educacional; os dados dependem da API NASA DONKI e a persistência depende do Supabase. Não é uma ferramenta de previsão espacial.",
-    tech: ["React", "Vite", "JavaScript", "TypeScript", "Supabase", "PostgreSQL", "Deno", "Vercel", "Vitest"],
-    type: "dados",
-    status: { label: "finalizado", state: "ok" },
-    image: SolarCME,
-    link: "https://github.com/murilotecoteco/cme-dashboard",
-    demo: "https://solar-cme-monitor.vercel.app/",
-    decisions: [
-      "Uma Edge Function consulta a API da NASA; a chave fica no servidor",
-      "Eventos e histórico de buscas salvos no PostgreSQL",
-      "Gráficos e estatísticas gerados para cada evento",
-      "Testes com Vitest e Testing Library, sem chamadas à API",
-    ],
-  },
-  {
-    id: "mod-04",
-    title: "Task Manager",
-    description:
-      "Desenvolvi um gerenciador de tarefas com Next.js e TypeScript, incluindo criação, edição, filtros, estatísticas e temas claro e escuro.",
-    outcome:
-      "Inclui criação e edição de tarefas, filtros, estatísticas e temas claro e escuro.",
-    learning:
-      "Pratiquei componentes e gerenciamento de estado com Next.js e TypeScript.",
-    scope:
-      "Os dados ficam no LocalStorage deste navegador; não há contas, sincronização entre dispositivos ou banco de dados remoto.",
-    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel", "GitHub"],
-    type: "aplicação web",
-    status: { label: "finalizado", state: "ok" },
-    image: taskManager,
-    link: "https://github.com/murilotecoteco/task-manager-nextjs-react",
-    demo: "https://gerenciador-de-tarefas-one-pearl.vercel.app/",
-    decisions: [
-      "Tarefas salvas no navegador com LocalStorage",
-      "Filtros por status e painel de estatísticas",
-      "Tema claro e escuro, com notificações na tela",
-    ],
+    status: "finalizado",
+    image: mgmotorsImage,
+    imageAlt:
+      "Página inicial da MGMOTORS com busca de veículos, chamada de venda segura e carro esportivo em destaque",
+    imageWidth: 1826,
+    imageHeight: 744,
+    repo: "https://github.com/murilosouzac/MGMOTORS",
+    demo: "https://mgmotorss.vercel.app/MG-INICIO/inicio.html",
+    stage: "ink",
   },
 ];
 
@@ -146,11 +212,13 @@ export type Contribution = {
   url: string;
 };
 
+const CALENDAR_REPO = "Tecnologia-da-Informacao-BR/Calendar";
+
 export const contributions: Contribution[] = [
   {
     pr: "#207",
     title: "refactor(frontend): centralize application icons",
-    repo: "Tecnologia-da-Informacao-BR/Calendar",
+    repo: CALENDAR_REPO,
     date: "2026-10-04",
     state: "merged",
     url: "https://github.com/Tecnologia-da-Informacao-BR/Calendar/pull/207",
@@ -158,7 +226,7 @@ export const contributions: Contribution[] = [
   {
     pr: "#199",
     title: "feat(frontend): add calendar toolbar",
-    repo: "Tecnologia-da-Informacao-BR/Calendar",
+    repo: CALENDAR_REPO,
     date: "2026-09-20",
     state: "merged",
     url: "https://github.com/Tecnologia-da-Informacao-BR/Calendar/pull/199",
@@ -166,7 +234,7 @@ export const contributions: Contribution[] = [
   {
     pr: "#193",
     title: "feat(frontend): add verify OTP view",
-    repo: "Tecnologia-da-Informacao-BR/Calendar",
+    repo: CALENDAR_REPO,
     date: "2026-09-13",
     state: "merged",
     url: "https://github.com/Tecnologia-da-Informacao-BR/Calendar/pull/193",
@@ -174,7 +242,7 @@ export const contributions: Contribution[] = [
   {
     pr: "#186",
     title: "refactor(frontend): centralize password validation",
-    repo: "Tecnologia-da-Informacao-BR/Calendar",
+    repo: CALENDAR_REPO,
     date: "2026-09-08",
     state: "merged",
     url: "https://github.com/Tecnologia-da-Informacao-BR/Calendar/pull/186",
@@ -182,7 +250,7 @@ export const contributions: Contribution[] = [
   {
     pr: "#168",
     title: "feat(frontend): add navigation sidebar component",
-    repo: "Tecnologia-da-Informacao-BR/Calendar",
+    repo: CALENDAR_REPO,
     date: "2026-09-05",
     state: "merged",
     url: "https://github.com/Tecnologia-da-Informacao-BR/Calendar/pull/168",
@@ -190,15 +258,15 @@ export const contributions: Contribution[] = [
   {
     pr: "#163",
     title: "feat(frontend): create login view",
-    repo: "Tecnologia-da-Informacao-BR/Calendar",
+    repo: CALENDAR_REPO,
     date: "2026-08-31",
     state: "merged",
     url: "https://github.com/Tecnologia-da-Informacao-BR/Calendar/pull/163",
   },
   {
     pr: "#115",
-    title: "docs: add contributor murilotecoteco",
-    repo: "Tecnologia-da-Informacao-BR/Calendar",
+    title: "docs: add contributor profile",
+    repo: CALENDAR_REPO,
     date: "2026-08-16",
     state: "merged",
     url: "https://github.com/Tecnologia-da-Informacao-BR/Calendar/pull/115",
@@ -206,20 +274,19 @@ export const contributions: Contribution[] = [
   {
     pr: "#98",
     title: "feat(frontend): add signup screen",
-    repo: "Tecnologia-da-Informacao-BR/Calendar",
+    repo: CALENDAR_REPO,
     date: "2026-08-15",
     state: "merged",
     url: "https://github.com/Tecnologia-da-Informacao-BR/Calendar/pull/98",
   },
 ];
 
-export interface TimelineEntry {
+export type TimelineEntry = {
   version: string;
   title: string;
   text: string;
-  /** Marca a etapa atual da trajetória. */
   current?: boolean;
-}
+};
 
 export const timeline: TimelineEntry[] = [
   {
@@ -229,8 +296,8 @@ export const timeline: TimelineEntry[] = [
   },
   {
     version: "v0.3",
-    title: "IFPR — Técnico em Informática para Web",
-    text: "No curso, estudei lógica, redes e bancos de dados e comecei a usar Linux. Foi também quando passei a me interessar por software livre.",
+    title: "IFPR — Técnico em Informática para Internet",
+    text: "No curso integrado ao Ensino Médio, estudei lógica, redes e bancos de dados e comecei a usar Linux. Foi também quando passei a me interessar por software livre.",
   },
   {
     version: "v0.4",
@@ -255,36 +322,101 @@ export const timeline: TimelineEntry[] = [
   {
     version: "v1.2",
     title: "UTFPR — aluno especial em Sistemas para Internet",
-    text: "Na UTFPR, curso Interface e Linha de Comandos, Organização de Computadores e Computação e Sociedade. Tenho estudado Linux, Bash, C, hardware, segurança e os impactos da tecnologia.",
+    text: "Na UTFPR, cursei Interface e Linha de Comandos, Organização de Computadores e Computação e Sociedade. Tive contato com Linux, Bash, C, hardware, segurança e os impactos da tecnologia.",
   },
   {
     version: "v1.3",
-    title: "Estágio na Maximus Tecidos (setembro a dezembro de 2026)",
-    text: "No estágio, trabalhei com produtos, preços e vendas em ERPs e marketplaces. Com apoio do Claude Code, desenvolvi ferramentas internas em Node.js, React e Python, incluindo integrações com a API do Mercado Livre e um sistema para acompanhar vendas em vários canais.",
+    title: "Maximus Tecidos — desenvolvimento e automação",
+    text: "Estagiário de Desenvolvimento de Software e Automação (set. – dez. 2026 · término contratual por conclusão do ensino técnico). Desenvolvi, em Node.js, Python e SQLite, um painel interno para centralizar a gestão de anúncios, estoque e atendimento em marketplaces, além de integrações com APIs REST e servidor MCP.",
   },
   {
     version: "v1.4",
     title: "Estudos atuais — Angular, TypeScript e Python",
-    text: "Atualmente, estou estudando Angular, TypeScript e Python e praticando os conceitos em projetos próprios. Também busco uma oportunidade para aprender e contribuir em equipe.",
+    text: "Atualmente estudo Angular, TypeScript e Python e pratico os conceitos em projetos próprios. Em 2027 inicio Análise e Desenvolvimento de Sistemas na Faculdade Donaduzzi (Biopark).",
     current: true,
+  },
+];
+
+export type EducationEntry = {
+  institution: string;
+  program: string;
+  detail: string;
+  period: string;
+};
+
+export const education: EducationEntry[] = [
+  {
+    institution: "IFPR · Toledo",
+    program: "Técnico em Informática para Internet",
+    detail: "Integrado ao Ensino Médio · concluído",
+    period: "fev. 2024 – dez. 2026",
+  },
+  {
+    institution: "UTFPR · Toledo",
+    program: "Aluno especial em Sistemas para Internet",
+    detail: "Linux, Bash, C e arquitetura de computadores",
+    period: "ago. – dez. 2026",
+  },
+  {
+    institution: "Faculdade Donaduzzi (Biopark)",
+    program: "Análise e Desenvolvimento de Sistemas (ADS)",
+    detail: "Matrícula confirmada",
+    period: "início em 2027 · previsão dez. 2029",
+  },
+];
+
+export type ExperienceEntry = {
+  role: string;
+  company: string;
+  period: string;
+  detail?: string;
+  text: string;
+};
+
+export const experience: ExperienceEntry[] = [
+  {
+    role: "Estagiário de Desenvolvimento de Software e Automação",
+    company: "Maximus Tecidos",
+    period: "set. – dez. 2026",
+    detail: "Término contratual por conclusão do ensino técnico",
+    text: "Painel interno em Node.js, Python e SQLite para gestão de anúncios, estoque e atendimento em marketplaces, além de integrações com APIs REST e servidor MCP.",
+  },
+  {
+    role: "Estagiário — suporte de informática e apoio administrativo",
+    company: "Caixa Econômica Federal",
+    period: "jun. 2026",
+    text: "Suporte de informática, organização de documentos e apoio administrativo em rotinas internas.",
   },
 ];
 
 export const toolchain = [
   {
-    group: "estudando",
+    group: "linguagens",
     items: ["TypeScript", "JavaScript", "Python", "SQL"],
   },
   {
-    group: "front-end",
-    items: ["React", "Angular", "Tailwind CSS", "Vite"],
+    group: "frontend",
+    items: ["React", "Angular", "Tailwind CSS", "Vite", "HTML5", "CSS3"],
   },
   {
-    group: "back-end",
-    items: ["Node.js", "PostgreSQL", "Supabase", "REST APIs"],
+    group: "backend",
+    items: ["Node.js", "Express", "REST APIs", "Deno"],
+  },
+  {
+    group: "banco de dados",
+    items: ["PostgreSQL", "SQLite", "Supabase"],
   },
   {
     group: "ferramentas",
-    items: ["Linux", "Git", "GitHub"],
+    items: [
+      "Linux",
+      "Git",
+      "GitHub",
+      "GitHub Actions",
+      "Vercel",
+      "Jest",
+      "Vitest",
+      "pytest",
+    ],
   },
 ];

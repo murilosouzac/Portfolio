@@ -1,68 +1,72 @@
 import type { ReactNode } from "react";
 
-/*
-  Microcomponentes do design system — linguagem de "interface real":
-  dots de estado, tags técnicas, marcas de canto e cabeçalhos de seção
-  com paginação de progresso. Monospace obrigatório em dados/labels.
-*/
+type Tone = "light" | "dark" | "blue";
 
-export function Dot({ state }: { state: "ok" | "building" | "idle" }) {
+const toneMap: Record<
+  Tone,
+  {
+    border: string;
+    label: string;
+    title: string;
+    blurb: string;
+    segmentDone: string;
+    segmentCurrent: string;
+    segmentTodo: string;
+    count: string;
+  }
+> = {
+  light: {
+    border: "border-ink/15",
+    label: "text-blue",
+    title: "text-ink",
+    blurb: "text-muted",
+    segmentDone: "bg-ink/35",
+    segmentCurrent: "bg-blue",
+    segmentTodo: "bg-ink/12",
+    count: "text-muted",
+  },
+  dark: {
+    border: "border-paper/15",
+    label: "text-lime",
+    title: "text-paper",
+    blurb: "text-mist",
+    segmentDone: "bg-paper/35",
+    segmentCurrent: "bg-lime",
+    segmentTodo: "bg-paper/15",
+    count: "text-mist",
+  },
+  blue: {
+    border: "border-paper/20",
+    label: "text-lime",
+    title: "text-paper",
+    blurb: "text-paper",
+    segmentDone: "bg-paper/45",
+    segmentCurrent: "bg-lime",
+    segmentTodo: "bg-paper/20",
+    count: "text-paper",
+  },
+};
+
+export function Dot({
+  state = "ok",
+  pulse = true,
+}: {
+  state?: "ok" | "building" | "idle";
+  pulse?: boolean;
+}) {
   const color =
     state === "ok"
-      ? "bg-ok text-ok"
+      ? "bg-ok"
       : state === "building"
-        ? "bg-signal text-signal"
-        : "bg-faint text-faint";
+        ? "bg-lime"
+        : "bg-line-strong";
   return (
     <span
       aria-hidden="true"
-      className={`inline-block size-1.5 shrink-0 rounded-full ${color} animate-dot-pulse`}
+      className={`inline-block size-2 shrink-0 rounded-full ${color} ${
+        pulse ? "animate-dot-pulse" : ""
+      }`}
     />
-  );
-}
-
-export function StatusTag({
-  label,
-  state,
-}: {
-  label: string;
-  state: "ok" | "building" | "idle";
-}) {
-  const tone =
-    state === "ok"
-      ? "text-ok border-ok/25 bg-ok/5"
-      : state === "building"
-        ? "text-signal border-signal/25 bg-signal/5"
-        : "text-faint border-line-strong bg-white/[0.02]";
-  return (
-    <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] tracking-[0.12em] uppercase ${tone}`}
-    >
-      <Dot state={state} />
-      {label}
-    </span>
-  );
-}
-
-export function Tag({ children }: { children: ReactNode }) {
-  return (
-    <span className="inline-flex items-center rounded border border-line bg-raise/60 px-2 py-0.5 font-mono text-[11px] text-dim transition-colors duration-200 hover:border-line-strong hover:text-ink">
-      {children}
-    </span>
-  );
-}
-
-/** Marcas de canto estilo "esquemático" — usadas nos painéis-chave. */
-export function Corners({ className = "" }: { className?: string }) {
-  const base =
-    "pointer-events-none absolute size-3 border-signal/50 transition-all duration-300";
-  return (
-    <span aria-hidden="true" className={`pointer-events-none ${className}`}>
-      <span className={`${base} top-0 left-0 border-t border-l`} />
-      <span className={`${base} top-0 right-0 border-t border-r`} />
-      <span className={`${base} bottom-0 left-0 border-b border-l`} />
-      <span className={`${base} right-0 bottom-0 border-r border-b`} />
-    </span>
   );
 }
 
@@ -80,51 +84,99 @@ export function GithubIcon({ className = "size-4" }: { className?: string }) {
   );
 }
 
+/** Marca do LinkedIn em SVG inline. */
+export function LinkedinIcon({ className = "size-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z" />
+    </svg>
+  );
+}
+
 /**
- * Cabeçalho de seção: breadcrumb de path + título display + paginação
- * de progresso com presença (segmentos preenchidos até a seção atual).
+ * Cabeçalho editorial de seção: numeração 01–04, path técnico, título
+ * display com acento serifado e régua de progresso.
  */
 export function SectionHead({
   index,
   path,
   title,
   blurb,
+  tone = "light",
+  meta,
+  id,
+  large = false,
 }: {
   index: string;
   path: string;
-  title: string;
-  blurb?: string;
+  title: ReactNode;
+  blurb?: ReactNode;
+  tone?: Tone;
+  meta?: ReactNode;
+  id?: string;
+  large?: boolean;
 }) {
   const n = Number(index);
+  const t = toneMap[tone];
+
   return (
-    <div className="flex items-end justify-between gap-6 border-b border-line pb-6">
-      <div>
-        <p className="mono-label text-faint">
-          <span className="text-signal">~</span>/portfolio/{path}
+    <div
+      data-reveal="up"
+      className={`border-b pb-8 lg:pb-10 ${t.border}`}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <p className={`eyebrow flex items-center gap-2.5 ${t.label}`}>
+          <span className="font-semibold">
+            {index} <span className="opacity-60">/ 04</span>
+          </span>
+          <span aria-hidden="true" className="opacity-50">
+            //
+          </span>
+          <span className={t.count}>{path}</span>
         </p>
-        <h2 className="mt-3 text-3xl font-black tracking-tight text-ink sm:text-5xl">
+
+        <div className="flex items-center gap-5">
+          {meta && <div className="eyebrow text-[0.625rem]">{meta}</div>}
+          <div aria-hidden="true" className="hidden gap-1 sm:flex">
+            {[1, 2, 3, 4].map((i) => (
+              <span
+                key={i}
+                className={`h-1 w-6 ${
+                  i === n
+                    ? t.segmentCurrent
+                    : i < n
+                      ? t.segmentDone
+                      : t.segmentTodo
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-6 flex flex-col gap-5 lg:mt-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+        <h2
+          id={id}
+          className={`max-w-4xl leading-[0.94] font-black tracking-[-0.035em] text-balance ${
+            large
+              ? "text-[clamp(2.7rem,7.2vw,6.6rem)] leading-[0.9] tracking-[-0.04em]"
+              : "text-[clamp(2.4rem,5.4vw,4.7rem)]"
+          } ${t.title}`}
+        >
           {title}
         </h2>
         {blurb && (
-          <p className="mt-3 max-w-xl text-sm leading-6 font-light text-dim sm:text-base sm:leading-7">
+          <p
+            className={`max-w-md text-[0.98rem] leading-7 font-light lg:pb-1 ${t.blurb}`}
+          >
             {blurb}
           </p>
         )}
-      </div>
-
-      <div aria-hidden="true" className="hidden shrink-0 sm:block">
-        <div className="flex gap-1">
-          {[1, 2, 3, 4].map((i) => (
-            <span
-              key={i}
-              className={`h-1.5 w-8 ${i === n ? "bg-signal" : i < n ? "bg-line-strong" : "bg-line"}`}
-            />
-          ))}
-        </div>
-        <p className="mt-2 text-right font-mono text-[0.68rem] text-faint">
-          seção <span className="text-ink">{index}</span>
-          <span className="text-line-strong"> / 04</span>
-        </p>
       </div>
     </div>
   );

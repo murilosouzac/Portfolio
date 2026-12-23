@@ -1,107 +1,265 @@
-import { useEffect, useState } from "react";
-import { ArrowUpRight, Mail } from "lucide-react";
-import { Corners, GithubIcon } from "./system";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  Download,
+  Mail,
+} from "lucide-react";
 import { profile } from "../data/portfolio";
-
-function pad(n: number) {
-  return String(n).padStart(2, "0");
-}
+import { useSectionMotion } from "../lib/motion";
+import {
+  GithubIcon,
+  LinkedinIcon,
+  SectionHead,
+} from "./system";
 
 function Contact() {
+  const rootRef = useRef<HTMLElement>(null);
+  const copyTimer = useRef<number | undefined>(undefined);
   const [clock, setClock] = useState("--:--:--");
-  const [year, setYear] = useState("2026");
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">(
+    "idle",
+  );
+  useSectionMotion(rootRef);
 
+  /* relógio sempre no horário de São Paulo, independente do fuso do visitante */
   useEffect(() => {
     const tick = () => {
-      const n = new Date();
-      setYear(String(n.getFullYear()));
       setClock(
-        `${pad(n.getHours())}:${pad(n.getMinutes())}:${pad(n.getSeconds())}`,
+        new Intl.DateTimeFormat("pt-BR", {
+          timeZone: "America/Sao_Paulo",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        }).format(new Date()),
       );
     };
     tick();
-    const t = window.setInterval(tick, 1000);
-    return () => window.clearInterval(t);
+    const interval = window.setInterval(tick, 1000);
+    return () => window.clearInterval(interval);
   }, []);
 
+  useEffect(
+    () => () => {
+      window.clearTimeout(copyTimer.current);
+    },
+    [],
+  );
+
+  const copyEmail = async () => {
+    window.clearTimeout(copyTimer.current);
+    try {
+      if (!navigator.clipboard) throw new Error("clipboard unavailable");
+      await navigator.clipboard.writeText(profile.email);
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("failed");
+    }
+    copyTimer.current = window.setTimeout(() => setCopyStatus("idle"), 3200);
+  };
+
+  const year = new Date().getFullYear();
+
   return (
-    <section id="contato" className="relative py-24 sm:py-32">
-      <p
+    <section
+      id="contato"
+      ref={rootRef}
+      aria-labelledby="contato-heading"
+      className="theme-dark relative isolate overflow-hidden bg-ink pt-16 text-paper lg:pt-28"
+    >
+      {/* atmosfera escura com acentos elétricos */}
+      <div
         aria-hidden="true"
-        className="absolute top-1/2 -left-9 hidden -translate-y-1/2 rotate-180 font-mono text-[0.62rem] tracking-[0.32em] text-faint uppercase [writing-mode:vertical-rl] xl:block"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        contato
-      </p>
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_82%_12%,rgb(30_64_255_/_0.32),transparent_52%),radial-gradient(ellipse_at_10%_88%,rgb(200_255_0_/_0.1),transparent_44%)]" />
+        <div className="absolute inset-0 opacity-25 [background-image:linear-gradient(to_right,rgb(244_242_237_/_0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgb(244_242_237_/_0.08)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
+        <div className="absolute -top-32 -right-24 size-[26rem] rounded-full border border-paper/10" />
+        <div className="absolute top-10 right-16 size-[15rem] rounded-full border border-dashed border-paper/15" />
+      </div>
 
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="relative border border-line bg-panel/60 px-6 py-14 sm:px-12 sm:py-16">
-          <Corners className="absolute -top-px -left-px -right-px -bottom-px" />
+      <div className="gutter">
+        <SectionHead
+          id="contato-heading"
+          index="04"
+          path="contato"
+          tone="dark"
+          large
+          meta="estágio · remoto · Toledo-PR"
+          title={
+            <>
+              Vamos construir{" "}
+              <em className="font-serif font-normal tracking-normal text-lime italic">
+                algo juntos?
+              </em>
+            </>
+          }
+          blurb="Estou em busca de uma oportunidade de estágio em desenvolvimento de software. Se você tem uma vaga, um desafio ou quer trocar ideia, me chame."
+        />
 
-          {/* periferia do painel — localidade e timestamp */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5 font-mono text-[0.68rem] text-faint">
-            <p>
-              <span className="text-signal">~</span>/portfolio/contato
+        <div className="grid gap-10 py-12 lg:grid-cols-12 lg:gap-12 lg:py-16">
+          {/* canais diretos */}
+          <div data-reveal="left" className="lg:col-span-7">
+            <p className="eyebrow text-[0.625rem] text-lime">
+              canais de contato
             </p>
-            <p className="hidden sm:block">
-              horário local <span className="text-dim">{clock}</span> UTC−3
+
+            <a
+              href={`mailto:${profile.email}`}
+              className="group mt-4 inline-flex max-w-full flex-wrap items-baseline gap-x-3 gap-y-1 text-[clamp(1.35rem,3.1vw,2.55rem)] leading-tight font-semibold tracking-[-0.03em] break-all text-paper transition-colors hover:text-lime"
+            >
+              {profile.email}
+              <ArrowUpRight
+                className="size-[0.75em] shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                aria-hidden="true"
+              />
+            </a>
+
+            <p className="mt-5 max-w-xl text-[0.96rem] leading-7 font-light text-mist">
+              Disponível para estágio remoto ou em Toledo-PR, com foco em
+              back-end, APIs REST, integrações e aplicações web full-stack.
             </p>
-            <p className="hidden md:block">
-              localização <span className="text-dim">Paraná, Brasil</span>
+
+            <div className="mt-8 flex flex-wrap gap-2.5">
+              <a
+                href={`mailto:${profile.email}`}
+                data-magnetic="0.14"
+                className="btn btn-lime min-h-12 px-5"
+              >
+                <Mail className="size-4" aria-hidden="true" />
+                Enviar e-mail
+              </a>
+
+              <button
+                type="button"
+                onClick={copyEmail}
+                data-magnetic="0.12"
+                className="btn btn-outline-light min-h-12 px-5"
+              >
+                {copyStatus === "copied" ? (
+                  <Check className="size-4 text-lime" aria-hidden="true" />
+                ) : (
+                  <Copy className="size-4" aria-hidden="true" />
+                )}
+                {copyStatus === "copied" ? "E-mail copiado" : "Copiar e-mail"}
+              </button>
+
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-magnetic="0.14"
+                className="btn btn-outline-light min-h-12 px-5"
+              >
+                <LinkedinIcon className="size-3.5" />
+                LinkedIn
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </a>
+
+              <a
+                href={profile.cv}
+                download
+                data-magnetic="0.12"
+                className="btn btn-outline-light min-h-12 px-5"
+              >
+                <Download className="size-4" aria-hidden="true" />
+                Baixar CV
+                <span className="sr-only"> (PDF)</span>
+              </a>
+
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-magnetic="0.12"
+                className="btn btn-outline-light min-h-12 px-5"
+              >
+                <GithubIcon className="size-4" />
+                GitHub
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </a>
+            </div>
+
+            <p
+              role="status"
+              aria-live="polite"
+              className="mt-4 min-h-5 font-mono text-[0.68rem] leading-5 text-lime"
+            >
+              {copyStatus === "copied"
+                ? "e-mail copiado para a área de transferência."
+                : copyStatus === "failed"
+                  ? `não foi possível copiar. Selecione o endereço ${profile.email}.`
+                  : ""}
             </p>
           </div>
 
-          {/* convite para contato */}
-          <h2 className="mt-12 leading-[0.95] tracking-tight select-none">
-            <span className="block text-[clamp(2.2rem,6vw,4.5rem)] font-black text-ink">
-              Vamos conversar?
-            </span>
-          </h2>
+          {/* cartão de disponibilidade e relógio de São Paulo */}
+          <div data-reveal="right" className="lg:col-span-5">
+            <div className="rounded-2xl border border-paper/15 bg-paper/[0.045] p-5 sm:p-6">
+              <div className="flex items-center justify-between gap-4 border-b border-paper/10 pb-4">
+                <p className="eyebrow text-[0.625rem] text-lime">
+                  ficha rápida
+                </p>
+                <span className="eyebrow hidden text-[0.6rem] text-mist sm:block">
+                  murilo.dev
+                </span>
+              </div>
 
-          <p className="mt-6 max-w-xl text-sm leading-7 font-light text-dim sm:text-base sm:leading-8">
-            Quer saber mais sobre meus projetos ou conversar sobre uma oportunidade? Escreva para mim por e-mail ou me encontre no GitHub.
-          </p>
+              <dl className="mt-1 font-mono text-[0.7rem]">
+                {(
+                  [
+                    ["disponibilidade", profile.availability],
+                    ["objetivo", profile.objective],
+                    ["localização", "Toledo, PR — Brasil (remoto)"],
+                    ["idioma", profile.english],
+                  ] as const
+                ).map(([label, value]) => (
+                  <div
+                    key={label}
+                    className="grid grid-cols-[7.4rem_minmax(0,1fr)] gap-x-3 border-b border-paper/10 py-3"
+                  >
+                    <dt className="tracking-[0.1em] text-mist uppercase">
+                      {label}
+                    </dt>
+                    <dd className="text-paper">{value}</dd>
+                  </div>
+                ))}
 
-          <div className="mt-9 flex flex-wrap gap-4 font-mono text-sm">
-            <a
-              href={`mailto:${profile.email}`}
-              className="group inline-flex items-center gap-2 border border-line px-4 py-3 text-xs font-medium text-dim transition-colors hover:border-ink hover:text-ink sm:px-6 sm:text-sm"
-            >
-              <Mail className="size-4 shrink-0" />
-              enviar um e-mail
-              <ArrowUpRight className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-2 bg-signal px-4 py-3 text-xs font-medium text-contrast transition-colors hover:bg-signal-hi sm:px-6 sm:text-sm"
-            >
-              <GithubIcon className="size-4 shrink-0" />
-              meu GitHub
-              <ArrowUpRight className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
-            <a
-              href={`${profile.github}?tab=repositories`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 border border-line px-6 py-3 text-dim transition-colors hover:border-ink hover:text-ink"
-            >
-              Ver todos os repositórios
-            </a>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 pt-5">
+                  <dt className="eyebrow text-[0.625rem] text-mist">
+                    horário em São Paulo
+                  </dt>
+                  <dd className="flex items-baseline gap-2 font-mono text-[1.45rem] leading-none font-semibold tracking-[-0.02em] text-lime tabular-nums">
+                    {clock}
+                    <span className="font-mono text-[0.62rem] font-normal tracking-[0.1em] text-mist">
+                      UTC−3
+                    </span>
+                  </dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* rodapé */}
-      <footer className="mt-20 border-t border-line">
-        <div className="mx-auto max-w-6xl px-6 py-7 font-mono text-[0.68rem] text-faint">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <span>© {year} Murilo de Souza Cândido</span>
-            <span>
-              versão <span className="text-signal">v2.0</span>
+      <footer className="border-t border-paper/15">
+        <div className="gutter flex flex-col gap-3 py-7 font-mono text-[0.66rem] leading-5 tracking-[0.04em] text-mist sm:flex-row sm:items-center sm:justify-between">
+          <span>© {year} {profile.name}</span>
+          <span className="text-paper">
+            Feito com React, Tailwind CSS, GSAP e Linux
+            <span aria-hidden="true" className="mx-2 text-lime">
+              ·
             </span>
-            <span>Feito com React, Tailwind CSS e Linux</span>
-          </div>
+            v3.0
+          </span>
+          <a
+            href="#inicio"
+            className="inline-flex min-h-9 w-fit items-center gap-2 tracking-[0.1em] text-paper uppercase transition-colors hover:text-lime"
+          >
+            Voltar ao topo
+            <span aria-hidden="true">↑</span>
+          </a>
         </div>
       </footer>
     </section>

@@ -8,40 +8,53 @@ import {
 import { profile, projects } from "../data/portfolio";
 
 /*
-  Terminal de verdade no canto do hero — responde a comandos digitados.
-  help · whoami · stack · status · formacao · projetos · github · sudo · clear
+  Terminal interativo real: responde aos comandos digitados.
+  help · whoami · status · stack · formacao · projetos · contato · github · clear
 */
 function Terminal() {
+  const rootRef = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
+  const [value, setValue] = useState("");
   const [lines, setLines] = useState<ReactNode[]>([
-    <div key="boot" className="text-faint">
-      Terminal aberto. Digite help para ver os comandos.
+    <div key="boot" className="text-mist">
+      Terminal pronto. Digite{" "}
+      <span className="text-lime">help</span> para ver os comandos.
     </div>,
   ]);
-  const [value, setValue] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const keyRef = useRef(0);
 
-  /* abre sozinho no desktop, quando há folga de altura */
+  /* abre sozinho no desktop quando entra na viewport (uma vez) */
   useEffect(() => {
-    const roomy = window.matchMedia(
-      "(min-width: 721px) and (min-height: 760px)",
+    const root = rootRef.current;
+    if (!root) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(min-width: 1024px) and (min-height: 820px)").matches)
+      return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setOpen(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.3 },
     );
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!roomy.matches || reduce.matches) return;
-    const t = window.setTimeout(() => setOpen(true), 700);
-    return () => window.clearTimeout(t);
+    observer.observe(root);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
+    if (!open) return;
     bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight });
   }, [lines, open]);
 
   const print = (node: ReactNode) => {
     keyRef.current += 1;
-    const key = keyRef.current;
-    setLines((prev) => [...prev, <div key={key}>{node}</div>]);
+    const key = `line-${keyRef.current}`;
+    setLines((previous) => [...previous, <div key={key}>{node}</div>]);
   };
 
   const run = (raw: string) => {
@@ -49,7 +62,7 @@ function Terminal() {
     if (!cmd) return;
     print(
       <>
-        <span className="text-ok">$</span> {cmd}
+        <span className="text-lime">$</span> {cmd}
       </>,
     );
     const name = cmd.split(/\s+/)[0];
@@ -58,82 +71,135 @@ function Terminal() {
       setLines([]);
     } else if (name === "help" || name === "ls") {
       print(
-        <span className="text-faint">
-          comandos: whoami · stack · status · formacao · projetos · github ·
-          clear
+        <span className="text-mist">
+          comandos: whoami · status · stack · formacao · projetos · contato ·
+          github · clear
         </span>,
       );
     } else if (name === "whoami") {
       print(
         <>
           Murilo de Souza Cândido —{" "}
-          <span className="text-signal">estudante de desenvolvimento web</span>.
+          <span className="text-lime">{profile.role}</span>.
           <br />
-          <span className="text-faint">
-            Aprendo desenvolvendo meus projetos e colaborando com projetos de código aberto.
+          <span className="text-mist">
+            Objetivo: {profile.objective} · {profile.english}.
           </span>
-        </>,
-      );
-    } else if (name === "stack") {
-      print(
-        <>
-          Estou estudando React <span className="text-faint">·</span> TypeScript{" "}
-          <span className="text-faint">·</span> Angular e também uso Node.js nos meus projetos.
         </>,
       );
     } else if (name === "status") {
       print(
         <>
-          {profile.status}
+          <span className="text-lime">{profile.availability}</span>
+          <br />
+          <span className="text-mist">
+            Interesses: {profile.interests.join(" · ")}.
+          </span>
         </>,
+      );
+    } else if (name === "stack") {
+      print(
+        <span className="text-mist">
+          TypeScript · JavaScript · Python · SQL · React · Angular · Node.js ·
+          Express · PostgreSQL · Supabase · Linux · Git
+        </span>,
       );
     } else if (name === "formacao" || name === "formação") {
       print(
         <>
-          Téc. Informática p/ Web — IFPR
+          <span className="text-paper">
+            IFPR — Técnico em Informática para Internet
+          </span>
           <br />
-          <span className="text-faint">
-            + disciplinas de Sistemas p/ Internet na UTFPR (aluno especial)
+          <span className="text-mist">concluído · fev. 2024 – dez. 2026</span>
+          <br />
+          <span className="mt-1.5 block text-paper">
+            Faculdade Donaduzzi (Biopark) — ADS
+          </span>
+          <br />
+          <span className="text-mist">
+            matrícula confirmada · início em 2027 (previsão dez. 2029)
+          </span>
+          <br />
+          <span className="mt-1.5 block text-paper">
+            UTFPR — aluno especial em Sistemas para Internet
+          </span>
+          <br />
+          <span className="text-mist">
+            ago. – dez. 2026 · Linux, Bash, C e arquitetura de computadores
           </span>
         </>,
       );
-    } else if (name === "projetos") {
+    } else if (name === "projetos" || name === "projects") {
       print(
         <>
-          <span className="text-faint">Projetos publicados:</span>
-          {projects.map((p) => (
-            <div key={p.id}>
-              · {p.title.toLowerCase()} —{" "}
+          <span className="text-mist">Projetos publicados:</span>
+          {projects.map((project) => (
+            <div key={project.id} className="mt-1">
+              <span className="text-paper">
+                {project.number} · {project.title}
+              </span>{" "}
+              —{" "}
               <a
-                href={p.demo ?? p.link}
+                href={project.demo}
                 target="_blank"
-                rel="noreferrer"
-                className="border-b border-signal text-ink"
+                rel="noopener noreferrer"
+                className="text-lime underline underline-offset-2"
               >
-                abrir demonstração ↗
+                abrir demo ↗
               </a>
             </div>
           ))}
         </>,
       );
+    } else if (name === "contato" || name === "contact") {
+      print(
+        <>
+          <a
+            href={`mailto:${profile.email}`}
+            className="text-lime underline underline-offset-2"
+          >
+            {profile.email}
+          </a>
+          <br />
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-lime underline underline-offset-2"
+          >
+            linkedin.com/in/murilosouzac ↗
+          </a>
+          <br />
+          <a
+            href={profile.cv}
+            download
+            className="text-lime underline underline-offset-2"
+          >
+            baixar currículo (PDF)
+          </a>
+        </>,
+      );
     } else if (name === "github") {
       print(
-        <span className="text-signal">
-          Abrindo github.com/murilotecoteco…
+        <span className="text-mist">
+          Abrindo github.com/murilosouzac… ↗
         </span>,
       );
-      window.open(profile.github, "_blank", "noopener");
+      window.open(profile.github, "_blank", "noopener,noreferrer");
     } else if (name === "sudo") {
       print(
-        <span className="text-faint">
-          Este terminal é interativo, mas não executa comandos do sistema.
+        <span className="text-mist">
+          Este terminal é uma demonstração interativa do portfólio — não
+          executa comandos do sistema.
         </span>,
       );
     } else {
       print(
         <>
-          Não reconheço o comando: {cmd}.{" "}
-          <span className="text-faint">Tente “help”.</span>
+          Não reconheço o comando:{" "}
+          <span className="text-paper">{cmd}</span>.{" "}
+          <span className="text-mist">Tente “help”.</span>
         </>,
       );
     }
@@ -142,18 +208,13 @@ function Terminal() {
   const toggle = () => {
     const next = !open;
     setOpen(next);
-    if (next) window.setTimeout(() => inputRef.current?.focus(), 60);
-  };
-
-  const onToggleKey = (e: KeyboardEvent) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      toggle();
+    if (next) {
+      window.setTimeout(() => inputRef.current?.focus(), 60);
     }
   };
 
-  const onInputKey = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
+  const onInputKey = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Enter") {
       run(value);
       setValue("");
     }
@@ -161,42 +222,53 @@ function Terminal() {
 
   return (
     <section
+      ref={rootRef}
       aria-label="Terminal interativo"
-      className="border border-line bg-panel/90 font-mono text-[0.76rem] text-ink backdrop-blur-sm"
+      className="overflow-hidden rounded-2xl border border-paper/15 bg-[#0b0d12] font-mono text-[0.72rem] text-paper shadow-[0_18px_45px_rgb(17_18_20_/_0.2)]"
     >
-      <div
-        role="button"
-        tabIndex={0}
-        aria-expanded={open}
+      <button
+        type="button"
         onClick={toggle}
-        onKeyDown={onToggleKey}
-        className="flex cursor-pointer items-center gap-1.5 border-b border-line px-3.5 py-2 text-[0.68rem] text-faint select-none"
+        aria-expanded={open}
+        aria-controls="terminal-body"
+        className="flex min-h-11 w-full items-center gap-2 border-b border-paper/10 bg-[#0f1218] px-3.5 py-2.5 text-left font-mono text-[0.66rem] text-mist transition-colors hover:text-paper"
       >
-        <span className="text-signal">┌─[</span> murilo@dev{" "}
-        <span className="text-signal">]</span>
-        <span className="ml-auto tracking-wider">digite “help”</span>
-      </div>
+        <span aria-hidden="true" className="text-lime">
+          ┌─[
+        </span>
+        <span>murilo@dev</span>
+        <span aria-hidden="true" className="text-lime">
+          ]
+        </span>
+        <span className="ml-auto text-[0.6rem] tracking-[0.1em] uppercase">
+          {open ? "fechar terminal ×" : "abrir terminal ↓"}
+        </span>
+      </button>
 
       {open && (
         <div
+          id="terminal-body"
           ref={bodyRef}
           onClick={() => inputRef.current?.focus()}
-          className="max-h-60 overflow-y-auto px-3.5 pt-3 pb-3.5 leading-relaxed"
+          className="max-h-52 cursor-text overflow-y-auto px-3.5 pt-3 pb-3.5 leading-[1.75]"
         >
           {lines}
           <div className="flex items-baseline gap-2">
-            <span className="text-ok">$</span>
+            <span aria-hidden="true" className="text-lime">
+              $
+            </span>
             <input
               ref={inputRef}
               value={value}
-              onChange={(e) => setValue(e.target.value)}
+              onChange={(event) => setValue(event.target.value)}
               onKeyDown={onInputKey}
               type="text"
               autoComplete="off"
+              autoCapitalize="off"
               spellCheck={false}
-              aria-label="comando"
+              aria-label="Digite um comando no terminal"
               placeholder="help"
-              className="w-full border-none bg-transparent text-ink outline-none caret-signal"
+              className="min-w-0 flex-1 border-none bg-transparent text-paper outline-none placeholder:text-mist focus-visible:outline-1 focus-visible:outline-lime"
             />
           </div>
         </div>
