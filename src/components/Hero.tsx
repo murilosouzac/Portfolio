@@ -80,7 +80,11 @@ function ScrambleText({
       }}
     >
       <span className="sr-only">{text}</span>
-      <span ref={visualRef} aria-hidden="true" className="inline-block">
+      <span
+        ref={visualRef}
+        aria-hidden="true"
+        className="inline-block px-[0.04em] py-[0.08em]"
+      >
         {text}
       </span>
     </span>
@@ -99,6 +103,12 @@ function Hero() {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "editorial" } });
       tl.from("[data-hero-top]", { y: -12, duration: 0.7 }, 0.05)
+        .fromTo(
+          "[data-hero-line]",
+          { clipPath: "inset(0 -0.1em 100% -0.1em)" },
+          { clipPath: "inset(-1rem)", duration: 1.05, stagger: 0.09 },
+          0.12,
+        )
         .from(
           "[data-hero-line] > span",
           { yPercent: 115, rotate: 1.5, duration: 1.05, stagger: 0.09 },
@@ -236,18 +246,18 @@ function Hero() {
         <h1 className="mt-8 sm:mt-10 xl:mt-12">
           <span
             data-hero-line
-            className="-mb-[0.06em] block overflow-hidden pb-[0.06em]"
+            className="-mb-[0.06em] block pb-[0.06em]"
           >
             <span className="block will-change-transform">
               <ScrambleText
                 text="MURILO"
-                className="block text-[clamp(3.5rem,11.2vw,10.6rem)] leading-[0.82] font-black tracking-[-0.045em] text-ink uppercase"
+                className="block whitespace-nowrap text-[clamp(3.5rem,11.2vw,10.6rem)] leading-[0.82] font-black tracking-[-0.045em] text-ink uppercase"
               />
             </span>
           </span>
           <span
             data-hero-line
-            className="-mb-[0.08em] mt-1 block overflow-hidden pb-[0.08em] sm:pl-[7vw]"
+            className="-mb-[0.08em] mt-1 block pb-[0.08em] sm:pl-[7vw]"
           >
             <span className="flex flex-wrap items-baseline gap-x-[0.18em] gap-y-0 will-change-transform">
               <em className="font-serif text-[clamp(2.4rem,8.4vw,8rem)] leading-[0.9] font-normal tracking-[-0.01em] text-blue italic">
@@ -255,7 +265,7 @@ function Hero() {
               </em>
               <ScrambleText
                 text="CÂNDIDO"
-                className="translate-y-1 text-[clamp(2.2rem,8.2vw,7.9rem)] leading-[1.4] font-black tracking-[-0.04em] text-ink uppercase"
+                className="translate-y-1 shrink-0 whitespace-nowrap text-[clamp(2.2rem,8.2vw,7.9rem)] leading-[1.4] font-black tracking-[-0.04em] text-ink uppercase"
               />
             </span>
           </span>
