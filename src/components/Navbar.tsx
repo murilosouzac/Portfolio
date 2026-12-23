@@ -129,10 +129,9 @@ function Navbar() {
       >
         <a
           href="#inicio"
-          aria-label="MC. — voltar ao início"
           className="grid min-h-10 place-items-center rounded-full px-2.5 text-[0.82rem] font-black tracking-tight text-paper transition-colors hover:bg-paper/10 sm:px-3.5"
         >
-          MC<span className="text-blue">.</span>
+          Início
         </a>
 
         <span aria-hidden="true" className="mx-0.5 h-4 w-px bg-paper/20" />
