@@ -284,16 +284,16 @@ function Hero() {
                 Ver projetos
                 <ArrowDown className="size-4" aria-hidden="true" />
               </a>
-              <a
-                href={profile.cv}
-                download
+              <button
+                type="button"
                 data-magnetic="0.16"
                 className="btn btn-outline min-h-12 px-5"
+                onClick={() => alert("CV em breve — estarei disponível para download em instantes.")}
               >
                 <Download className="size-4" aria-hidden="true" />
                 Baixar CV
-                <span className="sr-only"> (PDF)</span>
-              </a>
+                <span className="sr-only"> (em breve)</span>
+              </button>
               <a
                 href={profile.linkedin}
                 target="_blank"

@@ -157,16 +157,16 @@ function Contact() {
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </a>
 
-              <a
-                href={profile.cv}
-                download
+              <button
+                type="button"
                 data-magnetic="0.12"
                 className="btn btn-outline-light min-h-12 px-5"
+                onClick={() => alert("CV em breve — estarei disponível para download em instantes.")}
               >
                 <Download className="size-4" aria-hidden="true" />
                 Baixar CV
-                <span className="sr-only"> (PDF)</span>
-              </a>
+                <span className="sr-only"> (em breve)</span>
+              </button>
 
               <a
                 href={profile.github}

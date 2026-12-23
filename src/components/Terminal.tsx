@@ -171,13 +171,13 @@ function Terminal() {
             linkedin.com/in/murilosouzac ↗
           </a>
           <br />
-          <a
-            href={profile.cv}
-            download
+          <button
+            type="button"
             className="text-lime underline underline-offset-2"
+            onClick={() => alert("CV em breve — estarei disponível para download em instantes.")}
           >
-            baixar currículo (PDF)
-          </a>
+            baixar currículo (em breve)
+          </button>
         </>,
       );
     } else if (name === "github") {

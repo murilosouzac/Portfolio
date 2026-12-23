@@ -181,22 +181,21 @@ function Navbar() {
           >
             <LinkedinIcon className="size-[14px]" />
           </a>
-          <a
-            href={profile.cv}
-            download
+          <button
+            type="button"
             className="ml-0.5 hidden min-h-10 items-center gap-1.5 rounded-full px-3.5 font-mono text-[0.68rem] font-medium tracking-[0.08em] text-paper uppercase transition-colors hover:bg-paper/10 sm:inline-flex"
+            onClick={() => alert("CV em breve — estarei disponível para download em instantes.")}
           >
             <Download className="size-3.5" aria-hidden="true" />
             CV
-          </a>
-          <a
-            href={profile.cv}
-            download
-            aria-label="Baixar currículo em PDF"
+          </button>
+          <button
+            type="button"
             className="grid size-10 place-items-center rounded-full text-paper transition-colors hover:bg-paper/10 sm:hidden"
+            onClick={() => alert("CV em breve — estarei disponível para download em instantes.")}
           >
             <Download className="size-4" aria-hidden="true" />
-          </a>
+          </button>
           <button
             ref={toggleRef}
             type="button"
