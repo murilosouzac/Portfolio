@@ -255,7 +255,7 @@ function Hero() {
               </em>
               <ScrambleText
                 text="CÂNDIDO"
-                className="text-[clamp(2.2rem,8.2vw,7.9rem)] leading-[0.86] font-black tracking-[-0.04em] text-ink uppercase"
+                className="translate-y-1 text-[clamp(2.2rem,8.2vw,7.9rem)] leading-[1.4] font-black tracking-[-0.04em] text-ink uppercase"
               />
             </span>
           </span>
