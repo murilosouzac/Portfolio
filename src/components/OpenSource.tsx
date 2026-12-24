@@ -62,7 +62,7 @@ function OpenSource() {
           index="02"
           path="open-source"
           tone="dark"
-          meta="8 PRs mesclados"
+          meta="9 PRs mesclados"
           title={
             <>
               Código aberto,{" "}
@@ -81,13 +81,13 @@ function OpenSource() {
               <p className="max-w-md text-base leading-7 font-light text-paper sm:text-[1.05rem] sm:leading-8">
                 No Calendar, projeto open source em Angular e TypeScript,
                 contribuí com telas de cadastro, login e verificação de código
-                (OTP), sidebar de navegação, toolbar do calendário e
-                centralização de ícones, validação de senha e componentes
-                compartilhados.
+                (OTP), sidebar de navegação, toolbar do calendário, modal
+                estático para criação de eventos e centralização de ícones,
+                validação de senha e componentes compartilhados.
               </p>
               <p className="mt-4 max-w-md text-[0.95rem] leading-7 font-light text-paper">
                 Cada pull request passa por revisão da comunidade antes de ser
-                mesclado — oito deles já estão integrados à branch principal.
+                mesclado — nove deles já estão integrados à branch principal.
               </p>
 
               <div
@@ -96,7 +96,7 @@ function OpenSource() {
               >
                 <div className="bg-paper/[0.045] px-4 py-5">
                   <p className="text-4xl leading-none font-black tracking-[-0.04em] text-paper">
-                    <span data-count="8">08</span>
+                    <span data-count="9">09</span>
                   </p>
                   <p className="eyebrow mt-2.5 text-[0.62rem] text-lime">
                     PRs mesclados

@@ -10,7 +10,7 @@ const GLYPHS = "#$%&@/\\<>[]=+*";
 
 /** Destaca o número de PRs dentro da copy principal sem alterar o texto. */
 function Headline({ text }: { text: string }) {
-  const marker = "8 pull requests";
+  const marker = "9 pull requests";
   const index = text.indexOf(marker);
   if (index === -1) return <>{text}</>;
   return (
@@ -221,10 +221,6 @@ function Hero() {
           data-depth="0.35"
           className="absolute top-[23%] right-[9%] hidden size-24 rounded-full border border-ink/15 lg:block"
         />
-        <div
-          data-depth="0.5"
-          className="absolute top-[14%] left-[46%] hidden h-20 w-px bg-ink/15 xl:block"
-        />
       </div>
 
       <div className="gutter flex flex-col">
@@ -360,10 +356,10 @@ function Hero() {
                 <div className="min-w-0">
                   <p className="flex items-baseline gap-1.5">
                     <span
-                      data-count="8"
+                      data-count="9"
                       className="text-[clamp(3.4rem,5.2vw,4.8rem)] leading-[0.8] font-black tracking-[-0.06em] text-paper"
                     >
-                      08
+                      09
                     </span>
                     <span className="font-serif text-3xl leading-none text-paper italic">
                       PRs
