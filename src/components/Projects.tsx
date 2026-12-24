@@ -68,7 +68,10 @@ function ProjectArtwork({ project }: { project: Project }) {
       data-reveal="clip"
       className="group/art block rounded-2xl select-none"
     >
-      <figure className="flex h-full flex-col overflow-hidden rounded-2xl border border-paper/10 bg-[#0a0b0f] shadow-[0_22px_55px_rgb(17_18_20_/_0.22)]">
+      <figure
+        data-project-frame
+        className="flex h-full flex-col overflow-hidden rounded-2xl border border-paper/10 bg-[#0a0b0f] shadow-[0_22px_55px_rgb(17_18_20_/_0.22)]"
+      >
         <div className="flex items-center gap-3 border-b border-paper/10 bg-[#0a0b0f] px-3.5 py-2.5">
           <span className="flex gap-1.5" aria-hidden="true">
             <span className="size-2.5 rounded-full bg-paper/25" />
@@ -320,13 +323,16 @@ function Projects() {
     );
 
     const cleanups = cards.map((card) => {
+      const frame = card.querySelector<HTMLElement>("[data-project-frame]");
       const img = card.querySelector<HTMLElement>("[data-project-img]");
-      gsap.set(card, { transformPerspective: 1100 });
-      const rotX = gsap.quickTo(card, "rotationX", {
+      if (!frame) throw new Error("Project artwork is missing its frame.");
+
+      gsap.set(frame, { transformPerspective: 1100 });
+      const rotX = gsap.quickTo(frame, "rotationX", {
         duration: 0.55,
         ease: "power3",
       });
-      const rotY = gsap.quickTo(card, "rotationY", {
+      const rotY = gsap.quickTo(frame, "rotationY", {
         duration: 0.55,
         ease: "power3",
       });
@@ -373,7 +379,7 @@ function Projects() {
         card.removeEventListener("pointerleave", onLeave);
         rotX.tween.kill();
         rotY.tween.kill();
-        gsap.killTweensOf(card);
+        gsap.killTweensOf(frame);
         if (img) gsap.killTweensOf(img);
       };
     });
