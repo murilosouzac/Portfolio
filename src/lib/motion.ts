@@ -51,7 +51,7 @@ export function useSectionMotion(rootRef: RefObject<HTMLElement | null>) {
           return;
         }
 
-        const from: gsap.TweenVars = { autoAlpha: 0, y: 28 };
+        const from: gsap.TweenVars = { opacity: 0, y: 28 };
         if (variant === "left") {
           from.y = 0;
           from.x = -28;
@@ -64,7 +64,7 @@ export function useSectionMotion(rootRef: RefObject<HTMLElement | null>) {
           el,
           from,
           {
-            autoAlpha: 1,
+            opacity: 1,
             x: 0,
             y: 0,
             duration: 0.9,
@@ -81,9 +81,9 @@ export function useSectionMotion(rootRef: RefObject<HTMLElement | null>) {
         if (!children.length) return;
         gsap.fromTo(
           children,
-          { autoAlpha: 0, y: 22 },
+          { opacity: 0, y: 22 },
           {
-            autoAlpha: 1,
+            opacity: 1,
             y: 0,
             duration: 0.8,
             ease: "editorial",
