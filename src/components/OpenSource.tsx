@@ -136,7 +136,7 @@ function OpenSource() {
                         ? "Comando copiado"
                         : "Copiar comando git clone"
                     }
-                    className="grid size-9 shrink-0 place-items-center rounded-full border border-paper/30 text-paper transition-colors hover:border-lime hover:bg-lime hover:text-ink"
+                    className="grid size-11 shrink-0 place-items-center rounded-full border border-paper/30 text-paper transition-colors hover:border-lime hover:bg-lime hover:text-ink"
                   >
                     {copyStatus === "copied" ? (
                       <Check className="size-4" aria-hidden="true" />
@@ -195,7 +195,7 @@ function OpenSource() {
                 href={REPO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="eyebrow text-[0.62rem] text-lime underline-offset-4 hover:underline"
+                className="eyebrow inline-flex min-h-11 items-center text-[0.62rem] text-lime underline-offset-4 hover:underline"
               >
                 Tecnologia-da-Informacao-BR/Calendar ↗
               </a>

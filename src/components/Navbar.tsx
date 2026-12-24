@@ -130,7 +130,7 @@ function Navbar() {
       >
         <a
           href="#inicio"
-          className="grid min-h-10 place-items-center rounded-full px-2.5 text-[0.82rem] font-black tracking-tight text-paper transition-colors hover:bg-paper/10 sm:px-3.5"
+          className="grid min-h-11 place-items-center rounded-full px-2.5 text-[0.82rem] font-black tracking-tight text-paper transition-colors hover:bg-paper/10 sm:px-3.5"
         >
           Início
         </a>
@@ -145,7 +145,7 @@ function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? "location" : undefined}
-                className={`inline-flex min-h-10 items-center rounded-full px-3.5 font-mono text-[0.68rem] leading-4 tracking-[0.08em] uppercase transition-colors ${
+                className={`inline-flex min-h-11 items-center rounded-full px-3.5 font-mono text-[0.68rem] leading-4 tracking-[0.08em] uppercase transition-colors ${
                   isActive
                     ? "bg-paper text-ink"
                     : "text-mist hover:bg-paper/10 hover:text-paper"
@@ -168,7 +168,7 @@ function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub de Murilo (abre em nova aba)"
-            className="hidden size-10 place-items-center rounded-full text-paper transition-colors hover:bg-paper/10 hover:text-lime sm:grid"
+            className="hidden size-11 place-items-center rounded-full text-paper transition-colors hover:bg-paper/10 hover:text-lime sm:grid"
           >
             <GithubIcon className="size-[15px]" />
           </a>
@@ -177,13 +177,13 @@ function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn de Murilo (abre em nova aba)"
-            className="hidden size-10 place-items-center rounded-full text-paper transition-colors hover:bg-paper/10 hover:text-lime sm:grid"
+            className="hidden size-11 place-items-center rounded-full text-paper transition-colors hover:bg-paper/10 hover:text-lime sm:grid"
           >
             <LinkedinIcon className="size-[14px]" />
           </a>
           <CvNoticeButton
             wrapperClassName="hidden sm:inline-flex"
-            className="ml-0.5 inline-flex min-h-10 items-center gap-1.5 rounded-full px-3.5 font-mono text-[0.68rem] font-medium tracking-[0.08em] text-paper uppercase transition-colors hover:bg-paper/10"
+            className="ml-0.5 inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 font-mono text-[0.68rem] font-medium tracking-[0.08em] text-paper uppercase transition-colors hover:bg-paper/10"
           >
             <Download className="size-3.5" aria-hidden="true" />
             CV
@@ -191,7 +191,7 @@ function Navbar() {
           <CvNoticeButton
             ariaLabel="CV em breve"
             wrapperClassName="sm:hidden"
-            className="grid size-10 place-items-center rounded-full text-paper transition-colors hover:bg-paper/10"
+            className="grid size-11 place-items-center rounded-full text-paper transition-colors hover:bg-paper/10"
           >
             <Download className="size-4" aria-hidden="true" />
           </CvNoticeButton>
@@ -202,7 +202,7 @@ function Navbar() {
             aria-expanded={open}
             aria-controls="menu-mobile"
             aria-label={open ? "Fechar menu de navegação" : "Abrir menu de navegação"}
-            className="relative grid size-10 place-items-center rounded-full text-paper transition-colors hover:bg-paper/10 lg:hidden"
+            className="relative grid size-11 place-items-center rounded-full text-paper transition-colors hover:bg-paper/10 lg:hidden"
           >
             <span aria-hidden="true" className="relative block h-3 w-4">
               <span
@@ -234,7 +234,7 @@ function Navbar() {
             aria-modal="true"
             aria-label="Menu de navegação"
             onKeyDown={trapTab}
-            className="pointer-events-auto fixed top-[4.6rem] left-1/2 z-[60] w-[min(27rem,calc(100vw-1.5rem))] -translate-x-1/2 rounded-3xl border border-ink/10 bg-paper p-3 shadow-[0_24px_70px_rgb(17_18_20_/_0.28)] lg:hidden"
+            className="pointer-events-auto fixed top-[4.6rem] left-1/2 z-[60] max-h-[calc(100dvh-5.5rem)] w-[min(27rem,calc(100vw-1.5rem))] -translate-x-1/2 overflow-y-auto overscroll-contain rounded-3xl border border-ink/10 bg-paper p-3 shadow-[0_24px_70px_rgb(17_18_20_/_0.28)] lg:hidden"
           >
             <div className="flex items-center justify-between gap-4 border-b border-ink/10 px-2 pt-1 pb-3">
               <p className="eyebrow text-blue">menu // navegação</p>
@@ -244,7 +244,7 @@ function Navbar() {
                   setOpen(false);
                   toggleRef.current?.focus();
                 }}
-                className="eyebrow rounded-full border border-ink/15 px-3 py-1.5 text-[0.625rem] text-muted transition-colors hover:border-ink hover:text-ink"
+                className="eyebrow min-h-11 rounded-full border border-ink/15 px-4 py-1.5 text-[0.625rem] text-muted transition-colors hover:border-ink hover:text-ink"
               >
                 fechar ×
               </button>

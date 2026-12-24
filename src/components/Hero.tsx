@@ -371,7 +371,7 @@ function Hero() {
                   </p>
                   <a
                     href="#open-source"
-                    className="link-line mt-4 inline-flex items-center gap-1.5 font-mono text-[0.68rem] tracking-[0.08em] text-paper uppercase"
+                    className="link-line mt-4 inline-flex min-h-11 items-center gap-1.5 font-mono text-[0.68rem] tracking-[0.08em] text-paper uppercase"
                   >
                     ver contribuições <span aria-hidden="true">→</span>
                   </a>
@@ -426,7 +426,7 @@ function Hero() {
         >
           <a
             href="#projetos"
-            className="eyebrow inline-flex min-h-9 items-center gap-2.5 text-muted transition-colors hover:text-ink"
+            className="eyebrow inline-flex min-h-11 items-center gap-2.5 text-muted transition-colors hover:text-ink"
           >
             <span aria-hidden="true" className="text-blue">
               ↓

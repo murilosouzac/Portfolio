@@ -108,7 +108,7 @@ function Contact() {
 
             <a
               href={`mailto:${profile.email}`}
-              className="group mt-4 inline-flex max-w-full flex-wrap items-baseline gap-x-3 gap-y-1 text-[clamp(1.35rem,3.1vw,2.55rem)] leading-tight font-semibold tracking-[-0.03em] break-all text-paper transition-colors hover:text-lime"
+              className="group mt-4 inline-flex min-h-11 max-w-full flex-wrap items-center gap-x-3 gap-y-1 text-[clamp(1.35rem,3.1vw,2.55rem)] leading-tight font-semibold tracking-[-0.03em] break-all text-paper transition-colors hover:text-lime"
             >
               {profile.email}
               <ArrowUpRight
@@ -254,7 +254,7 @@ function Contact() {
           </span>
           <a
             href="#inicio"
-            className="inline-flex min-h-9 w-fit items-center gap-2 tracking-[0.1em] text-paper uppercase transition-colors hover:text-lime"
+            className="inline-flex min-h-11 w-fit items-center gap-2 tracking-[0.1em] text-paper uppercase transition-colors hover:text-lime"
           >
             Voltar ao topo
             <span aria-hidden="true">↑</span>

@@ -22,9 +22,12 @@ function TechGroup({ hidden = false }: { hidden?: boolean }) {
   );
 }
 
-function InfiniteTechCarousel() {
+function InfiniteTechCarousel({ paused }: { paused: boolean }) {
   return (
-    <div aria-hidden="true" className="tech-carousel-wrapper">
+    <div
+      aria-hidden="true"
+      className={`tech-carousel-wrapper ${paused ? "is-paused" : ""}`}
+    >
       <div className="tech-carousel-track" aria-hidden="true">
         <TechGroup />
         <TechGroup hidden />
