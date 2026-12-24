@@ -566,7 +566,7 @@ body::after {
 
 .toolchain-stack {
   padding-top: 2rem;
-  padding-bottom: clamp(8rem, 32vh, 18rem);
+  padding-bottom: clamp(6rem, 18vh, 10rem);
 }
 
 .toolchain-stack-card {
@@ -650,6 +650,6 @@ body::after {
 
 @media (min-width: 640px) {
   .toolchain-stack-card {
-    padding: 1.5rem 1.75rem;
+    padding: 1.25rem 2.25rem;
   }
 }

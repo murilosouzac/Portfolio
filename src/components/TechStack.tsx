@@ -90,7 +90,7 @@ function TechStack() {
               >
                 0{index + 1}
               </span>
-              <div className="relative z-10 grid gap-4 sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.9fr)] sm:items-center">
+              <div className="relative z-10 grid gap-4">
                 <div className="flex items-baseline gap-4">
                   <span className="font-mono text-[0.66rem] tracking-[0.1em] text-blue">
                     0{index + 1}
@@ -100,11 +100,11 @@ function TechStack() {
                   </h3>
                 </div>
 
-                <ul className="flex flex-wrap gap-2">
+                <ul className="flex flex-wrap gap-2 sm:gap-2.5">
                   {group.items.map((item) => (
                     <li
                       key={item}
-                      className="rounded-full border border-ink/15 bg-paper px-3.5 py-1.5 font-mono text-[0.7rem] leading-5 text-ink transition-colors duration-200 group-hover:border-ink/35 hover:bg-ink hover:text-paper"
+                      className="rounded-full border border-ink/15 bg-paper px-3.5 py-1.5 font-mono text-[0.7rem] leading-5 text-ink transition-colors duration-200 group-hover:border-ink/35 hover:bg-ink hover:text-paper sm:px-4 sm:py-2 sm:text-[0.78rem] sm:leading-6"
                     >
                       {item}
                     </li>
