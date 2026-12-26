@@ -1,10 +1,114 @@
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { Database, Pause, Play, Webhook } from "lucide-react";
+import {
+  siAngular,
+  siCss,
+  siDeno,
+  siExpress,
+  siGit,
+  siGithub,
+  siGithubactions,
+  siHtml5,
+  siJavascript,
+  siJest,
+  siLinux,
+  siNodedotjs,
+  siPostgresql,
+  siPytest,
+  siPython,
+  siReact,
+  siSqlite,
+  siSupabase,
+  siTailwindcss,
+  siTypescript,
+  siVercel,
+  siVite,
+  siVitest,
+  type SimpleIcon,
+} from "simple-icons";
 import { toolchain } from "../data/portfolio";
 import { gsap } from "../lib/gsap";
 import { useReducedMotion } from "../lib/useReducedMotion";
 
 const items = Array.from(new Set(toolchain.flatMap((group) => group.items)));
+
+type TechIconMeta = {
+  icon: SimpleIcon;
+  darkBg?: boolean;
+};
+
+const techIcons: Record<string, TechIconMeta> = {
+  TypeScript: { icon: siTypescript },
+  JavaScript: { icon: siJavascript, darkBg: true },
+  Python: { icon: siPython },
+  React: { icon: siReact, darkBg: true },
+  Angular: { icon: siAngular },
+  "Tailwind CSS": { icon: siTailwindcss },
+  Vite: { icon: siVite },
+  HTML5: { icon: siHtml5 },
+  CSS3: { icon: siCss },
+  "Node.js": { icon: siNodedotjs },
+  Express: { icon: siExpress },
+  Deno: { icon: siDeno },
+  PostgreSQL: { icon: siPostgresql },
+  SQLite: { icon: siSqlite },
+  Supabase: { icon: siSupabase, darkBg: true },
+  Linux: { icon: siLinux, darkBg: true },
+  Git: { icon: siGit },
+  GitHub: { icon: siGithub },
+  "GitHub Actions": { icon: siGithubactions },
+  Vercel: { icon: siVercel },
+  Jest: { icon: siJest },
+  Vitest: { icon: siVitest, darkBg: true },
+  pytest: { icon: siPytest },
+};
+
+function TechIcon({ name }: { name: string }) {
+  if (name === "SQL") {
+    return (
+      <span
+        aria-hidden="true"
+        className="grid size-6 shrink-0 place-items-center rounded-md border border-ink/10 bg-paper text-blue sm:size-7"
+      >
+        <Database className="size-3.5 sm:size-4" />
+      </span>
+    );
+  }
+
+  if (name === "REST APIs") {
+    return (
+      <span
+        aria-hidden="true"
+        className="grid size-6 shrink-0 place-items-center rounded-md border border-ink/10 bg-paper text-blue sm:size-7"
+      >
+        <Webhook className="size-3.5 sm:size-4" />
+      </span>
+    );
+  }
+
+  const meta = techIcons[name];
+  if (!meta) return null;
+
+  return (
+    <span
+      aria-hidden="true"
+      className={`grid size-6 shrink-0 place-items-center rounded-md border sm:size-7 ${
+        meta.darkBg
+          ? "border-ink bg-ink"
+          : "border-ink/10 bg-paper"
+      }`}
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        className="size-3.5 sm:size-4"
+        style={{ fill: `#${meta.icon.hex}` }}
+      >
+        <path d={meta.icon.path} />
+      </svg>
+    </span>
+  );
+}
 
 function Marquee() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -94,9 +198,12 @@ function Marquee() {
                   {items.map((item, index) => (
                     <span
                       key={`${copy}-${item}`}
-                      className="flex items-center gap-5 px-5 font-mono text-[0.68rem] tracking-[0.16em] text-ink uppercase sm:gap-6 sm:px-6 sm:text-[0.72rem]"
+                      className="flex items-center gap-4 px-5 font-mono text-[0.68rem] tracking-[0.16em] text-ink uppercase sm:gap-5 sm:px-6 sm:text-[0.72rem]"
                     >
-                      <span>{item}</span>
+                      <span className="flex items-center gap-2.5">
+                        <TechIcon name={item} />
+                        <span>{item}</span>
+                      </span>
                       <span
                         aria-hidden="true"
                         className={index % 2 === 0 ? "text-blue" : "text-muted"}
