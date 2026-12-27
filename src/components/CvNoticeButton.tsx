@@ -5,6 +5,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
 import { Clock3 } from "lucide-react";
 
 type CvNoticeButtonProps = {
@@ -73,24 +74,27 @@ function CvNoticeButton({
         {children}
       </button>
       {open && (
-        <div
-          id={noticeId}
-          role="status"
-          aria-live="polite"
-          className={`absolute right-0 z-[100] flex w-[min(17rem,calc(100vw-2rem))] items-center gap-3 rounded-2xl border border-ink/10 bg-paper p-4 text-left text-ink shadow-[0_16px_42px_rgb(17_18_20_/_0.24)] ${
-            noticePlacement === "above" ? "bottom-full mb-3" : "top-full mt-3"
-          }`}
-        >
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink/5 text-blue">
-            <Clock3 className="size-5" aria-hidden="true" />
-          </span>
-          <span>
-            <span className="eyebrow block text-[0.6rem] text-muted">
-              Currículo
+        createPortal(
+          <div
+            id={noticeId}
+            role="status"
+            aria-live="polite"
+            className={`fixed z-[100] left-1/2 flex w-[min(17rem,calc(100vw-2rem))] -translate-x-1/2 items-center gap-3 rounded-2xl border border-ink/10 bg-paper p-4 text-left text-ink shadow-[0_16px_42px_rgb(17_18_20_/_0.24)] ${
+              noticePlacement === "above" ? "bottom-4" : "top-20"
+            }`}
+          >
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink/5 text-blue">
+              <Clock3 className="size-5" aria-hidden="true" />
             </span>
-            <span className="mt-0.5 block text-sm font-semibold">Em breve</span>
-          </span>
-        </div>
+            <span>
+              <span className="eyebrow block text-[0.6rem] text-muted">
+                Currículo
+              </span>
+              <span className="mt-0.5 block text-sm font-semibold">Em breve</span>
+            </span>
+          </div>,
+          document.body,
+        )
       )}
     </span>
   );
