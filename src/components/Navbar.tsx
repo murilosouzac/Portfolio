@@ -307,6 +307,7 @@ function Navbar() {
               <CvNoticeButton
                 wrapperClassName="col-span-2 w-full"
                 className="btn btn-ink w-full"
+                noticePlacement="above"
               >
                 <Download className="size-3.5" aria-hidden="true" />
                 Baixar CV

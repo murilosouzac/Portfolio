@@ -13,6 +13,7 @@ type CvNoticeButtonProps = {
   wrapperClassName?: string;
   ariaLabel?: string;
   magnetic?: string;
+  noticePlacement?: "above" | "below";
 };
 
 function CvNoticeButton({
@@ -21,6 +22,7 @@ function CvNoticeButton({
   wrapperClassName = "",
   ariaLabel,
   magnetic,
+  noticePlacement = "below",
 }: CvNoticeButtonProps) {
   const [open, setOpen] = useState(false);
   const wrapperRef = useRef<HTMLSpanElement>(null);
@@ -75,7 +77,9 @@ function CvNoticeButton({
           id={noticeId}
           role="status"
           aria-live="polite"
-          className="absolute top-full right-0 z-[100] mt-3 flex w-[min(17rem,calc(100vw-2rem))] items-center gap-3 rounded-2xl border border-ink/10 bg-paper p-4 text-left text-ink shadow-[0_16px_42px_rgb(17_18_20_/_0.24)]"
+          className={`absolute right-0 z-[100] flex w-[min(17rem,calc(100vw-2rem))] items-center gap-3 rounded-2xl border border-ink/10 bg-paper p-4 text-left text-ink shadow-[0_16px_42px_rgb(17_18_20_/_0.24)] ${
+            noticePlacement === "above" ? "bottom-full mb-3" : "top-full mt-3"
+          }`}
         >
           <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink/5 text-blue">
             <Clock3 className="size-5" aria-hidden="true" />
