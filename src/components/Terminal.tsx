@@ -119,7 +119,7 @@ function Terminal() {
           </span>
           <br />
           <span className="text-mist">
-            matrícula confirmada · início em 2027 (previsão dez. 2029)
+            matrícula confirmada · início em 2027 (previsão jul. 2029)
           </span>
           <br />
           <span className="mt-1.5 block text-paper">
