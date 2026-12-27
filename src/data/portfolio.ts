@@ -368,7 +368,7 @@ export const education: EducationEntry[] = [
     institution: "Faculdade Donaduzzi (Biopark)",
     program: "Análise e Desenvolvimento de Sistemas (ADS)",
     detail: "Matrícula confirmada",
-    period: "início em 2027 · previsão dez. 2029",
+    period: "início em 2027 · previsão jul. 2029",
   },
 ];
 
