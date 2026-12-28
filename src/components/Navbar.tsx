@@ -182,18 +182,11 @@ function Navbar() {
             <LinkedinIcon className="size-[14px]" />
           </a>
           <CvNoticeButton
-            wrapperClassName="hidden sm:inline-flex"
+            wrapperClassName="inline-flex"
             className="ml-0.5 inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 font-mono text-[0.68rem] font-medium tracking-[0.08em] text-paper uppercase transition-colors hover:bg-paper/10"
           >
             <Download className="size-3.5" aria-hidden="true" />
             CV
-          </CvNoticeButton>
-          <CvNoticeButton
-            ariaLabel="CV em breve"
-            wrapperClassName="sm:hidden"
-            className="grid size-11 place-items-center rounded-full text-paper transition-colors hover:bg-paper/10"
-          >
-            <Download className="size-4" aria-hidden="true" />
           </CvNoticeButton>
           <button
             ref={toggleRef}
