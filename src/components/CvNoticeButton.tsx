@@ -7,10 +7,13 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { Clock3 } from "lucide-react";
+import type { CvNoticePlacement } from "../analytics/events";
+import { track } from "../analytics/ga";
 
 type CvNoticeButtonProps = {
   children: ReactNode;
   className: string;
+  analyticsPlacement: CvNoticePlacement;
   wrapperClassName?: string;
   ariaLabel?: string;
   magnetic?: string;
@@ -20,6 +23,7 @@ type CvNoticeButtonProps = {
 function CvNoticeButton({
   children,
   className,
+  analyticsPlacement,
   wrapperClassName = "",
   ariaLabel,
   magnetic,
@@ -56,6 +60,14 @@ function CvNoticeButton({
     };
   }, [open]);
 
+  const toggle = () => {
+    const next = !open;
+    setOpen(next);
+    if (next) {
+      track("cv_notice_open", { placement: analyticsPlacement });
+    }
+  };
+
   return (
     <span
       ref={wrapperRef}
@@ -69,7 +81,7 @@ function CvNoticeButton({
         aria-expanded={open}
         aria-controls={open ? noticeId : undefined}
         data-magnetic={magnetic}
-        onClick={() => setOpen((value) => !value)}
+        onClick={toggle}
       >
         {children}
       </button>

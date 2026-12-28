@@ -6,7 +6,33 @@ import {
   type ReactNode,
 } from "react";
 import { Clock3 } from "lucide-react";
+import type { TerminalCommand } from "../analytics/events";
+import { track } from "../analytics/ga";
 import { profile, projects } from "../data/portfolio";
+
+const COMMAND_ALIASES: Record<string, TerminalCommand> = {
+  help: "help",
+  ls: "help",
+  whoami: "whoami",
+  status: "status",
+  stack: "stack",
+  formacao: "formacao",
+  projetos: "projetos",
+  projects: "projetos",
+  contato: "contato",
+  contact: "contato",
+  github: "github",
+  clear: "clear",
+  sudo: "sudo",
+};
+
+function normalizeCommand(token: string): TerminalCommand {
+  const normalized = token
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+  return COMMAND_ALIASES[normalized] ?? "unknown";
+}
 
 /*
   Terminal interativo real: responde aos comandos digitados.
@@ -66,18 +92,20 @@ function Terminal() {
         <span className="text-lime">$</span> {cmd}
       </>,
     );
-    const name = cmd.split(/\s+/)[0];
+    const token = cmd.split(/\s+/)[0] ?? "";
+    const command = normalizeCommand(token);
+    track("terminal_command", { command, placement: "terminal" });
 
-    if (name === "clear") {
+    if (command === "clear") {
       setLines([]);
-    } else if (name === "help" || name === "ls") {
+    } else if (command === "help") {
       print(
         <span className="text-mist">
           comandos: whoami · status · stack · formacao · projetos · contato ·
           github · clear
         </span>,
       );
-    } else if (name === "whoami") {
+    } else if (command === "whoami") {
       print(
         <>
           Murilo de Souza Cândido —{" "}
@@ -88,7 +116,7 @@ function Terminal() {
           </span>
         </>,
       );
-    } else if (name === "status") {
+    } else if (command === "status") {
       print(
         <>
           <span className="text-lime">{profile.availability}</span>
@@ -98,14 +126,14 @@ function Terminal() {
           </span>
         </>,
       );
-    } else if (name === "stack") {
+    } else if (command === "stack") {
       print(
         <span className="text-mist">
           TypeScript · JavaScript · Python · SQL · React · Angular · Node.js ·
           Express · PostgreSQL · Supabase · Linux · Git
         </span>,
       );
-    } else if (name === "formacao" || name === "formação") {
+    } else if (command === "formacao") {
       print(
         <>
           <span className="text-paper">
@@ -131,7 +159,7 @@ function Terminal() {
           </span>
         </>,
       );
-    } else if (name === "projetos" || name === "projects") {
+    } else if (command === "projetos") {
       print(
         <>
           <span className="text-mist">Projetos publicados:</span>
@@ -145,6 +173,12 @@ function Terminal() {
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  track("project_demo_open", {
+                    project_id: project.id,
+                    placement: "terminal",
+                  })
+                }
                 className="text-lime underline underline-offset-2"
               >
                 abrir demo ↗
@@ -153,11 +187,17 @@ function Terminal() {
           ))}
         </>,
       );
-    } else if (name === "contato" || name === "contact") {
+    } else if (command === "contato") {
       print(
         <>
           <a
             href={`mailto:${profile.email}`}
+            onClick={() =>
+              track("contact_click", {
+                channel: "email",
+                placement: "terminal",
+              })
+            }
             className="text-lime underline underline-offset-2"
           >
             {profile.email}
@@ -167,6 +207,12 @@ function Terminal() {
             href={profile.linkedin}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              track("profile_click", {
+                network: "linkedin",
+                placement: "terminal",
+              })
+            }
             className="text-lime underline underline-offset-2"
           >
             linkedin.com/in/murilosouzac ↗
@@ -180,14 +226,14 @@ function Terminal() {
           </div>
         </>,
       );
-    } else if (name === "github") {
+    } else if (command === "github") {
       print(
         <span className="text-mist">
           Abrindo github.com/murilosouzac… ↗
         </span>,
       );
       window.open(profile.github, "_blank", "noopener,noreferrer");
-    } else if (name === "sudo") {
+    } else if (command === "sudo") {
       print(
         <span className="text-mist">
           Este terminal é uma demonstração interativa do portfólio — não

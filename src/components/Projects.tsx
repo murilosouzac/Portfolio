@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { track } from "../analytics/ga";
 import {
   profile,
   projects,
@@ -63,6 +64,12 @@ function ProjectArtwork({ project }: { project: Project }) {
       href={project.demo}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() =>
+        track("project_demo_open", {
+          project_id: project.id,
+          placement: "projects_artwork",
+        })
+      }
       data-cursor="view"
       data-project-art
       data-reveal="clip"
@@ -216,6 +223,12 @@ function ProjectActions({
           href={project.demo}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() =>
+            track("project_demo_open", {
+              project_id: project.id,
+              placement: "projects_actions",
+            })
+          }
           data-magnetic="0.14"
           className={`btn ${dark ? "btn-lime" : "btn-ink"}`}
         >
@@ -226,6 +239,12 @@ function ProjectActions({
           href={project.repo}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() =>
+            track("project_repo_open", {
+              project_id: project.id,
+              placement: "projects_actions",
+            })
+          }
           data-magnetic="0.14"
           className={`btn ${dark ? "btn-outline-light" : "btn-outline"}`}
         >
@@ -421,6 +440,7 @@ function Projects() {
             return (
               <article
                 key={project.id}
+                data-project-view={project.id}
                 data-parallax-scope
                 aria-labelledby={headingId}
                 className={`flex h-full min-w-0 flex-col rounded-3xl border p-4 shadow-[0_14px_44px_rgb(17_18_20_/_0.05)] sm:p-5 lg:p-6 ${cardTone(index)}`}
@@ -452,6 +472,12 @@ function Projects() {
             href={`${profile.github}?tab=repositories`}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              track("repo_click", {
+                content_type: "repositories_list",
+                placement: "projects_footer",
+              })
+            }
             data-magnetic="0.14"
             className="group inline-flex min-h-11 items-center gap-2 font-mono text-[0.72rem] tracking-[0.08em] text-ink uppercase"
           >

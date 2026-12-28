@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy, GitMerge } from "lucide-react";
+import { track } from "../analytics/ga";
 import { contributions, profile } from "../data/portfolio";
 import { useSectionMotion } from "../lib/motion";
 import { SectionHead, GithubIcon } from "./system";
@@ -26,13 +27,16 @@ function OpenSource() {
 
   const copy = async () => {
     window.clearTimeout(copyTimer.current);
+    let result: "success" | "failure" = "success";
     try {
       if (!navigator.clipboard) throw new Error("clipboard unavailable");
       await navigator.clipboard.writeText(CLONE_CMD);
       setCopyStatus("copied");
     } catch {
+      result = "failure";
       setCopyStatus("failed");
     }
+    track("copy_clone_command", { result, placement: "opensource" });
     copyTimer.current = window.setTimeout(() => setCopyStatus("idle"), 3200);
   };
 
@@ -163,6 +167,12 @@ function OpenSource() {
                   href={profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    track("profile_click", {
+                      network: "github",
+                      placement: "opensource",
+                    })
+                  }
                   data-magnetic="0.14"
                   className="btn btn-lime"
                 >
@@ -174,6 +184,13 @@ function OpenSource() {
                   href={REPO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    track("repo_click", {
+                      content_type: "repository",
+                      repo_id: "calendar",
+                      placement: "opensource",
+                    })
+                  }
                   data-magnetic="0.14"
                   className="btn btn-outline-light"
                 >
@@ -195,6 +212,13 @@ function OpenSource() {
                 href={REPO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  track("repo_click", {
+                    content_type: "repository",
+                    repo_id: "calendar",
+                    placement: "opensource",
+                  })
+                }
                 className="eyebrow inline-flex min-h-11 items-center text-[0.62rem] text-lime underline-offset-4 hover:underline"
               >
                 Tecnologia-da-Informacao-BR/Calendar ↗
@@ -208,6 +232,13 @@ function OpenSource() {
                     href={contribution.url}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      track("repo_click", {
+                        content_type: "pull_request",
+                        repo_id: "calendar",
+                        placement: "opensource",
+                      })
+                    }
                     className="group flex flex-col gap-1.5 px-3 py-4 transition-colors hover:bg-paper/[0.07] focus-visible:bg-paper/[0.07] sm:grid sm:grid-cols-[8rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-4 sm:px-4"
                   >
                     <span className="flex items-baseline gap-2.5 font-mono text-[0.72rem] font-medium tracking-[0.04em] text-lime">

@@ -6,6 +6,7 @@ import {
   type MouseEvent,
 } from "react";
 import { Download } from "lucide-react";
+import { track } from "../analytics/ga";
 import { profile } from "../data/portfolio";
 import { gsap } from "../lib/gsap";
 import { useReducedMotion } from "../lib/useReducedMotion";
@@ -168,6 +169,9 @@ function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub de Murilo (abre em nova aba)"
+            onClick={() =>
+              track("profile_click", { network: "github", placement: "navbar" })
+            }
             className="hidden size-11 place-items-center rounded-full text-paper transition-colors hover:bg-paper/10 hover:text-lime sm:grid"
           >
             <GithubIcon className="size-[15px]" />
@@ -177,11 +181,18 @@ function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn de Murilo (abre em nova aba)"
+            onClick={() =>
+              track("profile_click", {
+                network: "linkedin",
+                placement: "navbar",
+              })
+            }
             className="hidden size-11 place-items-center rounded-full text-paper transition-colors hover:bg-paper/10 hover:text-lime sm:grid"
           >
             <LinkedinIcon className="size-[14px]" />
           </a>
           <CvNoticeButton
+            analyticsPlacement="navbar"
             wrapperClassName="inline-flex"
             className="ml-0.5 inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 font-mono text-[0.68rem] font-medium tracking-[0.08em] text-paper uppercase transition-colors hover:bg-paper/10"
           >
@@ -283,6 +294,12 @@ function Navbar() {
                 href={profile.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  track("profile_click", {
+                    network: "linkedin",
+                    placement: "mobile_menu",
+                  })
+                }
                 className="btn btn-outline w-full"
               >
                 <LinkedinIcon className="size-3.5" />
@@ -292,12 +309,19 @@ function Navbar() {
                 href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  track("profile_click", {
+                    network: "github",
+                    placement: "mobile_menu",
+                  })
+                }
                 className="btn btn-outline w-full"
               >
                 <GithubIcon className="size-3.5" />
                 GitHub
               </a>
               <CvNoticeButton
+                analyticsPlacement="mobile_menu"
                 wrapperClassName="col-span-2 w-full"
                 className="btn btn-ink w-full"
                 noticePlacement="above"

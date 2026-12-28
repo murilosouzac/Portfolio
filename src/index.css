@@ -294,6 +294,11 @@
   transition: color 180ms ease, text-decoration-color 180ms ease;
 }
 
+.privacy-dialog::backdrop {
+  background: rgb(17 18 20 / 0.55);
+  backdrop-filter: blur(4px);
+}
+
 .cursor-root {
   position: fixed;
   top: 0;

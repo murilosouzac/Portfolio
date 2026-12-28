@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
+import { track } from "../analytics/ga";
 import { profile } from "../data/portfolio";
 import { gsap } from "../lib/gsap";
 import { useReducedMotion } from "../lib/useReducedMotion";
@@ -292,6 +293,7 @@ function Hero() {
                 <ArrowDown className="size-4" aria-hidden="true" />
               </a>
               <CvNoticeButton
+                analyticsPlacement="hero"
                 magnetic="0.16"
                 className="btn btn-outline min-h-12 px-5"
               >
@@ -303,6 +305,12 @@ function Hero() {
                 href={profile.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  track("profile_click", {
+                    network: "linkedin",
+                    placement: "hero",
+                  })
+                }
                 data-magnetic="0.14"
                 className="btn btn-outline min-h-12 px-5"
               >
@@ -314,6 +322,12 @@ function Hero() {
                 href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  track("profile_click", {
+                    network: "github",
+                    placement: "hero",
+                  })
+                }
                 data-magnetic="0.14"
                 className="btn btn-outline min-h-12 px-5"
               >

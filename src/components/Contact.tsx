@@ -6,6 +6,8 @@ import {
   Download,
   Mail,
 } from "lucide-react";
+import { track } from "../analytics/ga";
+import { useConsent } from "../analytics/useConsent";
 import { profile } from "../data/portfolio";
 import { useSectionMotion } from "../lib/motion";
 import CvNoticeButton from "./CvNoticeButton";
@@ -17,6 +19,7 @@ import {
 
 function Contact() {
   const rootRef = useRef<HTMLElement>(null);
+  const { enabled: analyticsEnabled, openPreferences } = useConsent();
   const copyTimer = useRef<number | undefined>(undefined);
   const [clock, setClock] = useState("--:--:--");
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">(
@@ -50,13 +53,16 @@ function Contact() {
 
   const copyEmail = async () => {
     window.clearTimeout(copyTimer.current);
+    let result: "success" | "failure" = "success";
     try {
       if (!navigator.clipboard) throw new Error("clipboard unavailable");
       await navigator.clipboard.writeText(profile.email);
       setCopyStatus("copied");
     } catch {
+      result = "failure";
       setCopyStatus("failed");
     }
+    track("copy_email", { result, placement: "contact" });
     copyTimer.current = window.setTimeout(() => setCopyStatus("idle"), 3200);
   };
 
@@ -108,6 +114,12 @@ function Contact() {
 
             <a
               href={`mailto:${profile.email}`}
+              onClick={() =>
+                track("contact_click", {
+                  channel: "email",
+                  placement: "contact",
+                })
+              }
               className="group mt-4 inline-flex min-h-11 max-w-full flex-wrap items-center gap-x-3 gap-y-1 text-[clamp(1.35rem,3.1vw,2.55rem)] leading-tight font-semibold tracking-[-0.03em] break-all text-paper transition-colors hover:text-lime"
             >
               {profile.email}
@@ -125,6 +137,12 @@ function Contact() {
             <div className="mt-8 flex flex-wrap gap-2.5">
               <a
                 href={`mailto:${profile.email}`}
+                onClick={() =>
+                  track("contact_click", {
+                    channel: "email",
+                    placement: "contact",
+                  })
+                }
                 data-magnetic="0.14"
                 className="btn btn-lime min-h-12 px-5"
               >
@@ -150,6 +168,12 @@ function Contact() {
                 href={profile.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  track("profile_click", {
+                    network: "linkedin",
+                    placement: "contact",
+                  })
+                }
                 data-magnetic="0.14"
                 className="btn btn-outline-light min-h-12 px-5"
               >
@@ -159,6 +183,7 @@ function Contact() {
               </a>
 
               <CvNoticeButton
+                analyticsPlacement="contact"
                 magnetic="0.12"
                 className="btn btn-outline-light min-h-12 px-5"
               >
@@ -171,6 +196,12 @@ function Contact() {
                 href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  track("profile_click", {
+                    network: "github",
+                    placement: "contact",
+                  })
+                }
                 data-magnetic="0.12"
                 className="btn btn-outline-light min-h-12 px-5"
               >
@@ -243,7 +274,7 @@ function Contact() {
       </div>
 
       <footer className="border-t border-paper/15">
-        <div className="gutter flex flex-col gap-3 py-7 font-mono text-[0.66rem] leading-5 tracking-[0.04em] text-mist sm:flex-row sm:items-center sm:justify-between">
+        <div className="gutter flex flex-col gap-4 py-7 font-mono text-[0.66rem] leading-5 tracking-[0.04em] text-mist lg:flex-row lg:flex-wrap lg:items-center lg:justify-between">
           <span>© {year} {profile.name}</span>
           <span className="text-paper">
             Feito com React, Tailwind CSS, GSAP e Linux
@@ -252,13 +283,30 @@ function Contact() {
             </span>
             v3.0
           </span>
-          <a
-            href="#inicio"
-            className="inline-flex min-h-11 w-fit items-center gap-2 tracking-[0.1em] text-paper uppercase transition-colors hover:text-lime"
-          >
-            Voltar ao topo
-            <span aria-hidden="true">↑</span>
-          </a>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            {analyticsEnabled && (
+              <button
+                type="button"
+                onClick={openPreferences}
+                className="inline-flex min-h-11 w-fit items-center tracking-[0.1em] text-paper uppercase transition-colors hover:text-lime"
+              >
+                Preferências de privacidade
+              </button>
+            )}
+            <a
+              href="/privacidade.html"
+              className="inline-flex min-h-11 w-fit items-center tracking-[0.1em] text-paper uppercase transition-colors hover:text-lime"
+            >
+              Privacidade
+            </a>
+            <a
+              href="#inicio"
+              className="inline-flex min-h-11 w-fit items-center gap-2 tracking-[0.1em] text-paper uppercase transition-colors hover:text-lime"
+            >
+              Voltar ao topo
+              <span aria-hidden="true">↑</span>
+            </a>
+          </div>
         </div>
       </footer>
     </section>

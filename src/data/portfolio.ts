@@ -26,8 +26,17 @@ export const profile = {
 
 export type ProjectStage = "ink" | "blue" | "graphite";
 
+export const PROJECT_IDS = [
+  "gym-membership-payments",
+  "flight-monitoring-dashboard",
+  "solar-cme-monitor",
+  "mgmotors",
+] as const;
+
+export type ProjectId = (typeof PROJECT_IDS)[number];
+
 export type Project = {
-  id: string;
+  id: ProjectId;
   number: string;
   title: string;
   category: string;
