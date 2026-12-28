@@ -82,7 +82,7 @@ O código exige `import.meta.env.PROD`, a flag explícita e um ID no formato `G-
 | `section_view` | Seção na faixa central da viewport por ≥1 s, uma vez por carregamento | Não |
 | `project_view` | Card com ≥35% visível por ≥1 s, uma vez por carregamento | Não |
 
-O `page_view` inicial é enviado uma única vez pelo `config` do GA4; âncoras internas não geram pageviews virtuais. As dimensões personalizadas de evento a criar no GA4 antes do tráfego são: `placement`, `project_id`, `section_id`, `network`, `channel`, `content_type`, `repo_id`, `command` e `result`.
+O `page_view` inicial é enviado uma única vez pelo `config` do GA4; âncoras internas não geram pageviews virtuais. O GA4 já possui estas **8 dimensões personalizadas** de evento: `placement`, `project_id`, `section_id`, `network`, `channel`, `repo_id`, `command` e `result`. `content_type` corresponde à dimensão nativa **Tipo de conteúdo** do GA4 e não deve ser criada novamente como dimensão personalizada.
 
 Ainda não existem `cv_download_click`, eventos de formulário nem WhatsApp. `cv_download_click` só deve ser implementado quando um PDF real existir em `public/` e o botão passar a baixar o arquivo; eventos de formulário e `channel="whatsapp"` ficam para quando essas funcionalidades forem adicionadas.
 
@@ -99,10 +99,11 @@ O domínio canônico atual é `portifolio-murilosc.vercel.app`. Se `murilosouzac
 ```bash
 npm run lint
 npm run build
+npm run test
 npm run check
 ```
 
-O GitHub Actions executa lint, build e uma verificação de acessibilidade com `@axe-core/cli` no preview. O `vercel.json` usa `npm run check` como comando de build. O checklist manual de analytics (DebugView, consentimento, eventos, mobile/desktop e revogação) está em `docs/analytics.md`.
+O `npm run test` usa Vitest/jsdom para verificar persistência e revogação de consentimento e o bloqueio/desativação do GA4. O `npm run check` executa lint, build e testes. O GitHub Actions executa essa validação completa e uma verificação de acessibilidade com `@axe-core/cli` no preview. O `vercel.json` usa `npm run check` como comando de build. O checklist manual de analytics (DebugView, consentimento, eventos, mobile/desktop e revogação) está em `docs/analytics.md`.
 
 ## Estrutura de conteúdo
 

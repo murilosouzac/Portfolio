@@ -101,7 +101,7 @@ npm run preview
      **desligados** (os cliques relevantes são eventos próprios);
    - scroll: opcional; não é usado nos relatórios iniciais.
 5. Em **Administrador > Definições personalizadas > Dimensões personalizadas**,
-   crie as dimensões de escopo **Evento** abaixo antes de gerar tráfego:
+   confirme as **8 dimensões personalizadas** de escopo **Evento** já criadas:
 
 | Dimensão | Parâmetro | Eventos que usam |
 | --- | --- | --- |
@@ -110,13 +110,14 @@ npm run preview
 | Seção | `section_id` | `section_view` |
 | Rede social | `network` | `profile_click` |
 | Canal | `channel` | `contact_click` |
-| Tipo de conteúdo | `content_type` | `repo_click` |
 | Repositório | `repo_id` | `repo_click` |
 | Comando | `command` | `terminal_command` |
 | Resultado | `result` | `copy_email`, `copy_clone_command` |
 
-Reserve para a Fase 3: `file_extension` (`cv_download_click`) e `form_id`
-(eventos de formulário). Não crie dimensões de usuário.
+`content_type` corresponde à dimensão nativa **Tipo de conteúdo** do GA4 e não
+deve ser criada novamente como dimensão personalizada. Reserve para a Fase 3:
+`file_extension` (`cv_download_click`) e `form_id` (eventos de formulário).
+Não crie dimensões de usuário.
 
 6. Em **Administrador > Eventos-chave**, marque como eventos-chave:
    `profile_click`, `project_demo_open`, `project_repo_open` e `contact_click`
@@ -234,7 +235,7 @@ Observações:
 
 ## 9. Checklist de QA manual
 
-- [ ] `npm run check` passa (lint, TypeScript e build).
+- [ ] `npm run check` passa (lint, TypeScript, build e Vitest).
 - [ ] Sem variáveis de analytics (dev/preview): banner não aparece e nenhuma
       requisição para `googletagmanager.com` ou `/_vercel/insights` ocorre.
 - [ ] Com build de produção e stream de teste: antes do aceite, zero scripts de
