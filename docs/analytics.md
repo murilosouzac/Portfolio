@@ -145,7 +145,7 @@ durante a navegação; ele não é uma dimensão personalizada.
 | `profile_click` | Clique em GitHub/LinkedIn na navbar, menu mobile, hero, open source, contato ou links gerados no terminal (`github` via comando não gera este evento) | `network`, `placement` | Sim |
 | `project_demo_open` | Clique na arte, no botão “Abrir demonstração” ou no link de demo gerado no terminal | `project_id`, `placement` | Sim |
 | `project_repo_open` | Clique em “Código no GitHub” de um projeto | `project_id`, `placement` | Sim |
-| `repo_click` | Clique no repositório Calendar, em qualquer um dos 9 PRs, ou em “Ver todos os repositórios” | `content_type`, `repo_id` (quando aplicável), `placement` | Opcional |
+| `repo_click` | Clique no repositório Calendar, em qualquer um dos 10 PRs, ou em “Ver todos os repositórios” | `content_type`, `repo_id` (quando aplicável), `placement` | Opcional |
 | `contact_click` | Clique em e-mail (link grande, botão ou link do terminal) | `channel` (`email`), `placement` | Sim |
 | `cv_notice_open` | Abertura do aviso “Em breve” do CV; não dispara ao fechar | `placement` | Não |
 | `copy_email` | Tentativa de copiar o e-mail, com resultado real | `result` (`success`/`failure`), `placement` | Não |

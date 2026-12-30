@@ -10,7 +10,7 @@ export const profile = {
   stackLine:
     "Desenvolvedor Back-end & Full-Stack · Node.js, TypeScript, Python, PostgreSQL e React",
   headline:
-    "Desenvolvo APIs, integrações e aplicações web completas. Experiência prática com sistemas internos para marketplaces e 9 pull requests mesclados em código aberto.",
+    "Desenvolvo APIs, integrações e aplicações web completas. Experiência prática com sistemas internos para marketplaces e 10 pull requests mesclados em código aberto.",
   objective: "Estágio em Desenvolvimento de Software",
   location: "Toledo, PR · remoto",
   english: "Inglês B2+",
@@ -223,6 +223,14 @@ export type Contribution = {
 const CALENDAR_REPO = "Tecnologia-da-Informacao-BR/Calendar";
 
 export const contributions: Contribution[] = [
+  {
+    pr: "#232",
+    title: "docs: correct Murilo's contributor name and role",
+    repo: CALENDAR_REPO,
+    date: "2026-12-23",
+    state: "merged",
+    url: "https://github.com/Tecnologia-da-Informacao-BR/Calendar/pull/232",
+  },
   {
     pr: "#231",
     title: "feat(frontend): add static event modal (#206)",

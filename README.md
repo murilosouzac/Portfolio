@@ -10,7 +10,7 @@ Site pessoal de Murilo de Souza Cândido, desenvolvedor Back-end e Full-Stack em
 
 - Hero com posicionamento profissional, disponibilidade para estágio e CTAs para projetos, CV, LinkedIn e GitHub.
 - Quatro projetos em destaque: Gym Membership Payments, Flight Monitoring Dashboard, Solar CME Monitor e MGMOTORS — cada um com decisões técnicas, stack e links.
-- Nove pull requests mesclados no projeto Calendar, da organização Tecnologia da Informação Brasil.
+- Dez pull requests mesclados no projeto Calendar, da organização Tecnologia da Informação Brasil.
 - Sobre, formação acadêmica, experiência prática e linha do tempo de evolução.
 - Stack organizada por linguagens, frontend, backend, banco de dados e ferramentas.
 - Contato com e-mail, LinkedIn, GitHub, aviso de CV e relógio de São Paulo (`America/Sao_Paulo`).

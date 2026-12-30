@@ -66,7 +66,7 @@ function OpenSource() {
           index="02"
           path="open-source"
           tone="dark"
-          meta="9 PRs mesclados"
+          meta="10 PRs mesclados"
           title={
             <>
               Código aberto,{" "}
@@ -91,7 +91,7 @@ function OpenSource() {
               </p>
               <p className="mt-4 max-w-md text-[0.95rem] leading-7 font-light text-paper">
                 Cada pull request passa por revisão da comunidade antes de ser
-                mesclado — nove deles já estão integrados à branch principal.
+                mesclado — dez deles já estão integrados à branch principal.
               </p>
 
               <div
@@ -100,7 +100,7 @@ function OpenSource() {
               >
                 <div className="bg-paper/[0.045] px-4 py-5">
                   <p className="text-4xl leading-none font-black tracking-[-0.04em] text-paper">
-                    <span data-count="9">09</span>
+                    <span data-count="10">10</span>
                   </p>
                   <p className="eyebrow mt-2.5 text-[0.62rem] text-lime">
                     PRs mesclados

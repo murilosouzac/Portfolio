@@ -11,7 +11,7 @@ const GLYPHS = "#$%&@/\\<>[]=+*";
 
 /** Destaca o número de PRs dentro da copy principal sem alterar o texto. */
 function Headline({ text }: { text: string }) {
-  const marker = "9 pull requests";
+  const marker = "10 pull requests";
   const index = text.indexOf(marker);
   if (index === -1) return <>{text}</>;
   return (
@@ -370,10 +370,10 @@ function Hero() {
                 <div className="min-w-0">
                   <p className="flex items-baseline gap-1.5">
                     <span
-                      data-count="9"
+                      data-count="10"
                       className="text-[clamp(3.4rem,5.2vw,4.8rem)] leading-[0.8] font-black tracking-[-0.06em] text-paper"
                     >
-                      09
+                      10
                     </span>
                     <span className="font-serif text-3xl leading-none text-paper italic">
                       PRs
