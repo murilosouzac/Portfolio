@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy, GitMerge } from "lucide-react";
 import { track } from "../analytics/ga";
-import { contributions, profile } from "../data/portfolio";
+import {
+  contributions,
+  profile,
+  vcfgContributions,
+} from "../data/portfolio";
 import { useSectionMotion } from "../lib/motion";
 import { SectionHead, GithubIcon } from "./system";
 
@@ -9,6 +13,22 @@ const CLONE_CMD =
   "git clone https://github.com/Tecnologia-da-Informacao-BR/Calendar.git";
 
 const REPO_URL = "https://github.com/Tecnologia-da-Informacao-BR/Calendar";
+const VCFG_URL = "https://github.com/vcfg-labs/vcfg";
+
+const contributionGroups = [
+  {
+    repoId: "calendar" as const,
+    repo: "Tecnologia-da-Informacao-BR/Calendar",
+    url: REPO_URL,
+    items: contributions,
+  },
+  {
+    repoId: "vcfg" as const,
+    repo: "vcfg-labs/vcfg",
+    url: VCFG_URL,
+    items: vcfgContributions,
+  },
+];
 
 function OpenSource() {
   const rootRef = useRef<HTMLElement>(null);
@@ -66,7 +86,7 @@ function OpenSource() {
           index="02"
           path="open-source"
           tone="dark"
-          meta="10 PRs mesclados"
+          meta="11 PRs mesclados"
           title={
             <>
               Código aberto,{" "}
@@ -75,7 +95,7 @@ function OpenSource() {
               </em>
             </>
           }
-          blurb="Contribuições contínuas no Calendar, da organização Tecnologia da Informação Brasil, com código revisado e integrado à base principal."
+          blurb="Contribuições contínuas no Calendar, da organização Tecnologia da Informação Brasil, e também em outros projetos open source, com código revisado e integrado à base principal."
         />
 
         <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-14">
@@ -91,7 +111,13 @@ function OpenSource() {
               </p>
               <p className="mt-4 max-w-md text-[0.95rem] leading-7 font-light text-paper">
                 Cada pull request passa por revisão da comunidade antes de ser
-                mesclado — dez deles já estão integrados à branch principal.
+                mesclado — dez já estão integrados à branch principal do
+                Calendar.
+              </p>
+              <p className="mt-4 max-w-md text-[0.95rem] leading-7 font-light text-paper">
+                No vcfg, projeto open source em Python, contribuí com a ordenação
+                de versões rc e patch na tabela de compatibilidade, com testes
+                cobrindo a ordenação e o merge de releases.
               </p>
 
               <div
@@ -100,7 +126,7 @@ function OpenSource() {
               >
                 <div className="bg-paper/[0.045] px-4 py-5">
                   <p className="text-4xl leading-none font-black tracking-[-0.04em] text-paper">
-                    <span data-count="10">10</span>
+                    <span data-count="11">11</span>
                   </p>
                   <p className="eyebrow mt-2.5 text-[0.62rem] text-lime">
                     PRs mesclados
@@ -108,7 +134,7 @@ function OpenSource() {
                 </div>
                 <div className="bg-paper/[0.045] px-4 py-5">
                   <p className="text-4xl leading-none font-black tracking-[-0.04em] text-paper">
-                    <span data-count="1">01</span>
+                    <span data-count="2">02</span>
                   </p>
                   <p className="eyebrow mt-2.5 text-[0.62rem] text-lime">
                     projeto
@@ -202,67 +228,77 @@ function OpenSource() {
           </div>
 
           {/* git log das contribuições reais */}
-          <div className="lg:col-span-7">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-paper/25 pb-3">
-              <p className="eyebrow flex items-center gap-2 text-[0.64rem] text-mist">
-                <GitMerge className="size-3.5 text-lime" aria-hidden="true" />
-                pull requests mesclados
-              </p>
-              <a
-                href={REPO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  track("repo_click", {
-                    content_type: "repository",
-                    repo_id: "calendar",
-                    placement: "opensource",
-                  })
-                }
-                className="eyebrow inline-flex min-h-11 items-center text-[0.62rem] text-lime underline-offset-4 hover:underline"
-              >
-                Tecnologia-da-Informacao-BR/Calendar ↗
-              </a>
-            </div>
-
-            <ol data-stagger className="border-b border-paper/25">
-              {contributions.map((contribution) => (
-                <li key={contribution.url} className="border-b border-paper/20 last:border-b-0">
+          <div className="flex flex-col gap-10 lg:col-span-7">
+            {contributionGroups.map((group) => (
+              <div key={group.repoId}>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-paper/25 pb-3">
+                  <p className="eyebrow flex items-center gap-2 text-[0.64rem] text-mist">
+                    <GitMerge
+                      className="size-3.5 text-lime"
+                      aria-hidden="true"
+                    />
+                    pull requests mesclados
+                  </p>
                   <a
-                    href={contribution.url}
+                    href={group.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() =>
                       track("repo_click", {
-                        content_type: "pull_request",
-                        repo_id: "calendar",
+                        content_type: "repository",
+                        repo_id: group.repoId,
                         placement: "opensource",
                       })
                     }
-                    className="group flex flex-col gap-1.5 px-3 py-4 transition-colors hover:bg-paper/[0.07] focus-visible:bg-paper/[0.07] sm:grid sm:grid-cols-[8rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-4 sm:px-4"
+                    className="eyebrow inline-flex min-h-11 items-center text-[0.62rem] text-lime underline-offset-4 hover:underline"
                   >
-                    <span className="flex items-baseline gap-2.5 font-mono text-[0.72rem] font-medium tracking-[0.04em] text-lime">
-                      <span className="whitespace-nowrap">
-                        PR {contribution.pr}
-                      </span>
-                      <span className="hidden text-[0.62rem] font-normal tracking-[0.08em] text-paper uppercase sm:inline">
-                        integrado
-                      </span>
-                    </span>
-                    <span className="text-[0.95rem] leading-6 font-medium text-paper">
-                      {contribution.title}
-                    </span>
-                    <span className="flex items-center justify-between gap-3 font-mono text-[0.66rem] text-paper sm:justify-end">
-                      <span>{contribution.date}</span>
-                      <ArrowUpRight
-                        className="size-3.5 shrink-0 text-paper transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime"
-                        aria-hidden="true"
-                      />
-                    </span>
+                    {group.repo} ↗
                   </a>
-                </li>
-              ))}
-            </ol>
+                </div>
+
+                <ol data-stagger className="border-b border-paper/25">
+                  {group.items.map((contribution) => (
+                    <li
+                      key={contribution.url}
+                      className="border-b border-paper/20 last:border-b-0"
+                    >
+                      <a
+                        href={contribution.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() =>
+                          track("repo_click", {
+                            content_type: "pull_request",
+                            repo_id: group.repoId,
+                            placement: "opensource",
+                          })
+                        }
+                        className="group flex flex-col gap-1.5 px-3 py-4 transition-colors hover:bg-paper/[0.07] focus-visible:bg-paper/[0.07] sm:grid sm:grid-cols-[8rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-4 sm:px-4"
+                      >
+                        <span className="flex items-baseline gap-2.5 font-mono text-[0.72rem] font-medium tracking-[0.04em] text-lime">
+                          <span className="whitespace-nowrap">
+                            PR {contribution.pr}
+                          </span>
+                          <span className="hidden text-[0.62rem] font-normal tracking-[0.08em] text-paper uppercase sm:inline">
+                            integrado
+                          </span>
+                        </span>
+                        <span className="text-[0.95rem] leading-6 font-medium text-paper">
+                          {contribution.title}
+                        </span>
+                        <span className="flex items-center justify-between gap-3 font-mono text-[0.66rem] text-paper sm:justify-end">
+                          <span>{contribution.date}</span>
+                          <ArrowUpRight
+                            className="size-3.5 shrink-0 text-paper transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime"
+                            aria-hidden="true"
+                          />
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
           </div>
         </div>
       </div>

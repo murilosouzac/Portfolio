@@ -28,7 +28,7 @@ export type ProfileNetwork = "github" | "linkedin";
 export type ContactChannel = "email";
 export type CopyResult = "success" | "failure";
 export type RepoContentType = "repository" | "pull_request" | "repositories_list";
-export type RepoId = "calendar";
+export type RepoId = "calendar" | "vcfg";
 
 export type ProfilePlacement = Extract<
   Placement,

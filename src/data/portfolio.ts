@@ -221,6 +221,7 @@ export type Contribution = {
 };
 
 const CALENDAR_REPO = "Tecnologia-da-Informacao-BR/Calendar";
+const VCFG_REPO = "vcfg-labs/vcfg";
 
 export const contributions: Contribution[] = [
   {
@@ -302,6 +303,17 @@ export const contributions: Contribution[] = [
     date: "2026-08-15",
     state: "merged",
     url: "https://github.com/Tecnologia-da-Informacao-BR/Calendar/pull/98",
+  },
+];
+
+export const vcfgContributions: Contribution[] = [
+  {
+    pr: "#82",
+    title: "fix(compat-table): sort rc and patch release versions",
+    repo: VCFG_REPO,
+    date: "2026-12-31",
+    state: "merged",
+    url: "https://github.com/vcfg-labs/vcfg/pull/82",
   },
 ];
 
