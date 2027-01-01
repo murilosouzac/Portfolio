@@ -29,9 +29,6 @@ function TechStack() {
               <span className="text-muted">stack</span>
             </p>
             <div className="flex flex-wrap items-center gap-3">
-              <p className="eyebrow text-[0.625rem] text-muted">
-                sem barras de porcentagem · foco em aplicação real
-              </p>
               <button
                 type="button"
                 aria-pressed={isPaused}
@@ -65,14 +62,14 @@ function TechStack() {
               id="stack-heading"
               className="text-[clamp(2.2rem,4.8vw,4.2rem)] leading-[0.95] font-black tracking-[-0.035em] text-ink text-balance"
             >
-              Ecossistema &{" "}
+              Tecnologias que{" "}
               <em className="font-serif font-normal tracking-normal text-blue italic">
-                ferramentas
+                uso
               </em>
             </h2>
             <p className="max-w-md text-[0.96rem] leading-7 font-light text-muted lg:pb-1">
-              Tecnologias que uso para construir aplicações de ponta a ponta —
-              de APIs e bancos de dados a interfaces, testes e automação.
+              Aqui estão algumas tecnologias que usei em projetos e no
+              trabalho: APIs, bancos de dados, interfaces, testes e automação.
             </p>
           </div>
         </div>

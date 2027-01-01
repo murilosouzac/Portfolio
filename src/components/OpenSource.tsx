@@ -89,13 +89,13 @@ function OpenSource() {
           meta="11 PRs mesclados"
           title={
             <>
-              Código aberto,{" "}
+              Contribuições{" "}
               <em className="font-serif font-normal tracking-normal text-lime italic">
-                revisão real
+                open source
               </em>
             </>
           }
-          blurb="Contribuições contínuas no Calendar, da organização Tecnologia da Informação Brasil, e também em outros projetos open source, com código revisado e integrado à base principal."
+          blurb="Contribuo com o Calendar e o vcfg. Minhas mudanças passaram pela revisão da comunidade e foram incorporadas aos projetos."
         />
 
         <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-14">
@@ -103,21 +103,17 @@ function OpenSource() {
           <div data-reveal="left" className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
               <p className="max-w-md text-base leading-7 font-light text-paper sm:text-[1.05rem] sm:leading-8">
-                No Calendar, projeto open source em Angular e TypeScript,
-                contribuí com telas de cadastro, login e verificação de código
-                (OTP), sidebar de navegação, toolbar do calendário, modal
-                estático para criação de eventos e centralização de ícones,
-                validação de senha e componentes compartilhados.
+                No Calendar, projeto em Angular e TypeScript, contribuí com
+                telas de cadastro e login, verificação por código (OTP),
+                navegação do calendário, modal de eventos, validação de senha e
+                componentes compartilhados.
               </p>
               <p className="mt-4 max-w-md text-[0.95rem] leading-7 font-light text-paper">
-                Cada pull request passa por revisão da comunidade antes de ser
-                mesclado — dez já estão integrados à branch principal do
-                Calendar.
+                Dez das minhas contribuições já foram mescladas ao Calendar.
               </p>
               <p className="mt-4 max-w-md text-[0.95rem] leading-7 font-light text-paper">
-                No vcfg, projeto open source em Python, contribuí com a ordenação
-                de versões rc e patch na tabela de compatibilidade, com testes
-                cobrindo a ordenação e o merge de releases.
+                No vcfg, projeto em Python, ajustei a ordenação de versões rc e
+                patch na tabela de compatibilidade e acrescentei testes.
               </p>
 
               <div

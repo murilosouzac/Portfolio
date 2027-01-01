@@ -61,7 +61,7 @@ function About() {
               </em>
             </>
           }
-          blurb="Formação, experiência prática e o changelog de como venho construindo software — cada versão com um aprendizado aplicado."
+          blurb="Um pouco da minha formação, do trabalho com software e do que venho estudando."
         />
 
         <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-12">
@@ -215,7 +215,7 @@ function About() {
 
             <div className="mt-10 sm:mt-12">
               <div className="flex flex-wrap items-end justify-between gap-3 border-b border-ink/15 pb-3">
-                <p className="eyebrow text-blue">changelog · trajetória</p>
+                <p className="eyebrow text-blue">minha trajetória</p>
                 <span className="eyebrow text-[0.625rem] text-muted">
                   v0.1 → v1.4
                 </span>

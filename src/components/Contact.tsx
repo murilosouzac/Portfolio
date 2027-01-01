@@ -96,13 +96,13 @@ function Contact() {
           meta="estágio · remoto · Toledo-PR"
           title={
             <>
-              Vamos construir{" "}
+              Vamos{" "}
                 <em className="font-serif font-normal tracking-normal text-paper italic">
-                algo juntos?
+                conversar?
               </em>
             </>
           }
-          blurb="Estou em busca de uma oportunidade de estágio em desenvolvimento de software. Se você tem uma vaga, um desafio ou quer trocar ideia, me chame."
+          blurb="Estou procurando estágio em desenvolvimento de software. Se você tiver uma oportunidade ou quiser falar sobre um projeto, me escreva."
         />
 
         <div className="grid gap-10 py-12 lg:grid-cols-12 lg:gap-12 lg:py-16">
@@ -130,8 +130,8 @@ function Contact() {
             </a>
 
             <p className="mt-5 max-w-xl text-[0.96rem] leading-7 font-light text-mist">
-              Disponível para estágio remoto ou em Toledo-PR, com foco em
-              back-end, APIs REST, integrações e aplicações web full-stack.
+              Busco estágio remoto ou em Toledo-PR. Tenho interesse em back-end,
+              APIs REST, integrações e aplicações web.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-2.5">

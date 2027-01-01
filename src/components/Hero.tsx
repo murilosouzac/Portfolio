@@ -380,8 +380,7 @@ function Hero() {
                     </span>
                   </p>
                   <p className="mt-3 max-w-[14rem] text-sm leading-6 font-light text-mist">
-                    pull requests mesclados em código aberto no projeto
-                    Calendar.
+                    pull requests meus mesclados no Calendar.
                   </p>
                   <a
                     href="#open-source"

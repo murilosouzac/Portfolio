@@ -10,7 +10,7 @@ export const profile = {
   stackLine:
     "Desenvolvedor Back-end & Full-Stack · Node.js, TypeScript, Python, PostgreSQL e React",
   headline:
-    "Desenvolvo APIs, integrações e aplicações web completas. Experiência prática com sistemas internos para marketplaces e 10 pull requests mesclados em código aberto.",
+    "Já trabalhei em sistemas internos para marketplaces e fiz integrações com APIs REST. No código aberto, 10 pull requests meus já foram mesclados.",
   objective: "Estágio em Desenvolvimento de Software",
   location: "Toledo, PR · remoto",
   english: "Inglês B2+",
@@ -18,8 +18,8 @@ export const profile = {
   github: "https://github.com/murilosouzac",
   linkedin: "https://www.linkedin.com/in/murilosouzac/",
   bio: [
-    "Sou desenvolvedor back-end e full-stack em formação, com experiência prática em sistemas internos para marketplaces, integrações com APIs REST e contribuições em código aberto.",
-    "Gosto de entender o problema de ponta a ponta: modelo de dados, regras no servidor, integrações e a interface que torna tudo utilizável. Busco um estágio em desenvolvimento de software para evoluir em time e contribuir com entregas reais.",
+    "Sou desenvolvedor back-end e full-stack em formação. Já trabalhei em sistemas internos para marketplaces, fiz integrações com APIs REST e contribuo com projetos de código aberto.",
+    "Tenho trabalhado com bancos de dados, regras de negócio, integrações e interfaces. Procuro um estágio para seguir nessa área e colaborar com uma equipe de desenvolvimento.",
   ],
   interests: ["Linux", "software livre", "APIs REST", "automação"],
 };
@@ -64,7 +64,7 @@ export const projects: Project[] = [
     category: "Fintech & Billing",
     note: "Stripe · Webhooks",
     description:
-      "Aplicação full-stack de assinaturas para academia com checkout Stripe, portal de cobrança e sincronização de pagamentos no PostgreSQL. O servidor valida o plano, cria a sessão de checkout e só atualiza a assinatura após verificar o webhook.",
+      "Sistema de assinaturas para academia com checkout da Stripe, portal de cobrança e pagamentos registrados no PostgreSQL. O servidor valida o plano e confirma o pagamento pelo webhook antes de atualizar a assinatura.",
     outcome:
       "Permite contratar, gerenciar e cancelar uma assinatura, com o status de pagamento refletido no banco.",
     tech: [
@@ -140,7 +140,7 @@ export const projects: Project[] = [
     category: "Space Telemetry",
     note: "NASA DONKI",
     description:
-      "Dashboard em React para consultar e visualizar ejeções de massa coronal (CMEs) com dados da NASA DONKI. Uma Edge Function em Deno/TypeScript isola a chave da API e o PostgreSQL guarda o histórico de eventos e buscas.",
+      "Dashboard em React que consulta dados de ejeções de massa coronal (CMEs) na NASA DONKI. Uma Edge Function em Deno/TypeScript mantém a chave da API no servidor, e o PostgreSQL guarda o histórico de eventos e buscas.",
     outcome:
       "Exibe eventos solares, histórico de consultas e gráficos interativos por evento.",
     tech: [
@@ -328,47 +328,47 @@ export const timeline: TimelineEntry[] = [
   {
     version: "v0.1",
     title: "Primeiros estudos",
-    text: "Comecei a estudar programação para entender melhor como computadores e programas funcionam. Aprendi os primeiros conceitos escrevendo scripts simples.",
+    text: "Comecei a estudar programação para entender como computadores e programas funcionam. Escrevi scripts simples enquanto aprendia os primeiros conceitos.",
   },
   {
     version: "v0.3",
     title: "IFPR — Técnico em Informática para Internet",
-    text: "No curso integrado ao Ensino Médio, estudei lógica, redes e bancos de dados e comecei a usar Linux. Foi também quando passei a me interessar por software livre.",
+    text: "No curso integrado ao Ensino Médio, estudei lógica, redes e bancos de dados. Também comecei a usar Linux e me interessei por software livre.",
   },
   {
     version: "v0.4",
     title: "Caixa Econômica Federal — estágio",
-    text: "Atuei com suporte de informática e apoio administrativo, seguindo processos internos e lidando com documentos e sistemas. Essa experiência me mostrou como a tecnologia apoia o trabalho de diferentes equipes.",
+    text: "Trabalhei com suporte de informática e tarefas administrativas, seguindo processos internos e lidando com documentos e sistemas.",
   },
   {
     version: "v0.5",
     title: "Desenvolvimento web",
-    text: "Comecei a desenvolver aplicações web e pratiquei React e TypeScript em projetos próprios. Aprendi bastante conectando a interface, os dados e as funcionalidades.",
+    text: "Comecei a criar projetos web com React e TypeScript, conectando interfaces a dados e funcionalidades.",
   },
   {
     version: "v1.0",
     title: "Projetos com banco de dados",
-    text: "Desenvolvi projetos que conectam interface, servidor e banco de dados, incluindo um sistema de assinaturas para academia e um monitor de eventos solares.",
+    text: "Fiz projetos com interface, servidor e banco de dados, entre eles um sistema de assinaturas para academia e um monitor de eventos solares.",
   },
   {
     version: "v1.x",
     title: "Código aberto",
-    text: "Passei a contribuir com um projeto brasileiro de código aberto, trabalhando com código já existente e aprendendo com as sugestões e revisões da comunidade.",
+    text: "Comecei a contribuir com o Calendar, um projeto brasileiro de código aberto. Minhas mudanças passaram pela revisão da comunidade.",
   },
   {
     version: "v1.2",
     title: "UTFPR — aluno especial em Sistemas para Internet",
-    text: "Na UTFPR, cursei Interface e Linha de Comandos, Organização de Computadores e Computação e Sociedade. Tive contato com Linux, Bash, C, hardware, segurança e os impactos da tecnologia.",
+    text: "Na UTFPR, cursei Interface e Linha de Comandos, Organização de Computadores e Computação e Sociedade. Estudei Linux, Bash, C, hardware e segurança.",
   },
   {
     version: "v1.3",
     title: "Maximus Tecidos — desenvolvimento e automação",
-    text: "Estagiário de Desenvolvimento de Software e Automação (set. – dez. 2026 · término contratual por conclusão do ensino técnico). Desenvolvi, em Node.js, Python e SQLite, um painel interno para centralizar a gestão de anúncios, estoque e atendimento em marketplaces, além de integrações com APIs REST e servidor MCP.",
+    text: "Como estagiário de Desenvolvimento de Software e Automação, criei em Node.js, Python e SQLite um painel interno para anúncios, estoque e atendimento em marketplaces. Também fiz integrações com APIs REST e um servidor MCP.",
   },
   {
     version: "v1.4",
     title: "Estudos atuais — Angular, TypeScript e Python",
-    text: "Atualmente estudo Angular, TypeScript e Python e pratico os conceitos em projetos próprios. Em 2027 inicio Análise e Desenvolvimento de Sistemas na Faculdade Donaduzzi (Biopark).",
+    text: "Hoje estudo Angular, TypeScript e Python e pratico em projetos próprios. Em 2027 começo Análise e Desenvolvimento de Sistemas na Faculdade Donaduzzi (Biopark).",
     current: true,
   },
 ];

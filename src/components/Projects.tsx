@@ -419,16 +419,16 @@ function Projects() {
           index="01"
           path="projetos"
           tone="light"
-          meta="4 projetos · decisões reais"
+          meta="4 projetos próprios"
           title={
             <>
-              Projetos em{" "}
+              Projetos que{" "}
               <em className="font-serif font-normal tracking-normal text-blue italic">
-                destaque
+                desenvolvi
               </em>
             </>
           }
-          blurb="APIs, integrações, dados e interfaces — cada projeto reúne as decisões técnicas que sustentam a aplicação em produção."
+          blurb="Em cada projeto, explico o que ele faz e as escolhas técnicas que fiz."
         />
 
         <div className="mt-10 grid gap-5 sm:gap-6 lg:mt-14 lg:grid-cols-2 lg:gap-7">
@@ -466,7 +466,7 @@ function Projects() {
 
         <div className="mt-9 flex flex-wrap items-center justify-between gap-4">
           <p className="eyebrow text-muted">
-            mais repositórios, experimentos e estudos no GitHub
+            Veja outros repositórios e projetos no GitHub
           </p>
           <a
             href={`${profile.github}?tab=repositories`}
