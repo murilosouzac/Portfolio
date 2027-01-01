@@ -121,12 +121,7 @@ function Hero() {
           { y: 22, duration: 0.85, stagger: 0.07 },
           0.42,
         )
-        .from(
-          "[data-hero-art]",
-          { y: 30, scale: 0.97, duration: 0.95 },
-          0.5,
-        )
-        .from("[data-hero-bottom]", { y: 12, duration: 0.6 }, 0.82);
+        .from("[data-hero-bottom]", { y: 12, duration: 0.6 }, 0.72);
 
       gsap.to("[data-spin]", {
         rotate: 110,
@@ -269,9 +264,9 @@ function Hero() {
           </span>
         </h1>
 
-        <div className="mt-9 grid flex-1 gap-10 lg:mt-11 lg:grid-cols-12 lg:items-start lg:gap-12 xl:mt-12">
+        <div className="mt-9 flex-1 lg:mt-11 xl:mt-12">
           {/* posicionamento, proposta de valor e CTAs */}
-          <div data-hero-copy className="lg:col-span-7 xl:pr-6">
+          <div data-hero-copy>
             <p className="font-mono text-[0.7rem] leading-5 tracking-[0.05em] text-muted sm:text-[0.76rem]">
               <span aria-hidden="true" className="mr-2 text-blue">
                 //
@@ -336,100 +331,6 @@ function Hero() {
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </a>
             </div>
-          </div>
-
-          {/* cartão editorial com composição geométrica e prova social */}
-          <div data-hero-art className="relative lg:col-span-5">
-            <div className="relative overflow-hidden rounded-2xl border border-paper/15 bg-ink p-6 text-paper shadow-[0_24px_70px_rgb(17_18_20_/_0.16)] sm:p-7">
-              <div className="flex items-center justify-between gap-4 border-b border-paper/15 pb-4">
-                <span className="eyebrow inline-flex items-center gap-2 text-paper">
-                  <Dot />
-                  em atividade
-                </span>
-                <span className="eyebrow text-[0.625rem] text-mist">
-                  edição 2026
-                </span>
-              </div>
-
-              <div className="mt-6 flex items-center justify-between gap-5">
-                <div className="relative shrink-0" data-depth="0.45">
-                  <div
-                    aria-hidden="true"
-                    className="relative grid size-36 place-items-center rounded-full border border-paper/60 bg-transparent sm:size-44"
-                  >
-                    <span className="absolute inset-2.5 rounded-full border border-paper/35" />
-                    <span className="absolute inset-6 rounded-full border border-dashed border-paper/35" />
-                    <span className="font-serif text-6xl leading-none text-paper italic sm:text-7xl">
-                      M
-                    </span>
-                    <span className="absolute -top-1 right-3 size-5 rounded-full bg-paper ring-4 ring-ink" />
-                    <span className="absolute -bottom-1 -left-1 size-3 rotate-45 bg-paper" />
-                  </div>
-                </div>
-
-                <div className="min-w-0">
-                  <p className="flex items-baseline gap-1.5">
-                    <span
-                      data-count="10"
-                      className="text-[clamp(3.4rem,5.2vw,4.8rem)] leading-[0.8] font-black tracking-[-0.06em] text-paper"
-                    >
-                      10
-                    </span>
-                    <span className="font-serif text-3xl leading-none text-paper italic">
-                      PRs
-                    </span>
-                  </p>
-                  <p className="mt-3 max-w-[14rem] text-sm leading-6 font-light text-mist">
-                    pull requests meus mesclados no Calendar.
-                  </p>
-                  <a
-                    href="#open-source"
-                    className="link-line mt-4 inline-flex min-h-11 items-center gap-1.5 font-mono text-[0.68rem] tracking-[0.08em] text-paper uppercase"
-                  >
-                    ver contribuições <span aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-
-              <dl className="mt-7 grid border-t border-paper/15 font-mono text-[0.68rem]">
-                {[
-                  ["foco", "APIs REST · integrações · PostgreSQL"],
-                  ["formação", "IFPR concluído · ADS em 2027"],
-                  ["idioma", profile.english],
-                ].map(([label, value]) => (
-                  <div
-                    key={label}
-                    className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-paper/15 py-2.5 last:border-b-0 last:pb-0"
-                  >
-                    <dt className="tracking-[0.12em] text-mist uppercase">
-                      {label}
-                    </dt>
-                    <dd className="text-paper">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-
-            {/* formas flutuantes com profundidade no ponteiro */}
-            <span
-              aria-hidden="true"
-              data-depth="0.85"
-              className="absolute -top-5 -right-2 hidden sm:block"
-            >
-              <span className="block size-14 rotate-12 rounded-xl border border-ink/20 bg-transparent" />
-            </span>
-            <span
-              aria-hidden="true"
-              data-depth="0.65"
-              className="absolute top-1/2 -left-5 hidden h-20 w-px bg-blue sm:block"
-            />
-            <span
-              aria-hidden="true"
-              data-depth="0.5"
-              className="absolute -right-6 bottom-8 hidden font-mono text-[0.6rem] tracking-[0.22em] text-muted [writing-mode:vertical-rl] xl:block"
-            >
-              SISTEMAS · DADOS · INTERFACE
-            </span>
           </div>
         </div>
 
