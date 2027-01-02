@@ -16,7 +16,6 @@ type CvNoticeButtonProps = {
   analyticsPlacement: CvNoticePlacement;
   wrapperClassName?: string;
   ariaLabel?: string;
-  magnetic?: string;
   noticePlacement?: "above" | "below";
 };
 
@@ -26,7 +25,6 @@ function CvNoticeButton({
   analyticsPlacement,
   wrapperClassName = "",
   ariaLabel,
-  magnetic,
   noticePlacement = "below",
 }: CvNoticeButtonProps) {
   const [open, setOpen] = useState(false);
@@ -80,7 +78,6 @@ function CvNoticeButton({
         aria-label={ariaLabel}
         aria-expanded={open}
         aria-controls={open ? noticeId : undefined}
-        data-magnetic={magnetic}
         onClick={toggle}
       >
         {children}

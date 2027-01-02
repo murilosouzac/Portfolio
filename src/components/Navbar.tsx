@@ -5,15 +5,14 @@ import {
   type KeyboardEvent,
   type MouseEvent,
 } from "react";
-import { Download } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { track } from "../analytics/ga";
 import { profile } from "../data/portfolio";
-import { gsap } from "../lib/gsap";
-import { useReducedMotion } from "../lib/useReducedMotion";
 import CvNoticeButton from "./CvNoticeButton";
 import { GithubIcon, LinkedinIcon } from "./system";
 
 const links = [
+  { href: "#inicio", id: "inicio", label: "Início" },
   { href: "#projetos", id: "projetos", label: "Projetos" },
   { href: "#open-source", id: "open-source", label: "Open Source" },
   { href: "#sobre", id: "sobre", label: "Sobre" },
@@ -23,12 +22,10 @@ const links = [
 
 function Navbar() {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState<string | null>(null);
+  const [active, setActive] = useState<string>("inicio");
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
 
-  /* seção visível → estado ativo no menu */
   useEffect(() => {
     const sections = links
       .map((link) => document.getElementById(link.id))
@@ -47,7 +44,6 @@ function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  /* Escape fecha o menu e devolve o foco ao gatilho */
   useEffect(() => {
     if (!open) return;
     const onKey = (event: globalThis.KeyboardEvent) => {
@@ -64,39 +60,6 @@ function Navbar() {
     };
   }, [open]);
 
-  /* foco entra no diálogo e animação de abertura */
-  useEffect(() => {
-    if (!open) return;
-    const menu = menuRef.current;
-    if (!menu) return;
-
-    menu
-      .querySelector<HTMLElement>("a[href], button:not([disabled])")
-      ?.focus({ preventScroll: true });
-
-    if (reduced) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from(menu, {
-        autoAlpha: 0,
-        y: -10,
-        scale: 0.96,
-        duration: 0.38,
-        ease: "editorial",
-      });
-      gsap.from("[data-mobile-item]", {
-        autoAlpha: 0,
-        y: 10,
-        duration: 0.38,
-        stagger: 0.045,
-        delay: 0.05,
-        ease: "editorial",
-      });
-    }, menu);
-
-    return () => ctx.revert();
-  }, [open, reduced]);
-
   const close = () => setOpen(false);
 
   const onBackdropClick = (event: MouseEvent<HTMLDivElement>) => {
@@ -107,13 +70,12 @@ function Navbar() {
     if (event.key !== "Tab") return;
     const focusable = Array.from(
       event.currentTarget.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled])',
+        "a[href], button:not([disabled])",
       ),
     );
     if (!focusable.length) return;
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
-
     if (event.shiftKey && document.activeElement === first) {
       event.preventDefault();
       last.focus();
@@ -124,21 +86,19 @@ function Navbar() {
   };
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3 sm:top-5">
-      <nav
-        aria-label="Navegação principal"
-        className="pointer-events-auto relative z-50 flex max-w-full items-center gap-0.5 rounded-full border border-paper/15 bg-ink p-1.5 text-paper shadow-[0_12px_44px_rgb(17_18_20_/_0.2)] backdrop-blur-xl sm:gap-1"
-      >
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-paper/10 bg-[#090c10]/85 backdrop-blur-md">
+      <div className="gutter flex h-16 items-center justify-between gap-4">
         <a
           href="#inicio"
-          className="grid min-h-11 place-items-center rounded-full px-2.5 text-[0.82rem] font-black tracking-tight text-paper transition-colors hover:bg-paper/10 sm:px-3.5"
+          className="font-mono text-sm font-semibold tracking-tight text-paper transition-colors hover:text-lime"
         >
-          Início
+          murilo<span className="text-lime">.dev</span>
         </a>
 
-        <span aria-hidden="true" className="mx-0.5 h-4 w-px bg-paper/20" />
-
-        <div className="hidden items-center gap-0.5 lg:flex">
+        <nav
+          aria-label="Navegação principal"
+          className="hidden items-center gap-6 lg:flex"
+        >
           {links.map((link) => {
             const isActive = active === link.id;
             return (
@@ -146,192 +106,146 @@ function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? "location" : undefined}
-                className={`inline-flex min-h-11 items-center rounded-full px-3.5 font-mono text-[0.68rem] leading-4 tracking-[0.08em] uppercase transition-colors ${
+                className={`relative py-2 font-mono text-[0.74rem] tracking-[0.02em] transition-colors ${
                   isActive
-                    ? "bg-paper text-ink"
-                    : "text-mist hover:bg-paper/10 hover:text-paper"
+                    ? "text-lime"
+                    : "text-mist hover:text-paper"
                 }`}
               >
                 {link.label}
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-[1.5px] bg-lime"
+                  />
+                )}
               </a>
             );
           })}
-        </div>
+        </nav>
 
-        <span
-          aria-hidden="true"
-          className="mx-0.5 hidden h-4 w-px bg-paper/20 lg:block"
-        />
-
-        <div className="flex items-center gap-0.5">
+        <div className="hidden items-center gap-2 lg:flex">
           <a
             href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="GitHub de Murilo (abre em nova aba)"
-            onClick={() =>
-              track("profile_click", { network: "github", placement: "navbar" })
-            }
-            className="hidden size-11 place-items-center rounded-full text-paper transition-colors hover:bg-paper/10 hover:text-lime sm:grid"
-          >
-            <GithubIcon className="size-[15px]" />
-          </a>
-          <a
-            href={profile.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn de Murilo (abre em nova aba)"
             onClick={() =>
               track("profile_click", {
-                network: "linkedin",
+                network: "github",
                 placement: "navbar",
               })
             }
-            className="hidden size-11 place-items-center rounded-full text-paper transition-colors hover:bg-paper/10 hover:text-lime sm:grid"
+            aria-label="GitHub"
+            className="grid size-9 place-items-center rounded-md border border-paper/15 text-mist transition-colors hover:border-lime hover:text-lime"
           >
-            <LinkedinIcon className="size-[14px]" />
+            <GithubIcon className="size-4" />
           </a>
           <CvNoticeButton
             analyticsPlacement="navbar"
-            wrapperClassName="inline-flex"
-            className="ml-0.5 inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 font-mono text-[0.68rem] font-medium tracking-[0.08em] text-paper uppercase transition-colors hover:bg-paper/10"
+            className="inline-flex min-h-9 items-center gap-2 rounded-md border border-paper/15 bg-paper/[0.03] px-3 font-mono text-[0.68rem] text-paper transition-colors hover:border-lime hover:text-lime"
           >
             <Download className="size-3.5" aria-hidden="true" />
             CV
+            <span className="sr-only"> (em breve)</span>
           </CvNoticeButton>
-          <button
-            ref={toggleRef}
-            type="button"
-            onClick={() => setOpen((value) => !value)}
-            aria-expanded={open}
-            aria-controls="menu-mobile"
-            aria-label={open ? "Fechar menu de navegação" : "Abrir menu de navegação"}
-            className="relative grid size-11 place-items-center rounded-full text-paper transition-colors hover:bg-paper/10 lg:hidden"
-          >
-            <span aria-hidden="true" className="relative block h-3 w-4">
-              <span
-                className={`absolute left-0 block h-[1.5px] w-4 bg-current transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  open ? "top-1.5 rotate-45" : "top-0"
-                }`}
-              />
-              <span
-                className={`absolute left-0 block h-[1.5px] w-4 bg-current transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  open ? "top-1.5 -rotate-45" : "top-3"
-                }`}
-              />
-            </span>
-          </button>
         </div>
-      </nav>
+
+        <button
+          ref={toggleRef}
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "Fechar menu" : "Abrir menu"}
+          className="grid size-10 place-items-center rounded-md border border-paper/15 text-paper lg:hidden"
+        >
+          {open ? (
+            <X className="size-5" aria-hidden="true" />
+          ) : (
+            <Menu className="size-5" aria-hidden="true" />
+          )}
+        </button>
+      </div>
 
       {open && (
-        <>
-          <div
-            aria-hidden="true"
-            onClick={onBackdropClick}
-            className="pointer-events-auto fixed inset-0 z-40 bg-ink/35 backdrop-blur-sm lg:hidden"
-          />
+        <div
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu de navegação"
+          onClick={onBackdropClick}
+          onKeyDown={trapTab}
+          className="fixed inset-0 top-16 z-50 bg-[#090c10]/90 backdrop-blur-sm lg:hidden"
+        >
           <div
             ref={menuRef}
-            id="menu-mobile"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Menu de navegação"
-            onKeyDown={trapTab}
-            className="pointer-events-auto fixed top-[4.6rem] left-1/2 z-[60] max-h-[calc(100dvh-5.5rem)] w-[min(27rem,calc(100vw-1.5rem))] -translate-x-1/2 overflow-y-auto overscroll-contain rounded-3xl border border-ink/10 bg-paper p-3 shadow-[0_24px_70px_rgb(17_18_20_/_0.28)] lg:hidden"
+            className="border-b border-paper/15 bg-[#0f1318] px-5 py-6"
           >
-            <div className="flex items-center justify-between gap-4 border-b border-ink/10 px-2 pt-1 pb-3">
-              <p className="eyebrow text-blue">menu // navegação</p>
-              <button
-                type="button"
-                onClick={() => {
-                  setOpen(false);
-                  toggleRef.current?.focus();
-                }}
-                className="eyebrow min-h-11 rounded-full border border-ink/15 px-4 py-1.5 text-[0.625rem] text-muted transition-colors hover:border-ink hover:text-ink"
-              >
-                fechar ×
-              </button>
-            </div>
-
-            <ul className="py-1.5">
-              {links.map((link, index) => (
-                <li key={link.href} data-mobile-item>
+            <nav aria-label="Navegação mobile" className="flex flex-col gap-1">
+              {links.map((link) => {
+                const isActive = active === link.id;
+                return (
                   <a
+                    key={link.href}
                     href={link.href}
                     onClick={close}
-                    aria-current={active === link.id ? "location" : undefined}
-                    className={`group flex items-center gap-3 rounded-2xl px-3 py-3 text-lg font-semibold tracking-tight transition-colors ${
-                      active === link.id
-                        ? "bg-ink text-paper"
-                        : "text-ink hover:bg-ink/5"
+                    aria-current={isActive ? "location" : undefined}
+                    className={`rounded-md px-3 py-2.5 font-mono text-sm transition-colors ${
+                      isActive
+                        ? "bg-lime/10 text-lime"
+                        : "text-paper hover:bg-paper/[0.05]"
                     }`}
                   >
-                    <span
-                      className={`font-mono text-[0.65rem] tracking-[0.12em] ${
-                        active === link.id ? "text-lime" : "text-muted"
-                      }`}
-                    >
-                      0{index + 1}
-                    </span>
                     {link.label}
-                    <span
-                      aria-hidden="true"
-                      className="ml-auto font-mono text-sm opacity-50 transition-transform group-hover:translate-x-0.5"
-                    >
-                      →
-                    </span>
                   </a>
-                </li>
-              ))}
-            </ul>
+                );
+              })}
+            </nav>
 
-            <div
-              data-mobile-item
-              className="grid grid-cols-2 gap-2 border-t border-ink/10 pt-3"
-            >
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  track("profile_click", {
-                    network: "linkedin",
-                    placement: "mobile_menu",
-                  })
-                }
-                className="btn btn-outline w-full"
+            <div className="mt-5 flex flex-wrap gap-2 border-t border-paper/10 pt-5">
+              <CvNoticeButton
+                analyticsPlacement="mobile_menu"
+                className="btn btn-lime min-h-10 px-4"
               >
-                <LinkedinIcon className="size-3.5" />
-                LinkedIn
-              </a>
+                <Download className="size-3.5" aria-hidden="true" />
+                Baixar CV
+                <span className="sr-only"> (em breve)</span>
+              </CvNoticeButton>
               <a
                 href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() =>
+                onClick={() => {
                   track("profile_click", {
                     network: "github",
                     placement: "mobile_menu",
-                  })
-                }
-                className="btn btn-outline w-full"
+                  });
+                  close();
+                }}
+                className="btn btn-outline-light min-h-10 px-4"
               >
                 <GithubIcon className="size-3.5" />
                 GitHub
               </a>
-              <CvNoticeButton
-                analyticsPlacement="mobile_menu"
-                wrapperClassName="col-span-2 w-full"
-                className="btn btn-ink w-full"
-                noticePlacement="above"
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => {
+                  track("profile_click", {
+                    network: "linkedin",
+                    placement: "mobile_menu",
+                  });
+                  close();
+                }}
+                className="btn btn-outline-light min-h-10 px-4"
               >
-                <Download className="size-3.5" aria-hidden="true" />
-                Baixar CV
-              </CvNoticeButton>
+                <LinkedinIcon className="size-3.5" />
+                LinkedIn
+              </a>
             </div>
           </div>
-        </>
+        </div>
       )}
     </header>
   );
