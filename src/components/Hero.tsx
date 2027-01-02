@@ -1,198 +1,48 @@
-import { useEffect, useLayoutEffect, useRef } from "react";
-import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
+import { useLayoutEffect, useRef } from "react";
+import { ArrowDown, ArrowUpRight, Download, GitMerge, TerminalSquare } from "lucide-react";
 import { track } from "../analytics/ga";
-import { profile } from "../data/portfolio";
+import {
+  contributions,
+  profile,
+  projects,
+  vcfgContributions,
+} from "../data/portfolio";
 import { gsap } from "../lib/gsap";
 import { useReducedMotion } from "../lib/useReducedMotion";
 import CvNoticeButton from "./CvNoticeButton";
-import { Dot, GithubIcon, LinkedinIcon } from "./system";
+import { GithubIcon, LinkedinIcon } from "./system";
 
-const GLYPHS = "#$%&@/\\<>[]=+*";
-
-/** Destaca o número de PRs dentro da copy principal sem alterar o texto. */
-function Headline({ text }: { text: string }) {
-  const marker = "10 pull requests";
-  const index = text.indexOf(marker);
-  if (index === -1) return <>{text}</>;
-  return (
-    <>
-      {text.slice(0, index)}
-      <mark className="box-decoration-clone bg-lime px-1.5 font-medium text-contrast">
-        {marker}
-      </mark>
-      {text.slice(index + marker.length)}
-    </>
-  );
-}
-
-/** Embaralha as letras com GSAP ao passar o mouse; sr-only preserva a leitura. */
-function ScrambleText({
-  text,
-  className = "",
-}: {
-  text: string;
-  className?: string;
-}) {
-  const visualRef = useRef<HTMLSpanElement>(null);
-  const tweenRef = useRef<gsap.core.Tween | null>(null);
-  const reduced = useReducedMotion();
-
-  useEffect(
-    () => () => {
-      tweenRef.current?.kill();
-    },
-    [],
-  );
-
-  const scramble = () => {
-    const el = visualRef.current;
-    if (reduced || !el) return;
-    const chars = Array.from(text);
-    const state = { progress: 0 };
-
-    tweenRef.current?.kill();
-    tweenRef.current = gsap.to(state, {
-      progress: 1,
-      duration: 0.72,
-      ease: "none",
-      onUpdate: () => {
-        const settledUntil = state.progress * 1.45 - 0.2;
-        el.textContent = chars
-          .map((char, index) => {
-            if (char === " ") return " ";
-            const position = (index + 1) / chars.length;
-            if (state.progress >= 1 || position < settledUntil) return char;
-            return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-          })
-          .join("");
-      },
-      onComplete: () => {
-        el.textContent = text;
-      },
-    });
-  };
-
-  return (
-    <span
-      className={className}
-      onPointerEnter={(event) => {
-        if (event.pointerType === "mouse" || event.pointerType === "pen") {
-          scramble();
-        }
-      }}
-    >
-      <span className="sr-only">{text}</span>
-      <span
-        ref={visualRef}
-        aria-hidden="true"
-        className="inline-block px-[0.04em] py-[0.08em]"
-      >
-        {text}
-      </span>
-    </span>
-  );
-}
+const totalPrs = contributions.length + vcfgContributions.length;
 
 function Hero() {
   const rootRef = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
 
-  /* entrada editorial em timeline única */
   useLayoutEffect(() => {
     const root = rootRef.current;
     if (!root || reduced) return;
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "editorial" } });
-      tl.from("[data-hero-top]", { y: -12, duration: 0.7 }, 0.05)
-        .fromTo(
-          "[data-hero-line]",
-          { clipPath: "inset(0 -0.1em 100% -0.1em)" },
-          { clipPath: "inset(-1rem)", duration: 1.05, stagger: 0.09 },
-          0.12,
-        )
+      tl.from("[data-hero-top]", { opacity: 0, y: -6, duration: 0.45 }, 0.04)
         .from(
-          "[data-hero-line] > span",
-          { yPercent: 115, rotate: 1.5, duration: 1.05, stagger: 0.09 },
-          0.12,
+          "[data-hero-line]",
+          { opacity: 0, y: 14, duration: 0.6, stagger: 0.07 },
+          0.08,
         )
         .from(
           "[data-hero-copy] > *",
-          { y: 22, duration: 0.85, stagger: 0.07 },
-          0.42,
+          { opacity: 0, y: 12, duration: 0.55, stagger: 0.05 },
+          0.22,
         )
-        .from("[data-hero-bottom]", { y: 12, duration: 0.6 }, 0.72);
-
-      gsap.to("[data-spin]", {
-        rotate: 110,
-        ease: "none",
-        scrollTrigger: {
-          trigger: root,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
+        .from(
+          "[data-hero-panel]",
+          { opacity: 0, y: 14, duration: 0.6 },
+          0.24,
+        );
     }, root);
 
     return () => ctx.revert();
-  }, [reduced]);
-
-  /* parallax de ponteiro: rAF só roda enquanto há movimento a convergir */
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root || reduced) return;
-    if (!window.matchMedia("(pointer: fine)").matches) return;
-
-    const layers = gsap.utils.toArray<HTMLElement>("[data-depth]", root);
-    if (!layers.length) return;
-
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
-    let raf = 0;
-
-    const apply = () => {
-      for (const el of layers) {
-        const depth = Number(el.dataset.depth) || 0;
-        gsap.set(el, {
-          x: -currentX * 16 * depth,
-          y: -currentY * 11 * depth,
-        });
-      }
-    };
-
-    const tick = () => {
-      currentX += (targetX - currentX) * 0.075;
-      currentY += (targetY - currentY) * 0.075;
-      apply();
-
-      if (
-        Math.abs(targetX - currentX) < 0.001 &&
-        Math.abs(targetY - currentY) < 0.001
-      ) {
-        currentX = targetX;
-        currentY = targetY;
-        apply();
-        raf = 0;
-        return;
-      }
-      raf = requestAnimationFrame(tick);
-    };
-
-    const onMove = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
-      targetX = (event.clientX / window.innerWidth - 0.5) * 2;
-      targetY = (event.clientY / window.innerHeight - 0.5) * 2;
-      if (!raf) raf = requestAnimationFrame(tick);
-    };
-
-    window.addEventListener("pointermove", onMove, { passive: true });
-    return () => {
-      window.removeEventListener("pointermove", onMove);
-      if (raf) cancelAnimationFrame(raf);
-    };
   }, [reduced]);
 
   return (
@@ -200,156 +50,180 @@ function Hero() {
       id="inicio"
       ref={rootRef}
       aria-label="Apresentação"
-      className="relative isolate overflow-hidden border-b border-ink/15 bg-paper pt-28 pb-7 sm:pt-32 xl:pb-9"
+      className="theme-dark relative isolate flex min-h-[calc(100svh-4rem)] items-center border-b border-paper/10 pt-24 pb-16 text-paper"
     >
-      {/* fundo geométrico: grade, brilhos e formas com profundidade */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_22%,rgb(30_64_255_/_0.1),rgb(115_160_128_/_0.08)_15%,rgb(200_255_0_/_0.08)_31%,transparent_63%)]" />
-        <div className="absolute inset-0 opacity-25 [background-image:linear-gradient(to_right,rgb(17_18_20_/_0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgb(17_18_20_/_0.06)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:linear-gradient(to_bottom,black,transparent_88%)]" />
-        <div
-          data-spin
-          className="absolute top-[10%] -right-40 size-[24rem] rounded-full border border-dashed border-blue/30 sm:right-[-8rem] sm:size-[36rem] xl:right-[2%]"
-        />
-        <div
-          data-depth="0.35"
-          className="absolute top-[23%] right-[9%] hidden size-24 rounded-full border border-ink/15 lg:block"
-        />
-      </div>
-
-      <div className="gutter flex flex-col">
-        <div
-          data-hero-top
-          className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2"
-        >
-          <p>
-            <span className="eyebrow inline-flex items-center gap-2.5 rounded-full border border-ink/15 bg-white/50 px-4 py-2 text-ink backdrop-blur-sm">
-              <Dot />
-              {profile.availability}
-            </span>
-          </p>
-          <p className="eyebrow hidden text-muted sm:block">
-            Toledo, PR · BR <span aria-hidden="true">/</span> Portfólio 2026
-          </p>
-        </div>
-
-        {/* nome em tipografia display com acento serifado */}
-        <h1 className="mt-8 sm:mt-10 xl:mt-12">
-          <span
-            data-hero-line
-            className="-mb-[0.06em] block pb-[0.06em]"
-          >
-            <span className="block will-change-transform">
-              <ScrambleText
-                text="MURILO"
-                className="block whitespace-nowrap text-[clamp(3.5rem,11.2vw,10.6rem)] leading-[0.82] font-black tracking-[-0.045em] text-ink uppercase"
-              />
-            </span>
-          </span>
-          <span
-            data-hero-line
-            className="-mb-[0.08em] mt-1 block pb-[0.08em] sm:pl-[7vw]"
-          >
-            <span className="flex flex-wrap items-baseline gap-x-[0.18em] gap-y-0 will-change-transform">
-              <em className="font-serif text-[clamp(2.4rem,8.4vw,8rem)] leading-[0.9] font-normal tracking-[-0.01em] text-blue italic">
-                de Souza
-              </em>
-              <ScrambleText
-                text="CÂNDIDO"
-                className="translate-y-1 shrink-0 whitespace-nowrap text-[clamp(2.2rem,8.2vw,7.9rem)] leading-[1.4] font-black tracking-[-0.04em] text-ink uppercase"
-              />
-            </span>
-          </span>
-        </h1>
-
-        <div className="mt-9 flex-1 lg:mt-11 xl:mt-12">
-          {/* posicionamento, proposta de valor e CTAs */}
-          <div data-hero-copy>
-            <p className="font-mono text-[0.7rem] leading-5 tracking-[0.05em] text-muted sm:text-[0.76rem]">
-              <span aria-hidden="true" className="mr-2 text-blue">
-                //
+      <div className="gutter">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* coluna principal */}
+          <div className="lg:col-span-7">
+            <p
+              data-hero-top
+              className="font-mono text-xs tracking-[0.04em] text-mist"
+            >
+              <span aria-hidden="true" className="mr-2.5 text-lime">
+                ──
               </span>
-              {profile.stackLine}
+              olá, eu sou
             </p>
 
-            <p className="mt-5 max-w-[46rem] text-[clamp(1.18rem,1.75vw,1.55rem)] leading-[1.42] font-normal tracking-[-0.012em] text-ink">
-              <Headline text={profile.headline} />
-            </p>
+            <h1 className="mt-4 font-bold tracking-[-0.035em] text-paper">
+              <span
+                data-hero-line
+                className="block text-[clamp(2.8rem,6.4vw,5.2rem)] leading-[0.98]"
+              >
+                Murilo de Souza
+              </span>
+              <span
+                data-hero-line
+                className="block text-[clamp(2.8rem,6.4vw,5.2rem)] leading-[1.02]"
+              >
+                Cândido
+              </span>
+            </h1>
 
-            <div className="mt-7 flex flex-wrap gap-2.5 sm:mt-8 sm:gap-3">
-              <a
-                href="#projetos"
-                data-magnetic="0.18"
-                className="btn btn-ink min-h-12 px-6"
-              >
-                Ver projetos
-                <ArrowDown className="size-4" aria-hidden="true" />
-              </a>
-              <CvNoticeButton
-                analyticsPlacement="hero"
-                magnetic="0.16"
-                className="btn btn-outline min-h-12 px-5"
-              >
-                <Download className="size-4" aria-hidden="true" />
-                Baixar CV
-                <span className="sr-only"> (em breve)</span>
-              </CvNoticeButton>
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  track("profile_click", {
-                    network: "linkedin",
-                    placement: "hero",
-                  })
-                }
-                data-magnetic="0.14"
-                className="btn btn-outline min-h-12 px-5"
-              >
-                <LinkedinIcon className="size-3.5" />
-                LinkedIn
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </a>
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  track("profile_click", {
-                    network: "github",
-                    placement: "hero",
-                  })
-                }
-                data-magnetic="0.14"
-                className="btn btn-outline min-h-12 px-5"
-              >
-                <GithubIcon className="size-4" />
-                GitHub
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </a>
+            <div data-hero-copy className="mt-4">
+              <p className="font-mono text-[clamp(1rem,1.6vw,1.3rem)] font-medium text-lime">
+                {profile.role}
+              </p>
+
+              <p className="mt-5 max-w-[38rem] text-[0.98rem] leading-7 font-light text-mist sm:text-[1.05rem]">
+                {profile.headline}
+              </p>
+
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a href="#projetos" className="btn btn-lime px-5">
+                  Ver projetos
+                  <ArrowDown className="size-4" aria-hidden="true" />
+                </a>
+                <CvNoticeButton
+                  analyticsPlacement="hero"
+                  className="btn btn-outline-light px-4"
+                >
+                  <Download className="size-4" aria-hidden="true" />
+                  Baixar CV
+                  <span className="sr-only"> (em breve)</span>
+                </CvNoticeButton>
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    track("profile_click", {
+                      network: "github",
+                      placement: "hero",
+                    })
+                  }
+                  className="btn btn-outline-light px-4"
+                >
+                  <GithubIcon className="size-4" />
+                  GitHub
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    track("profile_click", {
+                      network: "linkedin",
+                      placement: "hero",
+                    })
+                  }
+                  className="btn btn-outline-light px-4"
+                >
+                  <LinkedinIcon className="size-3.5" />
+                  LinkedIn
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div
-          data-hero-bottom
-          className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-ink/15 pt-4 xl:mt-12"
-        >
-          <a
-            href="#projetos"
-            className="eyebrow inline-flex min-h-11 items-center gap-2.5 text-muted transition-colors hover:text-ink"
+          {/* painel técnico translúcido */}
+          <aside
+            data-hero-panel
+            aria-label="Resumo técnico"
+            className="rounded-xl border border-paper/12 bg-[#0f1318]/80 font-mono text-[0.72rem] backdrop-blur-sm lg:col-span-5"
           >
-            <span aria-hidden="true" className="text-blue">
-              ↓
-            </span>
-            role para explorar
-          </a>
-          <p className="eyebrow hidden text-[0.625rem] text-muted md:block">
-            Node.js · TypeScript · Python · PostgreSQL · React
-          </p>
+            <div className="flex items-center justify-between border-b border-paper/10 px-4 py-2.5">
+              <span className="flex items-center gap-2 text-[0.66rem] text-mist">
+                <TerminalSquare
+                  className="size-3.5 text-lime"
+                  aria-hidden="true"
+                />
+                ~/murilo/status
+              </span>
+              <span className="flex items-center gap-1.5 text-[0.62rem] text-lime">
+                <span className="size-1.5 rounded-full bg-lime" />
+                disponível
+              </span>
+            </div>
+
+            <div className="grid grid-cols-3 divide-x divide-paper/10 border-b border-paper/10">
+              <div className="px-4 py-3.5">
+                <p className="text-xl leading-none font-semibold text-paper">
+                  {projects.length}
+                </p>
+                <p className="mt-1.5 text-[0.6rem] tracking-[0.06em] text-mist uppercase">
+                  projetos
+                </p>
+              </div>
+              <div className="px-4 py-3.5">
+                <p className="text-xl leading-none font-semibold text-lime">
+                  {totalPrs}
+                </p>
+                <p className="mt-1.5 text-[0.6rem] tracking-[0.06em] text-mist uppercase">
+                  PRs merged
+                </p>
+              </div>
+              <div className="px-4 py-3.5">
+                <p className="text-xl leading-none font-semibold text-paper">
+                  2
+                </p>
+                <p className="mt-1.5 text-[0.6rem] tracking-[0.06em] text-mist uppercase">
+                  repos OSS
+                </p>
+              </div>
+            </div>
+
+            <dl className="divide-y divide-paper/10 px-4">
+              <div className="grid grid-cols-[6rem_minmax(0,1fr)] gap-3 py-3">
+                <dt className="text-[0.64rem] tracking-[0.08em] text-mist uppercase">
+                  experiência
+                </dt>
+                <dd className="text-paper/90">
+                  Maximus Tecidos — Node.js, Python, SQLite, REST e servidor MCP
+                </dd>
+              </div>
+              <div className="grid grid-cols-[6rem_minmax(0,1fr)] gap-3 py-3">
+                <dt className="text-[0.64rem] tracking-[0.08em] text-mist uppercase">
+                  open source
+                </dt>
+                <dd className="flex flex-wrap items-center gap-x-2 gap-y-1 text-paper/90">
+                  <GitMerge className="size-3 text-lime" aria-hidden="true" />
+                  <span>Calendar ({contributions.length})</span>
+                  <span className="text-mist">·</span>
+                  <span>vcfg ({vcfgContributions.length})</span>
+                </dd>
+              </div>
+              <div className="grid grid-cols-[6rem_minmax(0,1fr)] gap-3 py-3">
+                <dt className="text-[0.64rem] tracking-[0.08em] text-mist uppercase">
+                  formação
+                </dt>
+                <dd className="text-paper/90">
+                  Téc. Informática p/ Internet (IFPR, concluído) · aluno
+                  especial integrado ao Ensino Médio · início em ADS em 2027
+                  (Biopark)
+                </dd>
+              </div>
+              <div className="grid grid-cols-[6rem_minmax(0,1fr)] gap-3 py-3">
+                <dt className="text-[0.64rem] tracking-[0.08em] text-mist uppercase">
+                  objetivo
+                </dt>
+                <dd className="text-lime">{profile.objective}</dd>
+              </div>
+            </dl>
+          </aside>
         </div>
       </div>
     </section>

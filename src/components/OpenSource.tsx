@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy, GitMerge } from "lucide-react";
 import { track } from "../analytics/ga";
 import {
   contributions,
   profile,
   vcfgContributions,
+  type Contribution,
 } from "../data/portfolio";
 import { useSectionMotion } from "../lib/motion";
 import { SectionHead, GithubIcon } from "./system";
@@ -15,24 +16,30 @@ const CLONE_CMD =
 const REPO_URL = "https://github.com/Tecnologia-da-Informacao-BR/Calendar";
 const VCFG_URL = "https://github.com/vcfg-labs/vcfg";
 
-const contributionGroups = [
-  {
+type RepoFilter = "all" | "calendar" | "vcfg";
+
+type LogEntry = Contribution & {
+  repoId: "calendar" | "vcfg";
+  repoShort: string;
+};
+
+const ALL_CONTRIBUTIONS: LogEntry[] = [
+  ...contributions.map((c) => ({
+    ...c,
     repoId: "calendar" as const,
-    repo: "Tecnologia-da-Informacao-BR/Calendar",
-    url: REPO_URL,
-    items: contributions,
-  },
-  {
+    repoShort: "Calendar",
+  })),
+  ...vcfgContributions.map((c) => ({
+    ...c,
     repoId: "vcfg" as const,
-    repo: "vcfg-labs/vcfg",
-    url: VCFG_URL,
-    items: vcfgContributions,
-  },
-];
+    repoShort: "vcfg",
+  })),
+].sort((a, b) => b.date.localeCompare(a.date));
 
 function OpenSource() {
   const rootRef = useRef<HTMLElement>(null);
   const copyTimer = useRef<number | undefined>(undefined);
+  const [filter, setFilter] = useState<RepoFilter>("all");
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">(
     "idle",
   );
@@ -44,6 +51,11 @@ function OpenSource() {
     },
     [],
   );
+
+  const visibleEntries = useMemo(() => {
+    if (filter === "all") return ALL_CONTRIBUTIONS;
+    return ALL_CONTRIBUTIONS.filter((item) => item.repoId === filter);
+  }, [filter]);
 
   const copy = async () => {
     window.clearTimeout(copyTimer.current);
@@ -65,37 +77,21 @@ function OpenSource() {
       id="open-source"
       ref={rootRef}
       aria-labelledby="open-source-heading"
-      className="theme-dark relative isolate overflow-hidden border-b border-paper/15 bg-ink py-16 text-paper lg:py-28"
+      className="theme-dark relative isolate border-b border-paper/10 bg-[#0b0f14]/55 py-14 text-paper lg:py-20"
     >
-      {/* geometria decorativa monocromática */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_12%_10%,rgb(200_255_0_/_0.04),transparent_46%),radial-gradient(ellipse_at_88%_86%,rgb(30_64_255_/_0.12),transparent_58%)]" />
-        <div className="absolute -top-44 right-[-8rem] size-[30rem] rounded-full border border-paper/15" />
-        <div className="absolute -top-20 right-[2rem] size-[18rem] rounded-full border border-dashed border-paper/20" />
-        <span className="absolute right-6 -bottom-20 hidden font-black text-[18rem] leading-none tracking-[-0.08em] text-paper/[0.07] select-none lg:block">
-          08
-        </span>
-      </div>
-
       <div className="gutter">
         <SectionHead
           id="open-source-heading"
           index="02"
           path="open-source"
           tone="dark"
-          meta="11 PRs mesclados"
+          meta={`${ALL_CONTRIBUTIONS.length} PRs mesclados`}
           title={
             <>
-              Contribuições{" "}
-              <em className="font-serif font-normal tracking-normal text-lime italic">
-                open source
-              </em>
+              Contribuições <span className="text-lime">open source</span>
             </>
           }
-          blurb="Contribuo com o Calendar e o vcfg. Minhas mudanças passaram pela revisão da comunidade e foram incorporadas aos projetos."
+          blurb="Log de pull requests revisados e incorporados aos repositórios Calendar e vcfg."
         />
 
         <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-14">
@@ -103,17 +99,35 @@ function OpenSource() {
           <div data-reveal="left" className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
               <p className="max-w-md text-base leading-7 font-light text-paper sm:text-[1.05rem] sm:leading-8">
-                No Calendar, projeto em Angular e TypeScript, contribuí com
-                telas de cadastro e login, verificação por código (OTP),
-                navegação do calendário, modal de eventos, validação de senha e
-                componentes compartilhados.
+                No{" "}
+                <a
+                  href={REPO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-lime underline-offset-4 hover:underline"
+                >
+                  Calendar
+                </a>{" "}
+                (Angular e TypeScript), implementei telas de cadastro e login,
+                verificação por OTP, barra de navegação do calendário, modal de
+                eventos e validação centralizada de senha.
               </p>
               <p className="mt-4 max-w-md text-[0.95rem] leading-7 font-light text-paper">
-                Dez das minhas contribuições já foram mescladas ao Calendar.
-              </p>
-              <p className="mt-4 max-w-md text-[0.95rem] leading-7 font-light text-paper">
-                No vcfg, projeto em Python, ajustei a ordenação de versões rc e
-                patch na tabela de compatibilidade e acrescentei testes.
+                No{" "}
+                <a
+                  href={VCFG_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-lime underline-offset-4 hover:underline"
+                >
+                  vcfg
+                </a>{" "}
+                (Python), corrigi a ordenação de versões{" "}
+                <code className="font-mono text-[0.86rem] text-lime">rc</code> e{" "}
+                <code className="font-mono text-[0.86rem] text-lime">
+                  patch
+                </code>{" "}
+                na tabela de compatibilidade com testes automatizados.
               </p>
 
               <div
@@ -122,7 +136,9 @@ function OpenSource() {
               >
                 <div className="bg-paper/[0.045] px-4 py-5">
                   <p className="text-4xl leading-none font-black tracking-[-0.04em] text-paper">
-                    <span data-count="11">11</span>
+                    <span data-count={ALL_CONTRIBUTIONS.length}>
+                      {ALL_CONTRIBUTIONS.length}
+                    </span>
                   </p>
                   <p className="eyebrow mt-2.5 text-[0.62rem] text-lime">
                     PRs mesclados
@@ -133,7 +149,7 @@ function OpenSource() {
                     <span data-count="2">02</span>
                   </p>
                   <p className="eyebrow mt-2.5 text-[0.62rem] text-lime">
-                    projeto
+                    repositórios
                   </p>
                 </div>
                 <div className="bg-paper/[0.045] px-4 py-5">
@@ -146,9 +162,9 @@ function OpenSource() {
                 </div>
               </div>
 
-              <div className="mt-6 rounded-2xl border border-paper/15 bg-blue-deep/35 p-4 backdrop-blur-sm">
+              <div className="mt-6 rounded-2xl border border-paper/15 bg-blue-deep/35 p-4">
                 <p className="eyebrow text-[0.6rem] text-lime">
-                  $ clonar o repositório
+                  $ clonar o repositório principal
                 </p>
                 <div className="mt-3 flex items-start gap-3">
                   <code className="min-w-0 flex-1 font-mono text-[0.68rem] leading-5 break-all text-paper select-all">
@@ -195,7 +211,6 @@ function OpenSource() {
                       placement: "opensource",
                     })
                   }
-                  data-magnetic="0.14"
                   className="btn btn-lime"
                 >
                   <GithubIcon className="size-3.5" />
@@ -213,88 +228,105 @@ function OpenSource() {
                       placement: "opensource",
                     })
                   }
-                  data-magnetic="0.14"
                   className="btn btn-outline-light"
                 >
-                  Ver repositório
+                  Ver Calendar
                   <ArrowUpRight className="size-3.5" aria-hidden="true" />
                 </a>
               </div>
             </div>
           </div>
 
-          {/* git log das contribuições reais */}
-          <div className="flex flex-col gap-10 lg:col-span-7">
-            {contributionGroups.map((group) => (
-              <div key={group.repoId}>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-paper/25 pb-3">
-                  <p className="eyebrow flex items-center gap-2 text-[0.64rem] text-mist">
-                    <GitMerge
-                      className="size-3.5 text-lime"
-                      aria-hidden="true"
-                    />
-                    pull requests mesclados
-                  </p>
+          {/* git log técnico com filtro por repositório */}
+          <div className="flex flex-col gap-5 lg:col-span-7">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-paper/25 pb-3.5">
+              <p className="eyebrow flex items-center gap-2 text-[0.64rem] text-mist">
+                <GitMerge
+                  className="size-3.5 text-lime"
+                  aria-hidden="true"
+                />
+                git log --merges
+              </p>
+
+              <div
+                role="group"
+                aria-label="Filtrar pull requests por repositório"
+                className="flex flex-wrap gap-1.5"
+              >
+                {(
+                  [
+                    {
+                      id: "all" as const,
+                      label: `Todos (${ALL_CONTRIBUTIONS.length})`,
+                    },
+                    {
+                      id: "calendar" as const,
+                      label: `Calendar (${contributions.length})`,
+                    },
+                    {
+                      id: "vcfg" as const,
+                      label: `vcfg (${vcfgContributions.length})`,
+                    },
+                  ] as const
+                ).map((tab) => {
+                  const active = filter === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setFilter(tab.id)}
+                      className={`min-h-9 rounded-full border px-3 font-mono text-[0.65rem] tracking-[0.04em] transition-colors ${
+                        active
+                          ? "border-lime bg-lime text-contrast font-medium"
+                          : "border-paper/20 text-paper hover:border-paper/45"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <ol className="divide-y divide-paper/15 border-b border-paper/25">
+              {visibleEntries.map((contribution) => (
+                <li key={contribution.url}>
                   <a
-                    href={group.url}
+                    href={contribution.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() =>
                       track("repo_click", {
-                        content_type: "repository",
-                        repo_id: group.repoId,
+                        content_type: "pull_request",
+                        repo_id: contribution.repoId,
                         placement: "opensource",
                       })
                     }
-                    className="eyebrow inline-flex min-h-11 items-center text-[0.62rem] text-lime underline-offset-4 hover:underline"
+                    className="group flex flex-col gap-1.5 px-3 py-3.5 transition-colors hover:bg-paper/[0.07] focus-visible:bg-paper/[0.07] sm:grid sm:grid-cols-[6.2rem_5.6rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-3 sm:px-4"
                   >
-                    {group.repo} ↗
+                    <span className="font-mono text-[0.68rem] text-mist tabular-nums">
+                      {contribution.date}
+                    </span>
+                    <span className="font-mono text-[0.68rem] text-paper/80">
+                      {contribution.repoShort}
+                    </span>
+                    <span className="flex min-w-0 items-baseline gap-2.5">
+                      <span className="shrink-0 font-mono text-[0.72rem] font-medium text-lime">
+                        {contribution.pr}
+                      </span>
+                      <span className="truncate text-[0.92rem] leading-6 font-medium text-paper group-hover:whitespace-normal">
+                        {contribution.title}
+                      </span>
+                    </span>
+                    <ArrowUpRight
+                      className="hidden size-3.5 shrink-0 text-paper transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime sm:block"
+                      aria-hidden="true"
+                    />
                   </a>
-                </div>
-
-                <ol data-stagger className="border-b border-paper/25">
-                  {group.items.map((contribution) => (
-                    <li
-                      key={contribution.url}
-                      className="border-b border-paper/20 last:border-b-0"
-                    >
-                      <a
-                        href={contribution.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() =>
-                          track("repo_click", {
-                            content_type: "pull_request",
-                            repo_id: group.repoId,
-                            placement: "opensource",
-                          })
-                        }
-                        className="group flex flex-col gap-1.5 px-3 py-4 transition-colors hover:bg-paper/[0.07] focus-visible:bg-paper/[0.07] sm:grid sm:grid-cols-[8rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-4 sm:px-4"
-                      >
-                        <span className="flex items-baseline gap-2.5 font-mono text-[0.72rem] font-medium tracking-[0.04em] text-lime">
-                          <span className="whitespace-nowrap">
-                            PR {contribution.pr}
-                          </span>
-                          <span className="hidden text-[0.62rem] font-normal tracking-[0.08em] text-paper uppercase sm:inline">
-                            integrado
-                          </span>
-                        </span>
-                        <span className="text-[0.95rem] leading-6 font-medium text-paper">
-                          {contribution.title}
-                        </span>
-                        <span className="flex items-center justify-between gap-3 font-mono text-[0.66rem] text-paper sm:justify-end">
-                          <span>{contribution.date}</span>
-                          <ArrowUpRight
-                            className="size-3.5 shrink-0 text-paper transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime"
-                            aria-hidden="true"
-                          />
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            ))}
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </div>

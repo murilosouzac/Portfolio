@@ -29,31 +29,31 @@ function hostOf(url: string) {
 }
 
 function ProjectTitle({ project }: { project: Project }) {
-  const accent = "font-serif font-normal italic tracking-normal";
+  const accent = "text-lime";
   if (project.id === "gym-membership-payments") {
     return (
       <>
-        Gym Membership <em className={`${accent} text-blue`}>Payments</em>
+        Gym Membership <span className={accent}>Payments</span>
       </>
     );
   }
   if (project.id === "flight-monitoring-dashboard") {
     return (
       <>
-        Flight Monitoring <em className={`${accent} text-lime`}>Dashboard</em>
+        Flight Monitoring <span className={accent}>Dashboard</span>
       </>
     );
   }
   if (project.id === "solar-cme-monitor") {
     return (
       <>
-        Solar CME <em className={`${accent} text-blue`}>Monitor</em>
+        Solar CME <span className={accent}>Monitor</span>
       </>
     );
   }
   return (
     <>
-      MG<em className={`${accent} text-blue`}>MOTORS</em>
+      MG<span className={accent}>MOTORS</span>
     </>
   );
 }
@@ -70,7 +70,6 @@ function ProjectArtwork({ project }: { project: Project }) {
           placement: "projects_artwork",
         })
       }
-      data-cursor="view"
       data-project-art
       data-reveal="clip"
       className="group/art block rounded-2xl select-none"
@@ -168,6 +167,114 @@ function TechList({ project, tone }: { project: Project; tone: Tone }) {
   );
 }
 
+function ArchitectureFlow({
+  project,
+  tone,
+}: {
+  project: Project;
+  tone: Tone;
+}) {
+  const dark = tone === "dark";
+  const nodes = project.architecture.nodes;
+  return (
+    <div
+      role="region"
+      aria-label={project.architecture.label}
+      className={`mt-5 rounded-xl border p-3.5 ${
+        dark
+          ? "border-paper/15 bg-paper/[0.04]"
+          : "border-ink/12 bg-paper-soft/70"
+      }`}
+    >
+      <p
+        className={`eyebrow text-[0.6rem] ${dark ? "text-lime" : "text-blue"}`}
+      >
+        fluxo de arquitetura
+      </p>
+      <ol className="mt-2.5 flex flex-wrap items-center gap-1.5">
+        {nodes.map((node, index) => (
+          <li key={node} className="flex items-center gap-1.5">
+            <span
+              className={`rounded-md border px-2.5 py-1 font-mono text-[0.66rem] leading-4 ${
+                dark
+                  ? "border-paper/20 bg-ink text-paper"
+                  : "border-ink/15 bg-white text-ink"
+              }`}
+            >
+              {node}
+            </span>
+            {index < nodes.length - 1 && (
+              <svg
+                viewBox="0 0 18 12"
+                fill="none"
+                aria-hidden="true"
+                className={`h-3 w-4 shrink-0 ${
+                  dark ? "text-lime" : "text-blue"
+                }`}
+              >
+                <path
+                  d="M1 6h14m0 0-4-4m4 4-4 4"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function HardDecision({ project, tone }: { project: Project; tone: Tone }) {
+  const dark = tone === "dark";
+  return (
+    <div
+      className={`mt-4 rounded-xl border p-3.5 ${
+        dark
+          ? "border-lime/30 bg-lime/[0.07]"
+          : "border-blue/25 bg-blue/[0.045]"
+      }`}
+    >
+      <p
+        className={`eyebrow text-[0.6rem] ${dark ? "text-lime" : "text-blue"}`}
+      >
+        decisão de engenharia
+      </p>
+      <p
+        className={`mt-1.5 text-[0.84rem] leading-snug font-semibold ${
+          dark ? "text-paper" : "text-ink"
+        }`}
+      >
+        {project.hardDecision.title}
+      </p>
+      <p
+        className={`mt-1 text-[0.8rem] leading-6 font-light ${
+          dark ? "text-mist" : "text-muted"
+        }`}
+      >
+        {project.hardDecision.detail}
+      </p>
+    </div>
+  );
+}
+
+function CodeSnippet({ project }: { project: Project }) {
+  return (
+    <div className="mt-4 overflow-hidden rounded-lg border border-paper/15 bg-[#0a0c10]">
+      <div className="flex items-center justify-between border-b border-paper/10 bg-paper/[0.03] px-3 py-1.5 font-mono text-[0.62rem] text-mist">
+        <span>{project.snippet.file}</span>
+        <span className="text-lime/90">snippet</span>
+      </div>
+      <pre className="overflow-x-auto px-3.5 py-3 font-mono text-[0.68rem] leading-5 text-paper/95">
+        <code>{project.snippet.code}</code>
+      </pre>
+    </div>
+  );
+}
+
 function Decisions({ project, tone }: { project: Project; tone: Tone }) {
   const dark = tone === "dark";
   return (
@@ -229,7 +336,6 @@ function ProjectActions({
               placement: "projects_actions",
             })
           }
-          data-magnetic="0.14"
           className={`btn ${dark ? "btn-lime" : "btn-ink"}`}
         >
           Abrir demonstração
@@ -245,7 +351,6 @@ function ProjectActions({
               placement: "projects_actions",
             })
           }
-          data-magnetic="0.14"
           className={`btn ${dark ? "btn-outline-light" : "btn-outline"}`}
         >
           <GithubIcon className="size-3.5" />
@@ -311,6 +416,9 @@ function ProjectCopy({
         {project.outcome}
       </p>
       <TechList project={project} tone={tone} />
+      <ArchitectureFlow project={project} tone={tone} />
+      <HardDecision project={project} tone={tone} />
+      <CodeSnippet project={project} />
       <Decisions project={project} tone={tone} />
       <ProjectActions project={project} tone={tone} />
     </>
@@ -318,11 +426,9 @@ function ProjectCopy({
 }
 
 function cardTone(index: number): string {
-  return index === 1
-    ? "theme-dark border-paper/10 bg-ink text-paper"
-    : index === 2
-      ? "border-ink/15 bg-paper-soft text-ink"
-      : "border-ink/15 bg-white/45 text-ink";
+  return index % 2 === 1
+    ? "theme-dark border-paper/12 bg-[#0f1318]/80 text-paper backdrop-blur-sm"
+    : "theme-dark border-paper/12 bg-[#0c1015]/80 text-paper backdrop-blur-sm";
 }
 
 function Projects() {
@@ -411,21 +517,18 @@ function Projects() {
       id="projetos"
       ref={rootRef}
       aria-labelledby="projetos-heading"
-      className="relative border-b border-ink/15 bg-paper py-16 lg:py-28"
+      className="theme-dark relative border-b border-paper/10 bg-transparent py-14 text-paper lg:py-20"
     >
       <div className="gutter">
         <SectionHead
           id="projetos-heading"
           index="01"
           path="projetos"
-          tone="light"
+          tone="dark"
           meta="4 projetos próprios"
           title={
             <>
-              Projetos que{" "}
-              <em className="font-serif font-normal tracking-normal text-blue italic">
-                desenvolvi
-              </em>
+              Projetos que <span className="text-lime">desenvolvi</span>
             </>
           }
           blurb="Em cada projeto, explico o que ele faz e as escolhas técnicas que fiz."
@@ -434,8 +537,7 @@ function Projects() {
         <div className="mt-10 grid gap-5 sm:gap-6 lg:mt-14 lg:grid-cols-2 lg:gap-7">
           {projects.map((project, index) => {
             const headingId = `project-${project.id}-title`;
-            const dark = index === 1;
-            const tone: Tone = dark ? "dark" : "light";
+            const tone: Tone = "dark";
 
             return (
               <article
@@ -465,7 +567,7 @@ function Projects() {
         </div>
 
         <div className="mt-9 flex flex-wrap items-center justify-between gap-4">
-          <p className="eyebrow text-muted">
+          <p className="eyebrow text-mist">
             Veja outros repositórios e projetos no GitHub
           </p>
           <a
@@ -478,8 +580,7 @@ function Projects() {
                 placement: "projects_footer",
               })
             }
-            data-magnetic="0.14"
-            className="group inline-flex min-h-11 items-center gap-2 font-mono text-[0.72rem] tracking-[0.08em] text-ink uppercase"
+            className="group inline-flex min-h-11 items-center gap-2 font-mono text-[0.72rem] tracking-[0.08em] text-lime uppercase"
           >
             <span className="link-line inline-flex items-center gap-2">
               Ver todos os repositórios

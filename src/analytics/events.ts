@@ -49,10 +49,12 @@ export type CvNoticePlacement = Extract<
 export const TERMINAL_COMMANDS = [
   "help",
   "whoami",
+  "sobre",
   "status",
   "stack",
   "formacao",
   "projetos",
+  "prs",
   "contato",
   "github",
   "clear",

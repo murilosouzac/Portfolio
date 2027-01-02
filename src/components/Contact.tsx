@@ -73,19 +73,8 @@ function Contact() {
       id="contato"
       ref={rootRef}
       aria-labelledby="contato-heading"
-      className="theme-dark relative isolate overflow-hidden bg-ink pt-16 text-paper lg:pt-28"
+      className="theme-dark relative isolate bg-transparent pt-14 text-paper lg:pt-20"
     >
-      {/* atmosfera escura com acentos elétricos */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_82%_12%,rgb(30_64_255_/_0.2),transparent_52%),radial-gradient(ellipse_at_10%_88%,rgb(200_255_0_/_0.06),transparent_44%)]" />
-        <div className="absolute inset-0 opacity-25 [background-image:linear-gradient(to_right,rgb(244_242_237_/_0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgb(244_242_237_/_0.08)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
-        <div className="absolute -top-32 -right-24 size-[26rem] rounded-full border border-paper/10" />
-        <div className="absolute top-10 right-16 size-[15rem] rounded-full border border-dashed border-paper/15" />
-      </div>
-
       <div className="gutter">
         <SectionHead
           id="contato-heading"
@@ -96,10 +85,7 @@ function Contact() {
           meta="estágio · remoto · Toledo-PR"
           title={
             <>
-              Vamos{" "}
-                <em className="font-serif font-normal tracking-normal text-paper italic">
-                conversar?
-              </em>
+              Vamos <span className="text-lime">conversar?</span>
             </>
           }
           blurb="Estou procurando estágio em desenvolvimento de software. Se você tiver uma oportunidade ou quiser falar sobre um projeto, me escreva."
@@ -143,7 +129,6 @@ function Contact() {
                     placement: "contact",
                   })
                 }
-                data-magnetic="0.14"
                 className="btn btn-lime min-h-12 px-5"
               >
                 <Mail className="size-4" aria-hidden="true" />
@@ -153,7 +138,6 @@ function Contact() {
               <button
                 type="button"
                 onClick={copyEmail}
-                data-magnetic="0.12"
                 className="btn btn-outline-light min-h-12 px-5"
               >
                 {copyStatus === "copied" ? (
@@ -174,7 +158,6 @@ function Contact() {
                     placement: "contact",
                   })
                 }
-                data-magnetic="0.14"
                 className="btn btn-outline-light min-h-12 px-5"
               >
                 <LinkedinIcon className="size-3.5" />
@@ -184,7 +167,6 @@ function Contact() {
 
               <CvNoticeButton
                 analyticsPlacement="contact"
-                magnetic="0.12"
                 className="btn btn-outline-light min-h-12 px-5"
               >
                 <Download className="size-4" aria-hidden="true" />
@@ -202,7 +184,6 @@ function Contact() {
                     placement: "contact",
                   })
                 }
-                data-magnetic="0.12"
                 className="btn btn-outline-light min-h-12 px-5"
               >
                 <GithubIcon className="size-4" />
@@ -277,11 +258,7 @@ function Contact() {
         <div className="gutter flex flex-col gap-4 py-7 font-mono text-[0.66rem] leading-5 tracking-[0.04em] text-mist lg:flex-row lg:flex-wrap lg:items-center lg:justify-between">
           <span>© {year} {profile.name}</span>
           <span className="text-paper">
-            Feito com React, Tailwind CSS, GSAP e Linux
-            <span aria-hidden="true" className="mx-2 text-lime">
-              ·
-            </span>
-            v3.0
+            Feito com React, Tailwind CSS e Linux
           </span>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             {analyticsEnabled && (

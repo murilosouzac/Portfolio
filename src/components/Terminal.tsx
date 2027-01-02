@@ -8,17 +8,26 @@ import {
 import { Clock3 } from "lucide-react";
 import type { TerminalCommand } from "../analytics/events";
 import { track } from "../analytics/ga";
-import { profile, projects } from "../data/portfolio";
+import {
+  contributions,
+  profile,
+  projects,
+  vcfgContributions,
+} from "../data/portfolio";
 
 const COMMAND_ALIASES: Record<string, TerminalCommand> = {
   help: "help",
   ls: "help",
   whoami: "whoami",
+  sobre: "sobre",
+  about: "sobre",
   status: "status",
   stack: "stack",
   formacao: "formacao",
   projetos: "projetos",
   projects: "projetos",
+  prs: "prs",
+  opensource: "prs",
   contato: "contato",
   contact: "contato",
   github: "github",
@@ -101,18 +110,41 @@ function Terminal() {
     } else if (command === "help") {
       print(
         <span className="text-mist">
-          comandos: whoami · status · stack · formacao · projetos · contato ·
+          comandos: sobre · projetos · prs · stack · formacao · contato ·
           github · clear
         </span>,
       );
-    } else if (command === "whoami") {
+    } else if (command === "whoami" || command === "sobre") {
       print(
         <>
           Murilo de Souza Cândido —{" "}
           <span className="text-lime">{profile.role}</span>.
           <br />
           <span className="text-mist">
-            Objetivo: {profile.objective} · {profile.english}.
+            Ex-estagiário na Maximus Tecidos (Node.js, Python, SQLite, REST e
+            servidor MCP).
+          </span>
+          <br />
+          <span className="text-mist">
+            Téc. Informática p/ Internet (IFPR, concluído) · aluno especial
+            integrado ao Ensino Médio · início em ADS em 2027 (Biopark).
+          </span>
+        </>,
+      );
+    } else if (command === "prs") {
+      const total = contributions.length + vcfgContributions.length;
+      print(
+        <>
+          <span className="text-lime">{total} PRs mesclados</span> em código
+          aberto:
+          <br />
+          <span className="text-mist">
+            · Tecnologia-da-Informacao-BR/Calendar: {contributions.length} PRs
+            (Angular / TypeScript)
+          </span>
+          <br />
+          <span className="text-mist">
+            · vcfg-labs/vcfg: {vcfgContributions.length} PR (Python)
           </span>
         </>,
       );
@@ -151,7 +183,7 @@ function Terminal() {
           </span>
           <br />
           <span className="mt-1.5 block text-paper">
-            UTFPR — aluno especial em Sistemas para Internet
+            UTFPR — aluno especial integrado ao Ensino Médio
           </span>
           <br />
           <span className="text-mist">
