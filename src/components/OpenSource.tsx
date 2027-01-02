@@ -94,9 +94,9 @@ function OpenSource() {
           blurb="Log de pull requests revisados e incorporados aos repositórios Calendar e vcfg."
         />
 
-        <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-14">
+        <div className="mt-10 grid grid-cols-1 gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-14">
           {/* narrativa, métricas e comando de clone */}
-          <div data-reveal="left" className="lg:col-span-5">
+          <div data-reveal="left" className="min-w-0 lg:col-span-5">
             <div className="lg:sticky lg:top-28">
               <p className="max-w-md text-base leading-7 font-light text-paper sm:text-[1.05rem] sm:leading-8">
                 No{" "}
@@ -132,7 +132,7 @@ function OpenSource() {
 
               <div
                 data-stagger
-                className="mt-8 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-paper/15 bg-paper/15"
+                className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-paper/15 bg-paper/15 min-[400px]:grid-cols-3"
               >
                 <div className="bg-paper/[0.045] px-4 py-5">
                   <p className="text-4xl leading-none font-black tracking-[-0.04em] text-paper">
@@ -238,7 +238,7 @@ function OpenSource() {
           </div>
 
           {/* git log técnico com filtro por repositório */}
-          <div className="flex flex-col gap-5 lg:col-span-7">
+          <div className="flex min-w-0 flex-col gap-5 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-paper/25 pb-3.5">
               <p className="eyebrow flex items-center gap-2 text-[0.64rem] text-mist">
                 <GitMerge
